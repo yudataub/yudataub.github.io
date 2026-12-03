@@ -1,0 +1,17 @@
+{
+ "slug": "mypc",
+ "url": "https://www.kol-toda.co.il/mypc/",
+ "repo": "yudataub/mypc",
+ "title": "המחשבים שלי",
+ "counts": {},
+ "pages": [
+  {
+   "path": "index.html",
+   "title": "המחשבים שלי – התקנה במחשב תלמיד",
+   "description": "התקנת תוכנת השליטה של המורה במחשב תלמיד או במחשב של בית הספר · ההורדה רק עם קוד מהמורה.",
+   "noindex": true
+  }
+ ],
+ "n_pages": 1,
+ "lastmod": "2026-12-03"
+}
