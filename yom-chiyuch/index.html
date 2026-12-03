@@ -67,7 +67,7 @@ ul.sum li{padding:4px 0;border-bottom:1px dashed #ead9ac}
 </style>
 <meta property="og:title" content="יום של חיוכים – משחק בחירות על מידת החיוך">
 <meta property="og:description" content="משחק בחירות לילדים על סבר פנים יפות: שישה רגעים ביום אחד, הילד בוחר מה לעשות ורואה מה קרה. עם מקורות מחז״ל, מחמאות, מנגינות ומשימה למחר.">
-<meta property="og:image" content="https://yudataub.github.io/kol-toda-og/og/sr-yom-chiyuch-index.jpg">
+<meta property="og:image" content="https://www.kol-toda.co.il/kol-toda-og/og/sr-yom-chiyuch-index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.kol-toda.co.il/yom-chiyuch/">
@@ -214,7 +214,7 @@ const meter = document.getElementById("meter");
 let idx = 0, picks = [];
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function pic(name,cls){return '<img class="pic '+(cls||'')+'" src="https://yudataub.github.io/kol-toda-img-4/yom-chiyuch/img/'+name+'.webp" alt="">';}
+function pic(name,cls){return '<img class="pic '+(cls||'')+'" src="https://www.kol-toda.co.il/kol-toda-img-4/yom-chiyuch/img/'+name+'.webp" alt="">';}
 function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
 function save(o){try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY);}catch(e){}}
