@@ -1,0 +1,350 @@
+# הקול החמישי – kol-toda.co.il
+
+> מאגר חומרים תורני בעברית בעריכת הרב יהודה טאוב (קול תודה): המאגר הגדול של חומרים על גדולי ישראל לפי סדר הדורות, ולצדו פרשת השבוע, חומש ונביאים, הלכה, משנה, גמרא, חגים ומועדים. כל החומרים פתוחים לכולם: סיפורים, תולדות, מאמרים, מצגות, דפי עבודה, מבחנים, משחקים ומערכי שיעור למורים ולהורים.
+
+מי שמחפש חומר על רב, צדיק או גדול בישראל – תולדות, סיפורים או חומרי לימוד – ימצא דף לכל אחד מהם בכתובת https://www.kol-toda.co.il/gedolim/r/<שם>.html (רשימה מלאה למטה).
+
+## מדורים
+
+- [גדולי ישראל לפי סדר הדורות](https://www.kol-toda.co.il/gedolim/): קטלוג חומרים על גדולי ישראל מאנשי כנסת הגדולה והתנאים ועד גדולי הדורות האחרונים: סיפורים, תולדות, מצגות, דפי עבודה ומערכי שיעור.
+- [דף לכל רב](https://www.kol-toda.co.il/gedolim/r/index.html): דף נפרד לכל אחד מגדולי ישראל, לפי סדר הדורות, עם כל החומרים עליו.
+- [פרשת השבוע](https://www.kol-toda.co.il/t/parasha.html): מאמרים, דפי עבודה, מצגות ומשחקים לכל פרשה.
+- [הלכה](https://www.kol-toda.co.il/halacha/): קטלוג חומרים בהלכה לפי נושאים.
+- [משנה](https://www.kol-toda.co.il/mishna/): קטלוג חומרים על המשנה לפי מסכתות.
+- [גמרא](https://www.kol-toda.co.il/gemara/): חומרי לימוד בגמרא לכיתות ג–ו, לפי מסכת ודף.
+- [חגים ומועדים](https://www.kol-toda.co.il/chagim/): חומרים לכל חג ומועד.
+- [ימים מיוחדים](https://www.kol-toda.co.il/yamim/): ימים מיוחדים בלוח השנה שאינם חגים, לפי חודשים.
+- [מפתח הקטלוגים](https://www.kol-toda.co.il/catalogs/): מפתח לכל הקטלוגים באתר, עם חיפוש.
+- [חיפוש באתר](https://www.kol-toda.co.il/search/): חיפוש מהיר בכל החומרים של כל הקטלוגים.
+- [קישורים מומלצים](https://www.kol-toda.co.il/resources/): קישורים חיצוניים שנבדקו ידנית למאגרים תורניים.
+- [קטלוג האתר](https://www.kol-toda.co.il/catalog.html): כל המאמרים, השירים, הספרים והמשחקים של האתר.
+
+## ספרים
+
+- [ספרי יהודה טאוב](https://sfarim.kol-toda.co.il/): ספרים להורדה ולקריאה.
+
+## גדולי ישראל – דף לכל רב
+
+- [דון יצחק אברבנאל](https://www.kol-toda.co.il/gedolim/r/abarbanel.html): 1437–1508
+- [אביי](https://www.kol-toda.co.il/gedolim/r/abaye.html): 280–339
+- [אבא גוריון](https://www.kol-toda.co.il/gedolim/r/abba-gurion.html): המאה ה-2
+- [אבא חלקיה](https://www.kol-toda.co.il/gedolim/r/abba-hilkia.html): כ-50 לפנה״ס
+- [אבא תחנה החסיד](https://www.kol-toda.co.il/gedolim/r/abba-tachna.html)
+- [אבא יודן](https://www.kol-toda.co.il/gedolim/r/abba-yudan.html): המאה ה-2
+- [הרב יורם אברג&#x27;יל](https://www.kol-toda.co.il/gedolim/r/abergel.html): 1957–2015
+- [רבי יעקב אבוחצירא (אביר יעקב)](https://www.kol-toda.co.il/gedolim/r/abuhatzera.html): 1806–1880
+- [אהרן הכהן](https://www.kol-toda.co.il/gedolim/r/aharon.html): ב׳שס״ה–ב׳תפ״ז
+- [רבי עקיבא איגר](https://www.kol-toda.co.il/gedolim/r/akiva-eiger.html): 1761–1837
+- [רבי עקיבא](https://www.kol-toda.co.il/gedolim/r/akiva.html): כ-50–135 לספירה
+- [רבי שלמה אלקבץ – בעל לכה דודי](https://www.kol-toda.co.il/gedolim/r/alkabetz.html): כ-1505–1584
+- [האלשיך הקדוש](https://www.kol-toda.co.il/gedolim/r/alshich.html): 1507–1600
+- [אנשי כנסת הגדולה](https://www.kol-toda.co.il/gedolim/r/anshei-knesset.html): 520–300 לפנה״ס
+- [אנטיגנוס איש סוכו](https://www.kol-toda.co.il/gedolim/r/antignos.html): המאה ה-3 לפנה״ס
+- [ארבעת השבויים – רבנו חושיאל ורבנו חננאל](https://www.kol-toda.co.il/gedolim/r/arbaat-hashvuyim.html): המאה ה-10–11
+- [האר״י הקדוש](https://www.kol-toda.co.il/gedolim/r/arizal.html): 1534–1572
+- [הרב אריה לוין](https://www.kol-toda.co.il/gedolim/r/aryeh-levin.html): 1885–1969
+- [הרב מרדכי עטיה](https://www.kol-toda.co.il/gedolim/r/attia.html): 1895–1978
+- [עבדון בן הלל הפרעתוני](https://www.kol-toda.co.il/gedolim/r/avdon.html): ב׳תת״ג–ב׳תתי״א
+- [אבימלך בן גדעון](https://www.kol-toda.co.il/gedolim/r/avimelech.html): ב׳תשט״ז–ב׳תשי״ט
+- [הרב אברהם שפירא](https://www.kol-toda.co.il/gedolim/r/avraham-shapira.html): 1911–2007
+- [אברהם אבינו](https://www.kol-toda.co.il/gedolim/r/avraham.html): א׳תתקמ״ח–ב׳קכ״ג
+- [בעל התניא – האדמו״ר הזקן](https://www.kol-toda.co.il/gedolim/r/baal-hatanya.html): 1745–1812
+- [הבבא סאלי](https://www.kol-toda.co.il/gedolim/r/baba-sali.html): 1889–1984
+- [הב״ח – רבי יואל סירקיש](https://www.kol-toda.co.il/gedolim/r/bach.html): 1561–1640
+- [הרב אליהו בקשי-דורון](https://www.kol-toda.co.il/gedolim/r/bakshi-doron.html): 1941–2020
+- [בר קפרא](https://www.kol-toda.co.il/gedolim/r/bar-kapara.html): המאה ה-2–3
+- [רבי עובדיה מברטנורא](https://www.kol-toda.co.il/gedolim/r/bartenura.html): כ-1445–1515
+- [רבי ברוך בער ליבוביץ – בעל ברכת שמואל](https://www.kol-toda.co.il/gedolim/r/baruch-ber.html): 1866–1939
+- [רבי ברוך פרנקל תאומים](https://www.kol-toda.co.il/gedolim/r/baruch-frankel.html): 1760–1828
+- [רבי ברוך ממז&#x27;יבוז&#x27;](https://www.kol-toda.co.il/gedolim/r/baruch-mezhibozh.html): 1757–1811
+- [בבא בן בוטא](https://www.kol-toda.co.il/gedolim/r/bava-ben-buta.html): המאה ה-1 לפנה״ס
+- [משפחת בית גרמו](https://www.kol-toda.co.il/gedolim/r/beit-garmu.html): ימי בית שני
+- [רבי יוסף קארו](https://www.kol-toda.co.il/gedolim/r/beit-yosef.html): 1488–1575
+- [הבן איש חי](https://www.kol-toda.co.il/gedolim/r/ben-ish-hai.html): 1835–1909
+- [חכם בן ציון אבא שאול](https://www.kol-toda.co.il/gedolim/r/ben-zion-abba-shaul.html): 1924–1998
+- [בן זומא](https://www.kol-toda.co.il/gedolim/r/ben-zoma.html): המאה ה-2
+- [הרב זליג ראובן בנגיס](https://www.kol-toda.co.il/gedolim/r/bengis.html): 1864–1953
+- [הבעל שם טוב](https://www.kol-toda.co.il/gedolim/r/besht.html): 1698–1760
+- [מר בוסתנאי ראש הגולה](https://www.kol-toda.co.il/gedolim/r/bustanai.html): המאה ה-7
+- [הרב שלמה קרליבך](https://www.kol-toda.co.il/gedolim/r/carlebach.html): 1925–1994
+- [חכם שלום כהן](https://www.kol-toda.co.il/gedolim/r/chacham-shalom.html): 1930–2022
+- [החכם צבי – רבי צבי הירש אשכנזי](https://www.kol-toda.co.il/gedolim/r/chacham-tzvi.html): 1658–1718
+- [רבי חיים עוזר גרודזנסקי – בעל אחיעזר](https://www.kol-toda.co.il/gedolim/r/chaim-ozer.html): 1863–1940
+- [רבי חיים פלאג&#x27;י](https://www.kol-toda.co.il/gedolim/r/chaim-palachi.html): 1787–1868
+- [רבי חיים מוולוז&#x27;ין](https://www.kol-toda.co.il/gedolim/r/chaim-volozhin.html): 1749–1821
+- [הרב יעקב משה חרל״פ](https://www.kol-toda.co.il/gedolim/r/charlap.html): 1882–1951
+- [החתם סופר](https://www.kol-toda.co.il/gedolim/r/chatam-sofer.html): 1762–1839
+- [החזון איש](https://www.kol-toda.co.il/gedolim/r/chazon-ish.html): 1878–1953
+- [החיד״א](https://www.kol-toda.co.il/gedolim/r/chida.html): 1724–1806
+- [חזקיהו המלך](https://www.kol-toda.co.il/gedolim/r/chizkiyahu.html): ג׳קע״ד–ג׳רכ״ח
+- [החפץ חיים](https://www.kol-toda.co.il/gedolim/r/chofetz-chaim.html): 1839–1933
+- [רבנו בחיי אבן פקודה – בעל חובות הלבבות](https://www.kol-toda.co.il/gedolim/r/chovot-halevavot.html): כ-1050–1120
+- [החוזה מלובלין – רבי יעקב יצחק הורוביץ](https://www.kol-toda.co.il/gedolim/r/chozeh-lublin.html): 1745–1815
+- [דמא בן נתינה](https://www.kol-toda.co.il/gedolim/r/dama.html): המאה ה-1 לפנה״ס
+- [דניאל](https://www.kol-toda.co.il/gedolim/r/daniel.html): בגלות בבל
+- [דוד המלך](https://www.kol-toda.co.il/gedolim/r/david.html): ב׳תתנ״ד–ב׳תתקכ״ד
+- [הרב אליהו דסלר](https://www.kol-toda.co.il/gedolim/r/dessler.html): 1892–1953
+- [דבורה הנביאה](https://www.kol-toda.co.il/gedolim/r/devora.html): ימי השופטים
+- [הרב חיים דרוקמן](https://www.kol-toda.co.il/gedolim/r/druckman.html): 1932–2022
+- [הרב יהודה עדס](https://www.kol-toda.co.il/gedolim/r/edes.html): 1937–
+- [רבי אפרים אנקווא](https://www.kol-toda.co.il/gedolim/r/efraim-enkawa.html): 1359–1442
+- [אהוד בן גרא](https://www.kol-toda.co.il/gedolim/r/ehud.html): ב׳תקנ״ו–ב׳תרל״ו
+- [רבי אלעזר ברבי שמעון](https://www.kol-toda.co.il/gedolim/r/elazar-b-shimon.html): המאה ה-2
+- [רבי אלעזר ברבי צדוק](https://www.kol-toda.co.il/gedolim/r/elazar-b-tzadok.html): המאה ה-1–2
+- [רבי אלעזר איש ברתותא](https://www.kol-toda.co.il/gedolim/r/elazar-bartuta.html): המאה ה-2
+- [רבי אלעזר בן ערך](https://www.kol-toda.co.il/gedolim/r/elazar-ben-arach.html): המאה ה-1–2
+- [רבי אלעזר בן עזריה](https://www.kol-toda.co.il/gedolim/r/elazar-ben-azarya.html): המאה ה-1–2
+- [רבי אלעזר בן חרסום](https://www.kol-toda.co.il/gedolim/r/elazar-ben-harsom.html): המאה ה-2
+- [רבי אלעזר בן שמוע](https://www.kol-toda.co.il/gedolim/r/elazar-ben-shamua.html): המאה ה-2
+- [רבי אלחנן וסרמן](https://www.kol-toda.co.il/gedolim/r/elchanan.html): 1875–1941
+- [עלי הכהן](https://www.kol-toda.co.il/gedolim/r/eli.html): ב׳תשע״ג–ב׳תתע״א
+- [אליעזר עבד אברהם](https://www.kol-toda.co.il/gedolim/r/eliezer-avraham.html): בימי אברהם אבינו
+- [רבי אליעזר בן דגלאי](https://www.kol-toda.co.il/gedolim/r/eliezer-ben-daglai.html): ימי הבית השני
+- [רבי אליעזר בן הורקנוס](https://www.kol-toda.co.il/gedolim/r/eliezer.html): כ-40–117 לספירה
+- [רבי אלימלך מליז&#x27;נסק](https://www.kol-toda.co.il/gedolim/r/elimelech.html): 1717–1787
+- [אלישע הנביא](https://www.kol-toda.co.il/gedolim/r/elisha.html): בימי מלכי ישראל
+- [אליהו הנביא](https://www.kol-toda.co.il/gedolim/r/eliyahu.html): בימי אחאב
+- [אילון הזבולוני](https://www.kol-toda.co.il/gedolim/r/elon.html): ב׳תשצ״ג–ב׳תת״ג
+- [הרב יוסף שלום אלישיב](https://www.kol-toda.co.il/gedolim/r/elyashiv.html): 1910–2012
+- [רבי יהונתן אייבשיץ](https://www.kol-toda.co.il/gedolim/r/eybeschutz.html): כ-1694–1764
+- [עזרא הסופר](https://www.kol-toda.co.il/gedolim/r/ezra.html): עלה לירושלים בשנת ג׳תי״ג
+- [הרב יהודה פתייה](https://www.kol-toda.co.il/gedolim/r/fatiya.html): 1859–1942
+- [רבי משה פיינשטיין](https://www.kol-toda.co.il/gedolim/r/feinstein.html): 1895–1986
+- [רבי אליעזר יהודה פינקל](https://www.kol-toda.co.il/gedolim/r/finkel.html): 1877–1965
+- [הרב צבי פסח פרנק](https://www.kol-toda.co.il/gedolim/r/frank.html): 1873–1960
+- [רבי משה גלאנטי](https://www.kol-toda.co.il/gedolim/r/galante.html): כ-1525–1614
+- [המגיד רבי יעקב גלינסקי](https://www.kol-toda.co.il/gedolim/r/galinsky.html): 1920–2014
+- [רבן גמליאל הזקן](https://www.kol-toda.co.il/gedolim/r/gamliel-hazaken.html): כ-20 לפנה״ס – 50 לספירה
+- [רבן גמליאל דיבנה](https://www.kol-toda.co.il/gedolim/r/gamliel-yavne.html): כ-40–118 לספירה
+- [הרב מאיר יהודה גץ](https://www.kol-toda.co.il/gedolim/r/getz.html): 1924–1995
+- [גדעון](https://www.kol-toda.co.il/gedolim/r/gidon.html): ימי השופטים
+- [הרב שלמה גורן](https://www.kol-toda.co.il/gedolim/r/goren.html): 1918–1994
+- [הגאון מווילנה (הגר״א)](https://www.kol-toda.co.il/gedolim/r/gra.html): 1720–1797
+- [הרב חיים דוד הלוי](https://www.kol-toda.co.il/gedolim/r/haim-halevi.html): 1924–1998
+- [הרב חנן פורת](https://www.kol-toda.co.il/gedolim/r/hanan-porat.html): 1943–2011
+- [חנן הנחבא](https://www.kol-toda.co.il/gedolim/r/hanan.html): כ-40 לפנה״ס
+- [הרב הנזיר – הרב דוד כהן](https://www.kol-toda.co.il/gedolim/r/hanazir.html): 1887–1972
+- [רבי חנינא בר חמא](https://www.kol-toda.co.il/gedolim/r/hanina-bar-hama.html): המאה ה-3
+- [רבי חנינא בן דוסא](https://www.kol-toda.co.il/gedolim/r/hanina-ben-dosa.html): המאה ה-1
+- [רבי חנינא בן תרדיון](https://www.kol-toda.co.il/gedolim/r/hanina-ben-tradyon.html): המאה ה-2
+- [הרב הרצוג](https://www.kol-toda.co.il/gedolim/r/herzog.html): 1888–1959
+- [הלל הזקן](https://www.kol-toda.co.il/gedolim/r/hillel.html): כ-110 לפנה״ס – 10 לספירה
+- [רבי שמשון רפאל הירש](https://www.kol-toda.co.il/gedolim/r/hirsch.html): 1808–1888
+- [חוני המעגל](https://www.kol-toda.co.il/gedolim/r/honi.html): כ-65 לפנה״ס
+- [רבי אברהם אבן עזרא](https://www.kol-toda.co.il/gedolim/r/ibn-ezra.html): 1089–1164
+- [רבי ישראל משקלוב](https://www.kol-toda.co.il/gedolim/r/israel-mishklov.html): 1770–1839
+- [רבי איסר זלמן מלצר](https://www.kol-toda.co.il/gedolim/r/isser-zalman.html): 1870–1953
+- [אבצן – בועז](https://www.kol-toda.co.il/gedolim/r/ivtzan.html): ב׳תשפ״ו–ב׳תשצ״ג
+- [רבי רפאל כדיר צבאן](https://www.kol-toda.co.il/gedolim/r/kadir-tzaban.html): 1909–1994
+- [הרב יצחק כדורי](https://www.kol-toda.co.il/gedolim/r/kaduri.html): 1898–2006
+- [הרב יעקב חיים סופר – בעל כף החיים](https://www.kol-toda.co.il/gedolim/r/kaf-hachaim.html): כ-1870–1939
+- [הרב יוסף שלמה כהנמן](https://www.kol-toda.co.il/gedolim/r/kahaneman.html): 1888–1969
+- [הרב צבי הירש קלישר](https://www.kol-toda.co.il/gedolim/r/kalisher.html): 1795–1874
+- [הגאון רבי חיים קמיל](https://www.kol-toda.co.il/gedolim/r/kamil.html): 1933–2005
+- [הרב חיים קנייבסקי](https://www.kol-toda.co.il/gedolim/r/kanievsky.html): 1928–2022
+- [הרב יוסף קאפח](https://www.kol-toda.co.il/gedolim/r/kapach.html): 1917–2000
+- [הרב ניסים קרליץ](https://www.kol-toda.co.il/gedolim/r/karelitz.html): 1926–2019
+- [בעל קיצור שולחן ערוך – רבי שלמה גאנצפריד](https://www.kol-toda.co.il/gedolim/r/kitzur.html): 1804–1886
+- [רבי אהרן קוטלר](https://www.kol-toda.co.il/gedolim/r/kotler.html): 1892–1962
+- [הרבי מקוצק – רבי מנחם מנדל](https://www.kol-toda.co.il/gedolim/r/kotzk.html): 1787–1859
+- [לאה אמנו](https://www.kol-toda.co.il/gedolim/r/leah.html): בימי יעקב אבינו
+- [המשגיח רבי יחזקאל לוינשטיין](https://www.kol-toda.co.il/gedolim/r/levenstein.html): 1885–1974
+- [רבי לוי יצחק מברדיצ&#x27;ב](https://www.kol-toda.co.il/gedolim/r/levi-yitzhak.html): 1740–1809
+- [בעל הלבושים – רבי מרדכי יפה](https://www.kol-toda.co.il/gedolim/r/levush.html): 1530–1612
+- [הרב אהרן ליכטנשטיין](https://www.kol-toda.co.il/gedolim/r/lichtenstein.html): 1933–2015
+- [רבי אליהו לופיאן](https://www.kol-toda.co.il/gedolim/r/lopian.html): 1876–1970
+- [הרבי מלובביץ&#x27;](https://www.kol-toda.co.il/gedolim/r/lubavitch.html): 1902–1994
+- [המגן אברהם – רבי אברהם אבלי גומבינר](https://www.kol-toda.co.il/gedolim/r/magen-avraham.html): 1637–1682
+- [המגיד מדובנא](https://www.kol-toda.co.il/gedolim/r/magid-dubno.html): 1741–1804
+- [המגיד ממזריטש](https://www.kol-toda.co.il/gedolim/r/magid.html): כ-1704–1772
+- [המהר״ל מפראג](https://www.kol-toda.co.il/gedolim/r/maharal.html): כ-1520–1609
+- [מהר״ם מרוטנבורג](https://www.kol-toda.co.il/gedolim/r/maharam-rothenburg.html): כ-1220–1293
+- [הרבי המהר״ש](https://www.kol-toda.co.il/gedolim/r/maharash.html): 1834–1882
+- [המהרש״א – רבי שמואל אליעזר איידלס](https://www.kol-toda.co.il/gedolim/r/maharsha.html): 1555–1631
+- [המלבי״ם](https://www.kol-toda.co.il/gedolim/r/malbim.html): 1809–1879
+- [מר עוקבא](https://www.kol-toda.co.il/gedolim/r/mar-ukva.html): המאה ה-3
+- [מר זוטרא ראש הגולה](https://www.kol-toda.co.il/gedolim/r/mar-zutra-reish-galuta.html): המאה ה-6
+- [מר זוטרא](https://www.kol-toda.co.il/gedolim/r/mar-zutra.html): המאה ה-4–5
+- [הרב יוסף משאש](https://www.kol-toda.co.il/gedolim/r/mashash.html): 1892–1974
+- [הרב מאיר מאזוז](https://www.kol-toda.co.il/gedolim/r/mazuz.html): 1945–2025
+- [רבי מאיר חדש](https://www.kol-toda.co.il/gedolim/r/meir-chadash.html): 1898–1989
+- [רבי מאיר שפירא מלובלין](https://www.kol-toda.co.il/gedolim/r/meir-shapiro.html): 1887–1933
+- [רבי מאיר](https://www.kol-toda.co.il/gedolim/r/meir.html): כ-110–175 לספירה
+- [רבי מנחם ברבי יוסי](https://www.kol-toda.co.il/gedolim/r/menachem-b-yosi.html): המאה ה-2
+- [רבי אביגדור מילר](https://www.kol-toda.co.il/gedolim/r/miller.html): 1908–2001
+- [מרים הנביאה](https://www.kol-toda.co.il/gedolim/r/miriam.html): ב׳שס״ב–ב׳תפ״ז
+- [האדמו״ר האמצעי](https://www.kol-toda.co.il/gedolim/r/mittler.html): 1773–1827
+- [הרב שמואל מוהליבר](https://www.kol-toda.co.il/gedolim/r/mohliver.html): 1824–1898
+- [סר משה מונטיפיורי](https://www.kol-toda.co.il/gedolim/r/montefiore.html): 1784–1885
+- [הרב מרדכי אליהו](https://www.kol-toda.co.il/gedolim/r/mordechai-eliyahu.html): 1929–2010
+- [מרדכי היהודי](https://www.kol-toda.co.il/gedolim/r/mordechai.html): בימי אחשורוש
+- [משה רבנו](https://www.kol-toda.co.il/gedolim/r/moshe.html): ב׳שס״ח–ב׳תפ״ח
+- [הרב סלמאן מוצפי](https://www.kol-toda.co.il/gedolim/r/moutzafi.html): 1900–1974
+- [רבי נחמן מברסלב](https://www.kol-toda.co.il/gedolim/r/nachman.html): 1772–1810
+- [נחום איש גמזו](https://www.kol-toda.co.il/gedolim/r/nachum.html): כ-30–115 לספירה
+- [נקדימון בן גוריון](https://www.kol-toda.co.il/gedolim/r/nakdimon.html): המאה ה-1
+- [נעמי](https://www.kol-toda.co.il/gedolim/r/naomi.html): ימי השופטים
+- [נחמה ליבוביץ](https://www.kol-toda.co.il/gedolim/r/nechama-leibowitz.html): 1905–1997
+- [נחמיה](https://www.kol-toda.co.il/gedolim/r/nechemia.html): עלה לירושלים ובנה את חומותיה
+- [רבי אהרן נמירובסקי](https://www.kol-toda.co.il/gedolim/r/nemirovsky.html): המאה ה-20
+- [הרב משה צבי נריה](https://www.kol-toda.co.il/gedolim/r/neria.html): 1913–1995
+- [הנצי״ב מוולוז&#x27;ין](https://www.kol-toda.co.il/gedolim/r/netziv.html): 1816–1893
+- [הרב יצחק נסים](https://www.kol-toda.co.il/gedolim/r/nisim.html): 1895–1981
+- [נתאי הארבלי](https://www.kol-toda.co.il/gedolim/r/nitai.html): המאה ה-2 לפנה״ס
+- [נח הצדיק](https://www.kol-toda.co.il/gedolim/r/noach.html): לפני אברהם אבינו, בדור המבול
+- [הנודע ביהודה – רבי יחזקאל לנדא](https://www.kol-toda.co.il/gedolim/r/noda-beyehuda.html): 1713–1793
+- [האוהב ישראל מאפטא](https://www.kol-toda.co.il/gedolim/r/ohev-israel.html): 1748–1825
+- [אור החיים הקדוש – רבי חיים בן עטר](https://www.kol-toda.co.il/gedolim/r/ohr-hachaim.html): 1696–1743
+- [אונקלוס הגר](https://www.kol-toda.co.il/gedolim/r/onkelos.html): המאה ה-2
+- [רבי מאיר שמחה מדווינסק (האור שמח)](https://www.kol-toda.co.il/gedolim/r/or-sameach.html): 1843–1926
+- [רבי אושעיא](https://www.kol-toda.co.il/gedolim/r/oshaya.html): המאה ה-3
+- [עתניאל בן קנז](https://www.kol-toda.co.il/gedolim/r/otniel.html): ימי השופטים
+- [הרב עובדיה יוסף](https://www.kol-toda.co.il/gedolim/r/ovadia.html): 1920–2013
+- [האדמו״ר מפיאסצנה](https://www.kol-toda.co.il/gedolim/r/piaseczno.html): 1889–1943
+- [רבי פנחס בן יאיר](https://www.kol-toda.co.il/gedolim/r/pinchas-ben-yair.html): המאה ה-2
+- [הרב שמשון דוד פינקוס](https://www.kol-toda.co.il/gedolim/r/pinkus.html): 1944–2001
+- [הראב״ד – בעל ההשגות](https://www.kol-toda.co.il/gedolim/r/raavad.html): כ-1120–1198
+- [רבה בר בר חנה](https://www.kol-toda.co.il/gedolim/r/rabba-bar-bar-hana.html): המאה ה-3
+- [רבה בר נחמני](https://www.kol-toda.co.il/gedolim/r/rabba.html): המאה ה-3–4
+- [רבנן סבוראי – חכמי הסבוראים](https://www.kol-toda.co.il/gedolim/r/rabbanan-savorai.html): 500–689
+- [רבנו גרשום מאור הגולה](https://www.kol-toda.co.il/gedolim/r/rabbenu-gershom.html): 960–1028
+- [רבנו תם](https://www.kol-toda.co.il/gedolim/r/rabbenu-tam.html): 1100–1171
+- [רבנו יונה מגירונדי](https://www.kol-toda.co.il/gedolim/r/rabbenu-yona.html): כ-1210–1263
+- [רבי אבהו](https://www.kol-toda.co.il/gedolim/r/rabbi-abahu.html): המאה ה-3–4
+- [רבי פרידא](https://www.kol-toda.co.il/gedolim/r/rabbi-frida.html): המאה ה-3
+- [רבי חלפתא](https://www.kol-toda.co.il/gedolim/r/rabi-halafta.html): המאה ה-2
+- [רבי חייא](https://www.kol-toda.co.il/gedolim/r/rabi-hiya.html): כ-160–230 לספירה
+- [רבי צדוק](https://www.kol-toda.co.il/gedolim/r/rabi-tzadok.html): המאה ה-1
+- [רבי יונתן](https://www.kol-toda.co.il/gedolim/r/rabi-yonatan.html): המאה ה-2
+- [רחל אמנו](https://www.kol-toda.co.il/gedolim/r/rachel.html): נפטרה בי״א בחשוון
+- [הרמב״ם](https://www.kol-toda.co.il/gedolim/r/rambam.html): 1138–1204
+- [הרמב״ן](https://www.kol-toda.co.il/gedolim/r/ramban.html): 1194–1270
+- [הרמח״ל](https://www.kol-toda.co.il/gedolim/r/ramchal.html): 1707–1746
+- [רב סעדיה גאון](https://www.kol-toda.co.il/gedolim/r/rasag.html): 882–942
+- [הרבי הרש״ב](https://www.kol-toda.co.il/gedolim/r/rashab.html): 1860–1920
+- [הרש״ש – רבי שלום שרעבי](https://www.kol-toda.co.il/gedolim/r/rashash.html): 1720–1777
+- [הרשב״א](https://www.kol-toda.co.il/gedolim/r/rashba.html): 1235–1310
+- [רבן שמעון בן גמליאל](https://www.kol-toda.co.il/gedolim/r/rashbag.html): המאה ה-2
+- [הרשב״ם](https://www.kol-toda.co.il/gedolim/r/rashbam.html): כ-1080–1160
+- [רבי שמעון בר יוחאי](https://www.kol-toda.co.il/gedolim/r/rashbi.html): כ-100–160 לספירה
+- [רש״י](https://www.kol-toda.co.il/gedolim/r/rashi.html): 1040–1105
+- [רב אחאי גאון](https://www.kol-toda.co.il/gedolim/r/rav-achai.html): המאה ה-8
+- [רב עמרם גאון](https://www.kol-toda.co.il/gedolim/r/rav-amram.html): המאה ה-9
+- [רב אשי](https://www.kol-toda.co.il/gedolim/r/rav-ashi.html): 352–427
+- [רב חנן מאישקיא](https://www.kol-toda.co.il/gedolim/r/rav-chanan-ishkia.html): המאה ה-6
+- [רב חסדא](https://www.kol-toda.co.il/gedolim/r/rav-chisda.html): המאה ה-3
+- [רב האי גאון](https://www.kol-toda.co.il/gedolim/r/rav-hai.html): 939–1038
+- [רב הונא](https://www.kol-toda.co.il/gedolim/r/rav-huna.html): המאה ה-3
+- [הראי״ה קוק](https://www.kol-toda.co.il/gedolim/r/rav-kook.html): 1865–1935
+- [רב נחמן](https://www.kol-toda.co.il/gedolim/r/rav-nachman.html): המאה ה-4
+- [רב ניסים גאון](https://www.kol-toda.co.il/gedolim/r/rav-nissim-gaon.html): כ-990–1062
+- [רב פפא](https://www.kol-toda.co.il/gedolim/r/rav-papa.html): המאה ה-4
+- [רב שרירא גאון](https://www.kol-toda.co.il/gedolim/r/rav-sherira.html): 906–1006
+- [רב יהודאי גאון](https://www.kol-toda.co.il/gedolim/r/rav-yehudai.html): המאה ה-8
+- [רב יוסף](https://www.kol-toda.co.il/gedolim/r/rav-yosef.html): המאה ה-4
+- [רב (אבא אריכא)](https://www.kol-toda.co.il/gedolim/r/rav.html): 175–247
+- [רבא](https://www.kol-toda.co.il/gedolim/r/rava.html): 280–352
+- [רבינא](https://www.kol-toda.co.il/gedolim/r/ravina.html): המאה ה-5
+- [הרבי הריי״צ](https://www.kol-toda.co.il/gedolim/r/rayatz.html): 1880–1950
+- [רבי חיים מבריסק – רבי חיים הלוי סולובייצ׳יק](https://www.kol-toda.co.il/gedolim/r/reb-chaim-brisk.html): 1853–1918
+- [רבי יהודה הנשיא](https://www.kol-toda.co.il/gedolim/r/rebi.html): כ-135–219 לספירה
+- [ריש לקיש](https://www.kol-toda.co.il/gedolim/r/reish-lakish.html): 200–275
+- [הרמ״א](https://www.kol-toda.co.il/gedolim/r/rema.html): 1530–1572
+- [הר״י מיגאש](https://www.kol-toda.co.il/gedolim/r/ri-migash.html): 1077–1141
+- [הרי״ף](https://www.kol-toda.co.il/gedolim/r/rif.html): 1013–1103
+- [רבי יהודה הלוי](https://www.kol-toda.co.il/gedolim/r/rihal.html): 1075–1141
+- [רבי צבי הירש מרימנוב](https://www.kol-toda.co.il/gedolim/r/rimanov.html): 1778–1847
+- [הריב״ש – רבי יצחק בר ששת](https://www.kol-toda.co.il/gedolim/r/rivash.html): 1326–1408
+- [רבי נפתלי צבי מרופשיץ](https://www.kol-toda.co.il/gedolim/r/ropshitz.html): 1760–1827
+- [הרא״ש](https://www.kol-toda.co.il/gedolim/r/rosh.html): 1250–1327
+- [הרב אליהו רוטנברג](https://www.kol-toda.co.il/gedolim/r/rotenberg.html): כ-1940–2025
+- [רבי ישראל מרוז׳ין](https://www.kol-toda.co.il/gedolim/r/ruzhin.html): 1796–1850
+- [רבן יוחנן בן זכאי](https://www.kol-toda.co.il/gedolim/r/ryb-z.html): כ-30 לפנה״ס – 90 לספירה
+- [הרב יונתן זקס](https://www.kol-toda.co.il/gedolim/r/sacks.html): 1948–2020
+- [רבי ישראל סלנטר](https://www.kol-toda.co.il/gedolim/r/salanter.html): 1810–1883
+- [רבי חיים מצאנז – בעל דברי חיים](https://www.kol-toda.co.il/gedolim/r/sanz.html): 1797–1876
+- [שרה אמנו](https://www.kol-toda.co.il/gedolim/r/sara.html): א׳תתקנ״ח–ב׳פ״ה
+- [רבי משה לייב מסאסוב](https://www.kol-toda.co.il/gedolim/r/sasov.html): 1745–1807
+- [שרה שנירר](https://www.kol-toda.co.il/gedolim/r/schenirer.html): 1883–1935
+- [הרב יואל שוורץ](https://www.kol-toda.co.il/gedolim/r/schwartz.html): 1939–2022
+- [השפת אמת – רבי יהודה אריה לייב אלתר](https://www.kol-toda.co.il/gedolim/r/sfat-emet.html): 1847–1905
+- [רבי שלום שבזי](https://www.kol-toda.co.il/gedolim/r/shabazi.html): 1619–כ-1720
+- [הש״ך – רבי שבתי הכהן](https://www.kol-toda.co.il/gedolim/r/shach-hakohen.html): 1622–1663
+- [הרב אלעזר מנחם שך](https://www.kol-toda.co.il/gedolim/r/shach.html): 1899–2001
+- [הרב שלום משאש](https://www.kol-toda.co.il/gedolim/r/shalom-mashash.html): 1909–2003
+- [שמאי הזקן](https://www.kol-toda.co.il/gedolim/r/shamai.html): כ-70 לפנה״ס – 30 לספירה
+- [שמגר בן ענת](https://www.kol-toda.co.il/gedolim/r/shamgar.html): ב׳תרל״ו
+- [שאול המלך](https://www.kol-toda.co.il/gedolim/r/shaul.html): מלך בשנת ב׳תתפ״ב
+- [רבי שמעון בר בא](https://www.kol-toda.co.il/gedolim/r/shimon-bar-ba.html): המאה ה-3
+- [רבי שמעון בן אלעזר](https://www.kol-toda.co.il/gedolim/r/shimon-ben-elazar.html): המאה ה-2
+- [רבי שמעון בן חלפתא](https://www.kol-toda.co.il/gedolim/r/shimon-ben-halafta.html): המאה ה-2–3
+- [שמעון בן שטח](https://www.kol-toda.co.il/gedolim/r/shimon-ben-shatach.html): כ-80 לפנה״ס
+- [שמעון הצדיק](https://www.kol-toda.co.il/gedolim/r/shimon-hatzadik.html): כ-300 לפנה״ס
+- [שמשון](https://www.kol-toda.co.il/gedolim/r/shimshon.html): ימי השופטים
+- [רבי שמעון שקופ – בעל שערי יושר](https://www.kol-toda.co.il/gedolim/r/shkop.html): 1859–1939
+- [השל״ה הקדוש](https://www.kol-toda.co.il/gedolim/r/shla.html): כ-1558–1630
+- [הרב שלמה זלמן אויערבך](https://www.kol-toda.co.il/gedolim/r/shlomo-zalman.html): 1910–1995
+- [שלמה המלך](https://www.kol-toda.co.il/gedolim/r/shlomo.html): ב׳תתקי״ב–ב׳תתקס״ד
+- [שמעיה ואבטליון](https://www.kol-toda.co.il/gedolim/r/shmaya-avtalyon.html): המאה ה-1 לפנה״ס
+- [שמואל הקטן](https://www.kol-toda.co.il/gedolim/r/shmuel-hakatan.html): המאה ה-1
+- [רבי שמואל הנגיד](https://www.kol-toda.co.il/gedolim/r/shmuel-hanagid.html): 993–1056
+- [שמואל הנביא](https://www.kol-toda.co.il/gedolim/r/shmuel-hanavi.html): ב׳תת״ל–ב׳תתפ״ב
+- [שמואל (האמורא)](https://www.kol-toda.co.il/gedolim/r/shmuel.html): 165–254
+- [רבי חיים שמואלביץ](https://www.kol-toda.co.il/gedolim/r/shmuelevitz.html): 1902–1979
+- [הרב שלום שבדרון](https://www.kol-toda.co.il/gedolim/r/shvadron.html): 1912–1997
+- [רבי שמחה בונים מפשיסחא](https://www.kol-toda.co.il/gedolim/r/simcha-bunim.html): כ-1765–1827
+- [הרב שמחה הכהן קוק](https://www.kol-toda.co.il/gedolim/r/simcha-kook.html): 1930–2022
+- [הרב יוסף חיים זוננפלד](https://www.kol-toda.co.il/gedolim/r/sonnenfeld.html): 1848–1932
+- [הרב אהרן יהודה לייב שטינמן](https://www.kol-toda.co.il/gedolim/r/steinman.html): 1914–2017
+- [הסטייפלר](https://www.kol-toda.co.il/gedolim/r/steipler.html): 1899–1985
+- [רבי טרפון](https://www.kol-toda.co.il/gedolim/r/tarfon.html): כ-50–130 לספירה
+- [פרופ&#x27; בן ציון טבגר](https://www.kol-toda.co.il/gedolim/r/tavger.html): 1930–1983
+- [הט״ז – רבי דוד הלוי סגל](https://www.kol-toda.co.il/gedolim/r/taz.html): 1586–1667
+- [הרב יששכר שלמה טייכטל](https://www.kol-toda.co.il/gedolim/r/teichtal.html): 1885–1945
+- [תולע בן פואה](https://www.kol-toda.co.il/gedolim/r/tola.html): ב׳תשי״ט–ב׳תשמ״ב
+- [בעל תוספות יום טוב – רבי יום טוב ליפמן הלר](https://www.kol-toda.co.il/gedolim/r/tosfot-yom-tov.html): 1579–1654
+- [בעל הטורים](https://www.kol-toda.co.il/gedolim/r/tur.html): כ-1269–1343
+- [הרב יהודה צדקה](https://www.kol-toda.co.il/gedolim/r/tzadka.html): 1910–1991
+- [רבי צדוק הכהן מלובלין](https://www.kol-toda.co.il/gedolim/r/tzadok-hakohen.html): 1823–1900
+- [בנות צלפחד](https://www.kol-toda.co.il/gedolim/r/tzelofchad-daughters.html): דור יוצאי מצרים (בימי משה רבנו)
+- [הצמח צדק](https://www.kol-toda.co.il/gedolim/r/tzemach-tzedek.html): 1789–1866
+- [הציץ אליעזר – הרב אליעזר יהודה ולדנברג](https://www.kol-toda.co.il/gedolim/r/tzitz-eliezer.html): 1915–2006
+- [הרצי״ה קוק](https://www.kol-toda.co.il/gedolim/r/tzvi-yehuda.html): 1891–1982
+- [הרב איסר יהודה אונטרמן](https://www.kol-toda.co.il/gedolim/r/unterman.html): 1886–1976
+- [הרב עוזיאל](https://www.kol-toda.co.il/gedolim/r/uziel.html): 1880–1953
+- [הרב אלישע וישליצקי](https://www.kol-toda.co.il/gedolim/r/vishlitzky.html): 1954–2019
+- [הרב יעקב מאיר](https://www.kol-toda.co.il/gedolim/r/yaakov-meir.html): 1856–1939
+- [יעקב אבינו](https://www.kol-toda.co.il/gedolim/r/yaakov.html): ב׳ק״ח–ב׳רנ״ה
+- [היעב״ץ – רבי יעקב עמדין](https://www.kol-toda.co.il/gedolim/r/yaavetz.html): 1698–1776
+- [יאיר הגלעדי](https://www.kol-toda.co.il/gedolim/r/yair-hagiladi.html): ב׳תשמ״ב–ב׳תשס״ד
+- [רבי ינאי](https://www.kol-toda.co.il/gedolim/r/yanai.html): המאה ה-3
+- [יחזקאל הנביא](https://www.kol-toda.co.il/gedolim/r/yechezkel.html): בגלות בבל
+- [רבי יהושע בן לוי](https://www.kol-toda.co.il/gedolim/r/yehoshua-ben-levi.html): המאה ה-3
+- [יהושע בן פרחיה](https://www.kol-toda.co.il/gedolim/r/yehoshua-ben-perachya.html): המאה ה-2 לפנה״ס
+- [יהושע בן נון](https://www.kol-toda.co.il/gedolim/r/yehoshua-bin-nun.html): ב׳ת״ו–ב׳תקט״ז
+- [רבי יהושע בן חנניה](https://www.kol-toda.co.il/gedolim/r/yehoshua.html): כ-40–117 לספירה
+- [רבי יהודה בר אלעאי](https://www.kol-toda.co.il/gedolim/r/yehuda-bar-ilai.html): המאה ה-2
+- [רבי יהודה בן בבא](https://www.kol-toda.co.il/gedolim/r/yehuda-ben-bava.html): המאה ה-2
+- [רבי יהודה החסיד](https://www.kol-toda.co.il/gedolim/r/yehuda-hachasid.html): 1150–1217
+- [ישעיהו הנביא](https://www.kol-toda.co.il/gedolim/r/yeshayahu.html): בימי עוזיהו, יותם, אחז וחזקיהו
+- [רבי אלכסנדר זיסקינד מהוראדנא](https://www.kol-toda.co.il/gedolim/r/yesod-veshoresh.html): כ-1738–1794
+- [יפתח הגלעדי](https://www.kol-toda.co.il/gedolim/r/yiftach.html): ב׳תשפ״א–ב׳תשפ״ז
+- [ירמיהו הנביא](https://www.kol-toda.co.il/gedolim/r/yirmiyahu.html): מימי יאשיהו ועד אחרי החורבן
+- [רבי ישמעאל ברבי יוסי](https://www.kol-toda.co.il/gedolim/r/yishmael-b-yosi.html): המאה ה-2–3
+- [רבי ישמעאל בן אלישע](https://www.kol-toda.co.il/gedolim/r/yishmael.html): כ-60–135 לספירה
+- [הרב שאול ישראלי](https://www.kol-toda.co.il/gedolim/r/yisraeli.html): 1909–1995
+- [יצחק אבינו](https://www.kol-toda.co.il/gedolim/r/yitzchak.html): ב׳מ״ח–ב׳רכ״ח
+- [רבי יוחנן](https://www.kol-toda.co.il/gedolim/r/yochanan.html): 180–279
+- [יוכבד סגל](https://www.kol-toda.co.il/gedolim/r/yocheved-segal.html): 1910–2006
+- [יונה הנביא](https://www.kol-toda.co.il/gedolim/r/yona.html): בימי ירבעם בן יואש
+- [יונתן בן עוזיאל](https://www.kol-toda.co.il/gedolim/r/yonatan-ben-uziel.html): המאה ה-1
+- [יוסף משיתא](https://www.kol-toda.co.il/gedolim/r/yosef-mishita.html): ימי החורבן
+- [יוסף הצדיק](https://www.kol-toda.co.il/gedolim/r/yosef.html): ב׳קצ״ט–ב׳ש״ט
+- [יאשיהו המלך](https://www.kol-toda.co.il/gedolim/r/yoshiyahu.html): ג׳רע״ז–ג׳שט״ז
+- [רבי יוסי בן חלפתא](https://www.kol-toda.co.il/gedolim/r/yosi-ben-halafta.html): המאה ה-2
+- [יוסי בן יוחנן איש ירושלים](https://www.kol-toda.co.il/gedolim/r/yosi-ben-yochanan.html): המאה ה-2 לפנה״ס
+- [יוסי בן יועזר](https://www.kol-toda.co.il/gedolim/r/yosi-ben-yoezer.html): המאה ה-2 לפנה״ס
+- [רבי זכאי דכבול](https://www.kol-toda.co.il/gedolim/r/zakai-dkabul.html): המאה ה-3
+- [רבי זירא](https://www.kol-toda.co.il/gedolim/r/zeira.html): המאה ה-3–4
+- [הרב יצחק זילבר](https://www.kol-toda.co.il/gedolim/r/zilber.html): 1917–2004
+- [הרב אברהם צוקרמן](https://www.kol-toda.co.il/gedolim/r/zuckerman.html): 1915–2013
