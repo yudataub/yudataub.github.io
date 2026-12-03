@@ -1,8 +1,8 @@
 {
- "version": "1.6.6",
+ "version": "1.6.7",
  "url": "https://www.kol-toda.co.il/kol-toda-files/teacher-tools/claude-window/claude-window-setup.zip",
- "size": 129013,
- "sha256": "840b4db41bd49250de523db922efa02dc8674bfa6f4a698be2705f1e388d1330",
- "sig": "0fc8Dtd+s8GX89bE1aZj1Z2etk215MLC9iJLtOKVcpvdcw/eK6H6fQnBx6NwyjcVo4mKKPx8JPp/TFYo/LneAQ==",
+ "size": 129031,
+ "sha256": "55a1aef07d1435a9a0f950b9ec2e8e0ca21b1d60591b8146e9e5cacb199e7738",
+ "sig": "FKgRY8Ue7ocPauWGTUa3HWatJT2FQIGSByiadlQWTYsI94/3/ZjYml8Y7PxdcUqvu4MYoimWrBAPLW44ijKhCg==",
  "date": "2026-12-03"
 }
