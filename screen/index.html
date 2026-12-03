@@ -19,13 +19,14 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background
 /* אזור בטוח: 5% מכל צד */
 #safe{position:fixed;top:5vh;bottom:5vh;left:5vw;right:5vw;display:flex;flex-direction:column;overflow:hidden}
 #stage{position:relative;flex:1 1 auto;min-height:0;border-radius:2.4vh;overflow:hidden;background:var(--dark)}
-.layer{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;overflow:hidden;z-index:1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.layer{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;overflow:hidden;z-index:1}
+.layer.fx{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .layer.on{opacity:1}
 .layer.top{z-index:2}
 .layer.over{z-index:3}
 
 /* מעברים בין שקופיות (2.12.2026). שם המעבר: "transition" בשקופית, או ברירת המחדל הכללית */
-#stage{perspective:160vh}
+#stage.fx3d{perspective:160vh}
 .layer.fx{animation-duration:1.2s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.45,0,.2,1)}
 @keyframes fxin-fade{from{opacity:0}to{opacity:1}}
 @keyframes fxin-push-l{from{transform:translateX(100%)}to{transform:none}}
@@ -108,7 +109,7 @@ html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background
 </style>
 <meta property="og:title" content="מסך בית הספר">
 <meta property="og:description" content="מסך בית הספר">
-<meta property="og:image" content="https://www.kol-toda.co.il/kol-toda-og/og/sr-screen-index.jpg">
+<meta property="og:image" content="https://www.kol-toda.co.il/screen/og/sr-screen-index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.kol-toda.co.il/screen/">
@@ -316,6 +317,14 @@ function pickList(){
 // ---------- מצגת ----------
 function secondsOf(s){return FORCE_SEC?Math.max(2,FORCE_SEC):Math.max(2,Number(s.seconds)||(cfg?cfg.slideSeconds:10));}
 function schedule(ms){clearTimeout(slideTimer);slideTimer=setTimeout(advance,ms);}
+// שומר (3.12.2026): אם שום שקופית לא התחלפה 6 דקות – ממשיכים לבד; אם זה חוזר 3 פעמים – טוענים את הדף מחדש
+var shownAt=Date.now(),stuckCount=0;
+setInterval(function(){
+  if(Date.now()-shownAt<6*60*1000)return;
+  stuckCount++;shownAt=Date.now();
+  if(stuckCount>=3){location.reload();return;}
+  try{advance();}catch(e){location.reload();}
+},20000);
 
 function advance(){
   clearTimeout(slideTimer);
@@ -433,7 +442,11 @@ function display(i,s){
   var root=build(s);
   next.appendChild(root);
   fit(root);
-  var fx=fxOf(s),D=FX[fx],dur=D.d==null?1200:D.d;
+  var media=s.type==='video'||s.type==='youtube'||prev.getElementsByTagName('video').length>0;
+  var fx=media?'cut':fxOf(s),D=FX[fx],dur=D.d==null?1200:D.d;   // סרטון: בלי אפקט (3.12.2026 – בטלוויזיה נתקע)
+  shownAt=Date.now();
+  try{
+  document.getElementById('stage').className=dur&&/flip|cube|gallery|ferris|peel|fall/.test(fx)?'fx3d':'';
   clearFx(prev);clearFx(next);
   prev.className='layer on';
   next.className='layer top';
@@ -445,12 +458,13 @@ function display(i,s){
     if(D.out){prev.className='layer on fx fxout-'+fx;prev.style.animationName='fxout-'+fx;}
   }
   next.style.animationDuration=prev.style.animationDuration=dur+'ms';
+  }catch(e){dur=0;prev.className='layer';next.className='layer top on';}
   lastFxShown=fx;
   cur=1-cur;idx=i;
   setTimeout(function(){
     if(layers[cur]!==next)return;
     prev.className='layer';prev.style.animationName='';clearFx(prev);stopMedia(prev);prev.innerHTML='';
-    next.className='layer top on';next.style.animationName='';clearFx(next);
+    next.className='layer top on';next.style.animationName='';clearFx(next);document.getElementById('stage').className='';
   },dur+200);
   videoOn=s.type==='video'||s.type==='youtube';
   if(s.type==='youtube')playYouTube(root,s);
