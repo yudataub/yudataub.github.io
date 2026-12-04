@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מְעַכֵּב אוֹ הִדּוּר? – משחק מיון בהלכות חנוכה</title>
+<meta name="description" content="משחק מיון בהלכות חנוכה לכיתות ג׳–ו׳: לכל מקרה בוחרים – לא יצא, מצווה ולא מעכב, או הידור. עם ניקוד, הסבר אחרי כל תשובה וחנוכייה שנדלקת · בחינם">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f1535;--bg2:#2a1659;--ink:#fff7e6;--soft:#d9cfee;--card:#fffaf0;--cardink:#22203a;
+  --a:#e5484d;--b:#3b82f6;--c:#16a34a;--gold:#fbbf24;--gold2:#f59e0b;--ok:#22c55e;--bad:#ef4444}
+:root[data-theme="light"]{--bg1:#fff4dc;--bg2:#ffe1b8;--ink:#2a1f10;--soft:#6b5a40}
+*{box-sizing:border-box}
+html{background:var(--bg2)}
+html,body{margin:0;min-height:100%}
+body{font-family:"Heebo",Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(900px 500px at 80% -10%,rgba(251,191,36,.25),transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+.wrap{max-width:760px;margin:auto;padding:14px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.top a{color:var(--soft)}
+.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-weight:700}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;text-align:center;font-size:clamp(30px,6vw,46px);margin:8px 0 2px;color:var(--gold);text-shadow:0 0 22px rgba(251,191,36,.45)}
+.lead{text-align:center;color:var(--soft);margin:0 0 10px;font-size:17px}
+/* menorah */
+.menorah{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,14px);height:96px;margin:6px 0 4px}
+.cn{position:relative;width:clamp(12px,3vw,18px);height:46px;border-radius:4px 4px 2px 2px;background:linear-gradient(#e8ecff,#b9c0e8)}
+.cn.sh{height:62px}
+.cn::before{content:"";position:absolute;left:50%;top:-24px;width:14px;height:22px;transform:translateX(-50%) scale(0);
+  background:radial-gradient(circle at 50% 70%,#fff7c2 0 20%,#fbbf24 45%,#f97316 75%,transparent 76%);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 10px #fbbf24)}
+.cn.lit::before{transform:translateX(-50%) scale(1);animation:fl 1.4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateX(-50%) scale(1.08) rotate(3deg)}}
+.base{height:8px;width:min(330px,80%);margin:0 auto 12px;border-radius:6px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+/* screens */
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lv{border-radius:18px;padding:12px;color:#fff;text-align:center;font-family:"Frank Ruhl Libre",serif;font-size:19px;line-height:1.35}
+.lv b{display:block;font-size:24px}
+.lv.a{background:linear-gradient(150deg,#f87171,var(--a))}.lv.b{background:linear-gradient(150deg,#60a5fa,var(--b))}.lv.c{background:linear-gradient(150deg,#4ade80,var(--c))}
+.go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.big{font-family:"Heebo",sans-serif;font-weight:900;font-size:21px;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;color:#2a1600;
+  background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 5px 0 #a16207,0 10px 22px rgba(0,0,0,.3);transition:.12s}
+.big:hover{transform:translateY(-2px)}.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a16207}
+.big.sec{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:none;border:2px solid rgba(255,255,255,.35)}
+/* play */
+.hud{display:flex;justify-content:space-between;gap:8px;margin:4px 0 10px;font-weight:700}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s}
+.card{background:var(--card);color:var(--cardink);border-radius:24px;padding:22px 20px;min-height:150px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(23px,4.6vw,31px);line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35);position:relative}
+.card .num{position:absolute;top:10px;right:14px;font-family:"Heebo";font-size:14px;color:#8a83a8;font-weight:700}
+.card.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.card.pop{animation:pp .4s}@keyframes pp{50%{transform:scale(1.04)}}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opt{border:0;border-radius:20px;padding:14px 8px;color:#fff;cursor:pointer;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(17px,3.4vw,21px);line-height:1.3;
+  box-shadow:0 5px 0 rgba(0,0,0,.28);transition:.12s}
+.opt small{display:block;font-family:"Heebo";font-weight:400;font-size:13px;opacity:.95;margin-top:3px}
+.opt:hover{transform:translateY(-2px)}.opt:disabled{cursor:default;opacity:.45;transform:none}
+.opt.right{opacity:1!important;outline:4px solid #fff;box-shadow:0 0 0 7px var(--ok)}
+.opt.a{background:linear-gradient(150deg,#f87171,var(--a))}.opt.b{background:linear-gradient(150deg,#60a5fa,var(--b))}.opt.c{background:linear-gradient(150deg,#4ade80,var(--c))}
+.fb{display:none;margin-top:14px;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);font-family:"Frank Ruhl Libre",serif;font-size:20px;line-height:1.6}
+.fb.on{display:block;animation:in .3s}
+.fb .t{font-family:"Heebo";font-weight:900;font-size:22px;margin-bottom:2px}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb .next{margin-top:10px;text-align:center}
+.combo{position:fixed;top:18%;left:50%;transform:translateX(-50%);font-weight:900;font-size:34px;color:var(--gold);text-shadow:0 0 18px #000;pointer-events:none;opacity:0}
+.combo.show{animation:cb 1.1s ease}@keyframes cb{20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+/* end */
+.score{font-size:64px;font-weight:900;text-align:center;color:var(--gold);margin:4px 0}
+.stars{text-align:center;font-size:44px;letter-spacing:6px}
+.msg{text-align:center;font-family:"Frank Ruhl Libre",serif;font-size:24px;margin:6px 0 14px}
+.rev{background:rgba(255,255,255,.1);border-radius:18px;padding:12px 16px;margin-top:14px;font-family:"Frank Ruhl Libre",serif;font-size:18px;line-height:1.55}
+.rev h3{font-family:"Heebo";margin:0 0 6px}
+.rev li{margin-bottom:6px}
+.sig{margin-top:28px;border:2px dashed rgba(251,191,36,.7);border-radius:16px;padding:12px 16px;text-align:center;font-size:15px;color:var(--soft)}
+.sig a{color:var(--gold);font-weight:700}
+.hero{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:20px;margin:8px 0 6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media (max-width:560px){.levels{grid-template-columns:1fr}.lv{font-size:17px}.lv b{font-size:20px}.opts{gap:7px}.opt{padding:12px 4px;border-radius:16px}.opt small{display:none}}
+</style>
+<meta property="og:title" content="מְעַכֵּב אוֹ הִדּוּר? – משחק מיון בהלכות חנוכה">
+<meta property="og:description" content="משחק מיון בהלכות חנוכה לכיתות ג׳–ו׳: לכל מקרה בוחרים – לא יצא, מצווה ולא מעכב, או הידור. עם ניקוד, הסבר אחרי כל תשובה וחנוכייה שנדלקת · בחינם">
+<meta property="og:image" content="https://www.kol-toda.co.il/chanuka-gmar/og/sr-chanuka-gmar-miun-game.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/chanuka-gmar/miun-game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.kol-toda.co.il/chanuka-gmar/miun-game.html">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div class="combo" id="combo"></div>
+<div class="wrap">
+<div class="top"><a href="./">→ חידוני הגמר בחנוכה</a><span class="pill" id="pts" hidden>⭐ 0</span></div>
+
+<h1>מְעַכֵּב אוֹ הִדּוּר?</h1>
+<p class="lead">מִשְׂחַק מִיּוּן בְּהִלְכוֹת הַדְלָקַת נֵרוֹת חֲנֻכָּה</p>
+
+<div class="menorah" id="menorah"></div><div class="base"></div>
+
+<!-- start -->
+<section class="screen on" id="s-start">
+<img class="hero" src="img/chanuka.webp" alt="חנוכייה דולקת ליד פתח הבית">
+<p style="text-align:center;font-family:'Frank Ruhl Libre',serif;font-size:21px;line-height:1.6;margin:8px 0">
+כָּל דָּבָר שֶׁעוֹשִׂים בְּהַדְלָקַת הַנֵּרוֹת – לְאֵיזוֹ רָמָה הוּא שַׁיָּךְ?<br>שְׁאַלוּ אֶת עַצְמְכֶם: <b>מָה קוֹרֶה אִם לֹא עָשׂוּ אוֹתוֹ?</b></p>
+<div class="levels">
+<div class="lv a"><b>א. לֹא יָצָא</b>בְּלִי זֶה – אֵין מִצְוָה בִּכְלָל</div>
+<div class="lv b"><b>ב. מִצְוָה</b>כָּךְ צָרִיךְ לַעֲשׂוֹת, אֲבָל לֹא מְעַכֵּב</div>
+<div class="lv c"><b>ג. הִדּוּר</b>אֵין חוֹבָה – מִנְהָג טוֹב וְיָפֶה</div>
+</div>
+<p style="text-align:center;color:var(--soft);margin:0">תְּשׁוּבָה נְכוֹנָה – 10 נְקוּדוֹת · שָׁלוֹשׁ בְּרָצֶף – בּוֹנוּס · כָּל תְּשׁוּבָה מַדְלִיקָה אֶת הַחֲנֻכִּיָּה</p>
+<div class="go">
+<button class="big" data-g="gd">כִּתּוֹת ג׳–ד׳ · 14 מִקְרִים</button>
+<button class="big" data-g="hv">כִּתּוֹת ה׳–ו׳ · 21 מִקְרִים</button>
+</div>
+</section>
+
+<!-- play -->
+<section class="screen" id="s-play">
+<div class="hud"><span id="qn"></span><span id="streak"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="card" id="card"><span class="num" id="cnum"></span><span id="ctext"></span></div>
+<div class="opts">
+<button class="opt a" data-l="א">א. לֹא יָצָא<small>בְּלִי זֶה אֵין מִצְוָה</small></button>
+<button class="opt b" data-l="ב">ב. מִצְוָה<small>אֲבָל לֹא מְעַכֵּב</small></button>
+<button class="opt c" data-l="ג">ג. הִדּוּר<small>אֵין חוֹבָה</small></button>
+</div>
+<div class="fb" id="fb"><div class="t" id="fbt"></div><div id="fbx"></div><div class="next"><button class="big" id="next">הַבָּא ←</button></div></div>
+</section>
+
+<!-- end -->
+<section class="screen" id="s-end">
+<div class="stars" id="stars"></div>
+<div class="score" id="final"></div>
+<div class="msg" id="msg"></div>
+<div class="go"><button class="big" id="again">🔄 שׂוֹחֲקִים שׁוּב</button><a class="big sec" href="./" style="text-decoration:none">📝 לַחִידוֹנִים לְהַדְפָּסָה</a></div>
+<div class="rev" id="rev"></div>
+</section>
+
+<div class="sig">📚 עוד חומרי לימוד על חנוכה – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/chagim/">https://www.kol-toda.co.il/chagim/</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div>
+</div>
+
+<script>
+// [text, right levels, grades ("all" = ג׳–ו׳, "hv" = ה׳–ו׳ only), why]
+const CASES = [
+ ["לְהַדְלִיק בְּשֶׁמֶן אוֹ בְּנֵרוֹת – וְלֹא בְּאוֹר חַשְׁמַל","א","all","\"אֵין יוֹצְאִים יְדֵי חוֹבָה בְּאוֹר הַחַשְׁמַל\" (סָעִיף ט). מִי שֶׁהִדְלִיק נוּרַת חַשְׁמַל – לֹא קִיֵּם אֶת הַמִּצְוָה."],
+ ["גָּדוֹל מַדְלִיק בְּעַצְמוֹ, וְלֹא סוֹמֵךְ עַל הַבְּרָכָה וְהַהַדְלָקָה שֶׁל קָטָן","א","all","קָטָן \"אֵינוֹ יָכוֹל לְהוֹצִיא גְּדוֹלִים בְּבִרְכָתוֹ\" (סָעִיף כג). הַגְּדוֹלִים לֹא יָצְאוּ בְּהַדְלָקָתוֹ."],
+ ["לְהַנִּיחַ אֶת הַחֲנֻכִּיָּה בְּפֶתַח הַבַּיִת, אוֹ בְּחַלּוֹן הַפּוֹנֶה לָרְחוֹב","ב","all","כָּךְ מְפַרְסְמִים אֶת הַנֵּס. אֲבָל בִּשְׁעַת סַכָּנָה \"מַנִּיחוֹ עַל שֻׁלְחָנוֹ וְדַיּוֹ\" (סָעִיף ז) – סִימָן שֶׁזֶּה לֹא מְעַכֵּב."],
+ ["לְהַנִּיחַ אֶת הַחֲנֻכִּיָּה בַּטֶּפַח הַסָּמוּךְ לַפֶּתַח, בְּצַד שְׂמֹאל","ב","all","\"מִצְוָה לְהַנִּיחוֹ… מִשְּׂמֹאל, כְּדֵי שֶׁתִּהְיֶה מְזוּזָה מִיָּמִין וְנֵר חֲנֻכָּה מִשְּׂמֹאל\" (סָעִיף ח). מִי שֶׁהִנִּיחַ בְּמָקוֹם אַחֵר – יָצָא."],
+ ["לְהַדְלִיק בְּצֵאת הַכּוֹכָבִים, בַּחֲצִי הַשָּׁעָה הָרִאשׁוֹנָה","ב","all","\"רָצוּי לְהַקְפִּיד עַל זְמַנִּים אֵלּוּ, אֲבָל אֵין מְעַכֵּב\" (סָעִיף י). מִי שֶׁאֵחֵר – מַדְלִיק כָּל הַלַּיְלָה."],
+ ["לְהַדְלִיק כְּשֶׁכָּל בְּנֵי הַבַּיִת נִמְצָאִים יַחַד","ב","all","כָּךְ מְפַרְסְמִים אֶת הַנֵּס לִבְנֵי הַבַּיִת. וְאִם כֻּלָּם יְשֵׁנִים – \"מוּטָב שֶׁיַּדְלִיק בְּלֹא בְּרָכָה\" (סָעִיף י)."],
+ ["לְבָרֵךְ שֶׁהֶחֱיָנוּ בַּלַּיְלָה הָרִאשׁוֹן","ב","all","\"וְאִם לֹא בֵּרֵךְ שֶׁהֶחֱיָנוּ בַּלַּיְלָה הָרִאשׁוֹן – מְבָרֵךְ בַּלַּיְלָה הַשֵּׁנִי\" (סָעִיף יא). מַשְׁלִימִים – לֹא מְעַכֵּב."],
+ ["לְהוֹסִיף נֵר אֶחָד בְּכָל לַיְלָה","בג","all","⚖️ שְׁתֵּי תְּשׁוּבוֹת נְכוֹנוֹת! בַּדַּף כָּתוּב \"נֵר הַחִיּוּב\" וְ\"נֵרוֹת הַהִדּוּר\" (סָעִיף כד) – נֵר אֶחָד מוֹצִיא יְדֵי חוֹבָה. אֲבָל כָּל יִשְׂרָאֵל נוֹהֲגִים לְהוֹסִיף, וְיֵשׁ שֶׁכָּתְבוּ שֶׁזּוֹ \"מִצְוָה גְּמוּרָה\"."],
+ ["כָּל אֶחָד מִבְּנֵי הַבַּיִת מַדְלִיק חֲנֻכִּיָּה מִשֶּׁלּוֹ","בג","all","⚖️ שְׁתֵּי תְּשׁוּבוֹת נְכוֹנוֹת! \"וְיֵשׁ נוֹהֲגִים\" (סָעִיף ו) – נֵר אֶחָד לְכָל הַבַּיִת מוֹצִיא אֶת כֻּלָּם. אֲבָל זֶה הַ\"מְּהַדְּרִין\" שֶׁל חֲזַ\"ל, \"וְכֵן הַמִּנְהָג פָּשׁוּט\"."],
+ ["לְהַדְלִיק בְּשֶׁמֶן זַיִת","ג","all","\"כָּל הַשְּׁמָנִים כְּשֵׁרִים לְנֵר חֲנֻכָּה, וְשֶׁמֶן זַיִת מִצְוָה מִן הַמֻּבְחָר\" (סָעִיף ט)."],
+ ["לְהַדְלִיק בְּנֵרוֹת שַׁעֲוָה","ג","all","\"וְנָהֲגוּ לְהַדְלִיק בְּנֵר שַׁעֲוָה, כִּי אוֹרוֹ זַךְ וְצָלוּל\" (סָעִיף ט). \"נָהֲגוּ\" – מִנְהָג."],
+ ["לָשִׂים אֶת הַחֲנֻכִּיָּה בְּתֵבָה מִזְּכוּכִית (פָּנָס) בַּחוּץ","ג","all","הַתֵּבָה עוֹזֶרֶת לְהַדְלִיק בַּחוּץ בְּלִי שֶׁהָרוּחַ תְּכַבֶּה. מִי שֶׁאֵין לוֹ – אֵינוֹ חַיָּב לִקְנוֹת, וּמַדְלִיק בַּפֶּתַח מִבִּפְנִים אוֹ בַּחַלּוֹן."],
+ ["לוֹמַר \"הַנֵּרוֹת הַלָּלוּ\" אַחֲרֵי שֶׁהִדְלִיקוּ אֶת כָּל הַנֵּרוֹת","ג","all","\"וְהַנּוֹהֵג לְאָמְרוֹ אַחֲרֵי הַדְלָקַת כָּל הַנֵּרוֹת – טוֹב עוֹשֶׂה\" (סָעִיף יא)."],
+ ["בְּמוֹצָאֵי שַׁבָּת בַּבַּיִת – לְהַבְדִּיל קֹדֶם, וְאַחַר כָּךְ לְהַדְלִיק","ג","all","\"הַמִּנְהָג הַמֻּבְחָר\" (סָעִיף טו) – יֵשׁ מִנְהָגִים שׁוֹנִים, וְכֻלָּם כְּשֵׁרִים."],
+ ["לֹא לִסְמֹךְ עַל הַנֵּרוֹת שֶׁהֻדְלְקוּ בְּבֵית הַכְּנֶסֶת, וּלְהַדְלִיק גַּם בַּבַּיִת","א","hv","\"וְאֵין אָדָם יוֹצֵא בְּנֵרוֹת בֵּית הַכְּנֶסֶת, וַאֲפִלּוּ הַשְּׁלִיחַ צִבּוּר עַצְמוֹ צָרִיךְ לְהַדְלִיק בְּבֵיתוֹ\" (סָעִיף יג)."],
+ ["מִי שֶׁמַּדְלִיק מֻקְדָּם (מִפְּלַג הַמִּנְחָה, אוֹ בְּעֶרֶב שַׁבָּת) – נוֹתֵן שֶׁמֶן שֶׁיִּדְלַק עַד חֲצִי שָׁעָה אַחֲרֵי צֵאת הַכּוֹכָבִים","א","hv","\"וּבִלְבַד שֶׁיִּתֵּן בָּהּ שֶׁמֶן\" (סָעִיף יב) – זֶה תְּנַאי. בְּלִי שֶׁמֶן כַּשִּׁעוּר – לֹא יָצָא."],
+ ["לְהַשְׁאִיר רֶוַח בֵּין קָנֶה לְקָנֶה, שֶׁהַלֶּהָבוֹת לֹא יִתְחַבְּרוּ","א","hv","בַּחוֹבֶרֶת: \"שֶׁלֹּא יֵרָאֶה כַּאֲבוּקָה\". נֵרוֹת שֶׁהַלֶּהָבוֹת שֶׁלָּהֶם מִתְחַבְּרוֹת הֵם \"כִּמְדוּרָה\" – וַאֲפִלּוּ לְנֵר אֶחָד אֵינָם עוֹלִים."],
+ ["שֶׁכָּל הַקָּנִים בַּחֲנֻכִּיָּה יִהְיוּ בְּאוֹתוֹ גֹּבַהּ","אב","hv","⚖️ שְׁתֵּי תְּשׁוּבוֹת נְכוֹנוֹת! בַּחוֹבֶרֶת: חֲנֻכִּיָּה כָּזוֹ \"לֹא כְּשֵׁרָה\". וְהָרַמָּ\"א כּוֹתֵב: \"יֵשׁ לִזָּהֵר\" – לְכַתְּחִלָּה."],
+ ["לְהַדְלִיק בַּחֲנֻכִּיָּה מִכֶּסֶף","ג","hv","\"הַמְּהַדְּרִין מִשְׁתַּמְּשִׁים בַּחֲנֻכִּיָּה מִכֶּסֶף טָהוֹר\" (הַחוֹבֶרֶת). כָּל חֲנֻכִּיָּה כְּשֵׁרָה."],
+ ["לְהַדְלִיק נֵרוֹת חֲנֻכָּה בְּבֵית הַכְּנֶסֶת","ג","hv","מִנְהַג הַצִּבּוּר \"לְפַרְסֵם הַנֵּס\" (סָעִיף יג). אֲבָל כָּל אֶחָד מַדְלִיק גַּם בְּבֵיתוֹ."],
+ ["לְהַדְלִיק נֵרוֹת חֲנֻכָּה בַּיּוֹם בְּבֵית הַכְּנֶסֶת","ג","hv","\"מִנְהַג יְרוּשָׁלַיִם… בְּלֹא בְּרָכָה, דֻּגְמַת נֵרוֹת הַמִּקְדָּשׁ\" (סָעִיף טז)."]
+];
+const NAME = {"א":"א. לֹא יָצָא","ב":"ב. מִצְוָה, לֹא מְעַכֵּב","ג":"ג. הִדּוּר"};
+const $ = s => document.querySelector(s);
+let deck = [], i = 0, pts = 0, streak = 0, right = 0, wrong = [], grade = "gd";
+
+// menorah: 8 candles + shamash in the middle
+const M = $("#menorah");
+for (let k = 0; k < 9; k++) { const c = document.createElement("i"); c.className = "cn" + (k === 4 ? " sh" : ""); M.appendChild(c); }
+const cands = [...M.children].filter((_, k) => k !== 4);
+function light(n) { M.children[4].classList.toggle("lit", n > 0); cands.forEach((c, k) => c.classList.toggle("lit", k < n)); }   // the first DOM candle is the right one (RTL): light from the right, like the real nights
+
+// sound
+let ac;
+function tone(fs, d = .12, type = "sine") {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    fs.forEach((f, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+      const t = ac.currentTime + k * d; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d * 1.6);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d * 1.8); }); } catch (e) {}
+}
+
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo({top: 0, behavior: "smooth"}); }
+function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function start(g) {
+  grade = g; deck = shuffle(CASES.filter(c => c[2] === "all" || g === "hv")); i = 0; pts = 0; streak = 0; right = 0; wrong = [];
+  light(0); $("#pts").hidden = false; show("s-play"); ask();
+}
+function ask() {
+  const c = deck[i];
+  $("#cnum").textContent = (i + 1) + " / " + deck.length;
+  $("#ctext").textContent = c[0];
+  $("#qn").textContent = "מִקְרֶה " + (i + 1) + " מִתּוֹךְ " + deck.length;
+  $("#streak").textContent = streak >= 2 ? "🔥 " + streak + " בְּרָצֶף" : "";
+  $("#pts").textContent = "⭐ " + pts;
+  $("#bar").style.width = (i / deck.length * 100) + "%";
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("right"); });
+  $("#fb").className = "fb"; $("#card").className = "card";
+}
+function answer(l) {
+  const c = deck[i], ok = c[1].includes(l);
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (c[1].includes(b.dataset.l)) b.classList.add("right"); });
+  if (ok) {
+    right++; streak++; let add = 10, bonus = streak >= 3 && streak % 3 === 0 ? 5 : 0; pts += add + bonus;
+    tone([660, 880, 1175]); $("#card").classList.add("pop");
+    if (bonus) { const e = $("#combo"); e.textContent = "🔥 " + streak + " בְּרָצֶף! +5"; e.classList.remove("show"); void e.offsetWidth; e.classList.add("show"); }
+    $("#fbt").textContent = ["✨ נָכוֹן מְאֹד!", "👏 כָּל הַכָּבוֹד!", "🌟 מְצֻיָּן!", "💡 בְּדִיּוּק!"][right % 4];
+    $("#fb").className = "fb on good";
+  } else {
+    streak = 0; wrong.push(c); tone([300, 220], .16, "triangle"); $("#card").classList.add("shake");
+    $("#fbt").textContent = "🤔 לֹא בְּדִיּוּק – הַתְּשׁוּבָה: " + [...c[1]].map(x => NAME[x]).join(" אוֹ ");
+    $("#fb").className = "fb on bad";
+  }
+  $("#fbx").textContent = c[3];
+  $("#pts").textContent = "⭐ " + pts;
+  light(Math.round((i + 1) / deck.length * 8));
+  $("#next").textContent = i + 1 < deck.length ? "הַבָּא ←" : "לַתּוֹצָאָה 🕎";
+  setTimeout(() => $("#fb").scrollIntoView({behavior: "smooth", block: "nearest"}), 60);
+}
+function next() { i++; if (i < deck.length) ask(); else end(); }
+function end() {
+  const n = deck.length, r = right / n;
+  $("#bar").style.width = "100%"; light(8);
+  $("#stars").textContent = r === 1 ? "⭐⭐⭐" : r >= .75 ? "⭐⭐" : r >= .5 ? "⭐" : "🕯️";
+  $("#final").textContent = pts + " נְקוּדוֹת";
+  $("#msg").textContent = right + " מִתּוֹךְ " + n + " נְכוֹנוֹת · " + (r === 1 ? "מֻשְׁלָם! אַתֶּם יוֹדְעִים מָה מְעַכֵּב וּמָה הִדּוּר" : r >= .75 ? "יָפֶה מְאֹד! עוֹד קְצָת וְזֶה מֻשְׁלָם" : "נַסּוּ שׁוּב – בְּכָל פַּעַם הָאוֹר גָּדֵל");
+  $("#rev").innerHTML = wrong.length ? "<h3>📖 כְּדַאי לַחֲזֹר עַל:</h3><ul>" + wrong.map(c => "<li><b>" + c[0] + "</b> – " + [...c[1]].map(x => NAME[x]).join(" אוֹ ") + "</li>").join("") + "</ul>" : "<h3>🏆 אַף טָעוּת!</h3>";
+  show("s-end"); tone([523, 659, 784, 1047], .14); if (r >= .75) confetti();
+}
+document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => start(b.dataset.g));
+document.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.l));
+$("#next").onclick = next;
+$("#again").onclick = () => start(grade);
+
+function confetti() {
+  const cv = $("#cf"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const P = Array.from({length: 140}, () => ({x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, v: 2 + Math.random() * 4, s: 5 + Math.random() * 7, r: Math.random() * 6, c: ["#fbbf24", "#60a5fa", "#4ade80", "#f87171", "#fff"][Math.floor(Math.random() * 5)]}));
+  let t = 0; (function f() { x.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.y += p.v; p.x += Math.sin(t / 20 + p.r) * 1.2; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s * .6); });
+    if (++t < 260) requestAnimationFrame(f); else x.clearRect(0, 0, cv.width, cv.height); })();
+}
+</script>
+</body>
+</html>
