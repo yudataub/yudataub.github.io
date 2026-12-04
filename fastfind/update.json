@@ -1,8 +1,8 @@
 {
- "version": "1.1.0",
- "exe": "https://www.kol-toda.co.il/fastfind/bin/FastFind-1.1.0.exe",
- "sha256": "4f40a69a88bf9192472ee7fa499e493c8f23b28d818ccea682790680a4a5d451",
- "notes": "גרסה ראשונה עם עדכון אוטומטי",
+ "version": "1.2.0",
+ "exe": "https://github.com/yudataub/kol-apps/releases/download/fastfind/FastFind.exe",
+ "sha256": "0bc76c9675f23bb6c29e75bf929465f2a5304b6619efebabdd6c0474ef3f67ba",
+ "notes": "מעבר למנגנון העדכונים המשותף של האפליקציות",
  "blocked": false,
  "block_id": "",
  "message": "",
