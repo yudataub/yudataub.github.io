@@ -95,7 +95,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 <canvas id="cf"></canvas>
 <div class="combo" id="combo"></div>
 <div class="wrap">
-<div class="top"><a href="./">→ חידוני הגמר בחנוכה</a><span class="pill" id="pts" hidden>⭐ 0</span></div>
+<div class="top"><a href="./">→ חידוני הגמר בחנוכה</a></div>
 
 <h1>מְעַכֵּב אוֹ הִדּוּר?</h1>
 <p class="lead">מִשְׂחַק מִיּוּן בְּהִלְכוֹת הַדְלָקַת נֵרוֹת חֲנֻכָּה</p>
@@ -112,7 +112,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 <div class="lv b"><b>ב. מִצְוָה</b>כָּךְ צָרִיךְ לַעֲשׂוֹת, אֲבָל לֹא מְעַכֵּב</div>
 <div class="lv c"><b>ג. הִדּוּר</b>אֵין חוֹבָה – מִנְהָג טוֹב וְיָפֶה</div>
 </div>
-<p style="text-align:center;color:var(--soft);margin:0">תְּשׁוּבָה נְכוֹנָה – 10 נְקוּדוֹת · שָׁלוֹשׁ בְּרָצֶף – בּוֹנוּס · כָּל תְּשׁוּבָה מַדְלִיקָה אֶת הַחֲנֻכִּיָּה</p>
+<p style="text-align:center;color:var(--soft);margin:0">תְּשׁוּבָה נְכוֹנָה – 10 נְקֻדּוֹת · הַנְּקֻדּוֹת נִכְנָסוֹת לְלוּחַ הַמִּצְטַיְּנִים · כָּל תְּשׁוּבָה מַדְלִיקָה אֶת הַחֲנֻכִּיָּה</p>
 <div class="go">
 <button class="big" data-g="gd">כִּתּוֹת ג׳–ד׳ · 14 מִקְרִים</button>
 <button class="big" data-g="hv">כִּתּוֹת ה׳–ו׳ · 21 מִקְרִים</button>
@@ -144,6 +144,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 <div class="sig">📚 עוד חומרי לימוד על חנוכה – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/chagim/">https://www.kol-toda.co.il/chagim/</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div>
 </div>
 
+<script src="/parasha-games/kt-game.js"></script>
 <script>
 // [text, right levels, grades ("all" = ג׳–ו׳, "hv" = ה׳–ו׳ only), why]
 const CASES = [
@@ -169,6 +170,12 @@ const CASES = [
  ["לְהַדְלִיק נֵרוֹת חֲנֻכָּה בְּבֵית הַכְּנֶסֶת","ג","hv","מִנְהַג הַצִּבּוּר \"לְפַרְסֵם הַנֵּס\" (סָעִיף יג). אֲבָל כָּל אֶחָד מַדְלִיק גַּם בְּבֵיתוֹ."],
  ["לְהַדְלִיק נֵרוֹת חֲנֻכָּה בַּיּוֹם בְּבֵית הַכְּנֶסֶת","ג","hv","\"מִנְהַג יְרוּשָׁלַיִם… בְּלֹא בְּרָכָה, דֻּגְמַת נֵרוֹת הַמִּקְדָּשׁ\" (סָעִיף טז)."]
 ];
+const OK_HEAD = ["✨ נָכוֹן מְאֹד!", "👏 כָּל הַכָּבוֹד!", "🌟 מְצֻיָּן!", "💡 בְּדִיּוּק!", "🕯️ הֵאַרְתָּ אֶת הַדֶּרֶךְ!", "🏅 יְדִיעָה מְדֻיֶּקֶת!",
+  "🎯 קָלַעְתָּ בְּדִיּוּק!", "📜 כְּמוֹ תַּלְמִיד חָכָם!", "💪 יִישַׁר כֹּחַ!", "🌈 אַשְׁרֶיךָ!", "🧠 חָשַׁבְתָּ נָכוֹן!", "🎉 יָפֶה מְאֹד!"];
+const STREAK_HEAD = {3: "🔥 שָׁלוֹשׁ בְּרָצֶף – אַתָּה בּוֹעֵר!", 5: "🚀 חָמֵשׁ בְּרָצֶף – מַדְהִים!", 8: "🕎 שְׁמוֹנֶה בְּרָצֶף – כְּמוֹ שְׁמוֹנַת יְמֵי חֲנֻכָּה!", 10: "👑 עֶשֶׂר בְּרָצֶף – אַלּוּף הַהִלְכוֹת!", 14: "🏆 אַרְבַּע עֶשְׂרֵה בְּרָצֶף – מֻשְׁלָם!"};
+const BAD_HEAD = ["🤔 כִּמְעַט!", "🌱 לוֹמְדִים מִזֶּה!", "💭 שְׁאֵלָה טוֹבָה –", "🙂 לֹא נוֹרָא!"];
+const BOTH_HEAD = "⚖️ נָכוֹן! וְגַם הַתְּשׁוּבָה הַשְּׁנִיָּה הָיְתָה נְכוֹנָה";
+const pick = a => a[Math.floor(Math.random() * a.length)];
 const NAME = {"א":"א. לֹא יָצָא","ב":"ב. מִצְוָה, לֹא מְעַכֵּב","ג":"ג. הִדּוּר"};
 const $ = s => document.querySelector(s);
 let deck = [], i = 0, pts = 0, streak = 0, right = 0, wrong = [], grade = "gd";
@@ -193,7 +200,7 @@ function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.fl
 
 function start(g) {
   grade = g; deck = shuffle(CASES.filter(c => c[2] === "all" || g === "hv")); i = 0; pts = 0; streak = 0; right = 0; wrong = [];
-  light(0); $("#pts").hidden = false; show("s-play"); ask();
+  light(0); show("s-play"); ask();
 }
 function ask() {
   const c = deck[i];
@@ -201,7 +208,6 @@ function ask() {
   $("#ctext").textContent = c[0];
   $("#qn").textContent = "מִקְרֶה " + (i + 1) + " מִתּוֹךְ " + deck.length;
   $("#streak").textContent = streak >= 2 ? "🔥 " + streak + " בְּרָצֶף" : "";
-  $("#pts").textContent = "⭐ " + pts;
   $("#bar").style.width = (i / deck.length * 100) + "%";
   document.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("right"); });
   $("#fb").className = "fb"; $("#card").className = "card";
@@ -210,23 +216,27 @@ function answer(l) {
   const c = deck[i], ok = c[1].includes(l);
   document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (c[1].includes(b.dataset.l)) b.classList.add("right"); });
   if (ok) {
-    right++; streak++; let add = 10, bonus = streak >= 3 && streak % 3 === 0 ? 5 : 0; pts += add + bonus;
-    tone([660, 880, 1175]); $("#card").classList.add("pop");
-    if (bonus) { const e = $("#combo"); e.textContent = "🔥 " + streak + " בְּרָצֶף! +5"; e.classList.remove("show"); void e.offsetWidth; e.classList.add("show"); }
-    $("#fbt").textContent = ["✨ נָכוֹן מְאֹד!", "👏 כָּל הַכָּבוֹד!", "🌟 מְצֻיָּן!", "💡 בְּדִיּוּק!"][right % 4];
+    right++; streak++; pts += 10; $("#card").classList.add("pop");
+    if (window.KT) KT.ok(1, grade + i); else tone([660, 880, 1175]);
+    if (STREAK_HEAD[streak]) { const e = $("#combo"); e.textContent = STREAK_HEAD[streak]; e.classList.remove("show"); void e.offsetWidth; e.classList.add("show"); }
+    $("#fbt").textContent = c[1].length > 1 ? BOTH_HEAD : pick(OK_HEAD);
     $("#fb").className = "fb on good";
   } else {
-    streak = 0; wrong.push(c); tone([300, 220], .16, "triangle"); $("#card").classList.add("shake");
-    $("#fbt").textContent = "🤔 לֹא בְּדִיּוּק – הַתְּשׁוּבָה: " + [...c[1]].map(x => NAME[x]).join(" אוֹ ");
+    streak = 0; wrong.push(c); $("#card").classList.add("shake");
+    if (window.KT) KT.bad(); else tone([300, 220], .16, "triangle");
+    $("#fbt").textContent = pick(BAD_HEAD) + " הַתְּשׁוּבָה: " + [...c[1]].map(x => NAME[x]).join(" אוֹ ");
     $("#fb").className = "fb on bad";
   }
   $("#fbx").textContent = c[3];
-  $("#pts").textContent = "⭐ " + pts;
   light(Math.round((i + 1) / deck.length * 8));
   $("#next").textContent = i + 1 < deck.length ? "הַבָּא ←" : "לַתּוֹצָאָה 🕎";
   setTimeout(() => $("#fb").scrollIntoView({behavior: "smooth", block: "nearest"}), 60);
 }
-function next() { i++; if (i < deck.length) ask(); else end(); }
+function next() {
+  i++;
+  if (i === Math.ceil(deck.length / 2) && window.KT) KT.stage();   // חֲצִי הַדֶּרֶךְ: תְּרוּעָה וּמַחְמָאָה
+  if (i < deck.length) ask(); else end();
+}
 function end() {
   const n = deck.length, r = right / n;
   $("#bar").style.width = "100%"; light(8);
@@ -234,12 +244,14 @@ function end() {
   $("#final").textContent = pts + " נְקוּדוֹת";
   $("#msg").textContent = right + " מִתּוֹךְ " + n + " נְכוֹנוֹת · " + (r === 1 ? "מֻשְׁלָם! אַתֶּם יוֹדְעִים מָה מְעַכֵּב וּמָה הִדּוּר" : r >= .75 ? "יָפֶה מְאֹד! עוֹד קְצָת וְזֶה מֻשְׁלָם" : "נַסּוּ שׁוּב – בְּכָל פַּעַם הָאוֹר גָּדֵל");
   $("#rev").innerHTML = wrong.length ? "<h3>📖 כְּדַאי לַחֲזֹר עַל:</h3><ul>" + wrong.map(c => "<li><b>" + c[0] + "</b> – " + [...c[1]].map(x => NAME[x]).join(" אוֹ ") + "</li>").join("") + "</ul>" : "<h3>🏆 אַף טָעוּת!</h3>";
-  show("s-end"); tone([523, 659, 784, 1047], .14); if (r >= .75) confetti();
+  show("s-end");
+  if (window.KT) KT.end(); else { tone([523, 659, 784, 1047], .14); if (r >= .75) confetti(); }
 }
 document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => start(b.dataset.g));
 document.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.l));
 $("#next").onclick = next;
 $("#again").onclick = () => start(grade);
+if (window.KT) KT.init({ id: "chanuka-miun", title: "מְעַכֵּב אוֹ הִדּוּר? – מִיּוּן הִלְכוֹת חֲנֻכָּה", home: "/chanuka-gmar/", homeTxt: "לְחִידוֹנֵי הַגְּמָר בַּחֲנֻכָּה", again: () => start(grade) });
 
 function confetti() {
   const cv = $("#cf"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
