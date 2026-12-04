@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חיפוש בתוך קבצים – מוצאים כל מסמך לפי מה שכתוב בו: הורדה ומדריך</title>
+<meta name="description" content="תוכנה חינמית שמחפשת בתוך דפי העבודה, המבחנים, המצגות וה-PDF שבמחשב, כמו גוגל: מקלידים מילים ומקבלים את הקבצים עם הקטע המודגש. עברית עם תחיליות, ניקוד וכתיב מלא, וגם חיפוש לפי משמעות בעזרת Claude.">
+<meta property="og:title" content="חיפוש בתוך קבצים – גוגל למסמכים שבמחשב">
+<meta property="og:description" content="מקלידים מילים ומקבלים כל מסמך שהן מופיעות בו, עם הקטע המודגש. גם לפי משמעות. חינם.">
+<meta property="og:image" content="img/fulltext-main.webp">
+<style>
+  :root { --navy:#1f3a68; --teal:#0d9488; --green:#1e8e4f; --amber:#b7791f; --ink:#1b2333; --muted:#5b6475; --bg:#faf7f2; --card:#fff; --line:#e7e2d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+  a { color:var(--navy); }
+  .hero { background:linear-gradient(135deg,#0f4c5c,#1f3a68); color:#fff; padding:36px 16px 30px; }
+  .hero .in { max-width:960px; margin:0 auto; }
+  .hero h1 { font-size:34px; line-height:1.25; margin:0 0 10px; }
+  .hero p { font-size:19px; margin:0 0 18px; opacity:.95; max-width:780px; }
+  .hero a.inl { color:#ffd166; }
+  .shot { display:block; width:100%; max-width:960px; margin:22px auto 0; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.35); background:#fff; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:700; text-decoration:none; font-size:17px; }
+  .btn.dl { background:#ffd166; color:#1b2333; }
+  .btn.dash { background:rgba(255,255,255,.15); color:#fff; border:2px solid rgba(255,255,255,.6); }
+  .small { font-size:14px; opacity:.85; margin-top:10px; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
+  nav.toc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:22px; }
+  nav.toc ol { margin:6px 0 0; padding-inline-start:22px; columns:2; column-gap:30px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:18px; }
+  h2 { font-size:24px; margin:0 0 10px; color:var(--navy); }
+  h3 { font-size:19px; margin:18px 0 6px; }
+  ol.steps { counter-reset:s; list-style:none; padding:0; margin:10px 0; }
+  ol.steps > li { counter-increment:s; position:relative; padding:4px 48px 10px 0; }
+  ol.steps > li::before { content:counter(s); position:absolute; right:0; top:2px; width:34px; height:34px; border-radius:50%; background:var(--teal); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  code.he { direction:rtl; font-family:inherit; }
+  td:first-child, th:first-child { white-space:nowrap; }
+  .feat { background:#f4f8fb; border-radius:12px; padding:14px 16px; }
+  .feat b { display:block; font-size:18px; margin-bottom:4px; }
+  .note { background:#fff8e6; border-inline-start:5px solid var(--amber); padding:12px 16px; border-radius:10px; margin:12px 0; }
+  .ok { background:#eaf7ef; border-inline-start:5px solid var(--green); padding:12px 16px; border-radius:10px; margin:12px 0; }
+  kbd { background:#eef1f6; border:1px solid #cfd6e3; border-radius:6px; padding:1px 7px; font-family:inherit; font-size:15px; white-space:nowrap; }
+  code { background:#eef1f6; border-radius:6px; padding:1px 6px; font-size:15px; direction:ltr; unicode-bidi:embed; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; }
+  td, th { border-bottom:1px solid var(--line); padding:8px 6px; text-align:right; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  details { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0; background:#fcfbf8; }
+  details summary { cursor:pointer; font-weight:700; }
+  .sig { margin-top:28px; padding:16px 20px; border-radius:14px; background:linear-gradient(135deg,#eef2ff,#fdf6e3); font-size:15px; }
+  @media (max-width:760px) {
+    .hero h1 { font-size:27px; }
+    nav.toc ol { columns:1; }
+    section { padding:16px; }
+  }
+</style>
+<link rel="canonical" href="https://www.kol-toda.co.il/fulltext/">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <h1>חיפוש בתוך קבצים</h1>
+    <p>זוכרים מה היה כתוב בדף העבודה, אבל לא איך קראתם לקובץ? מקלידים כמה מילים, והתוכנה מוצאת כל מסמך שהן מופיעות בו: Word, PowerPoint, PDF, Excel וטקסט. כל תוצאה מגיעה עם הקטע שבו המילים מודגשות. חינם.</p>
+    <div class="btns">
+      <a class="btn dl" href="https://github.com/yudataub/kol-apps/releases/download/fulltext/FullText.zip">⬇ הורדת התוכנה (ZIP)</a>
+      <a class="btn dash" href="#start">📖 איך מתחילים</a>
+    </div>
+    <div class="small">ל-Windows 10 ו-11 (64 ביט) · בלי התקנה · מתעדכנת לבד · הקבצים לא יוצאים מהמחשב · מחפשים לפי <b>שם</b> הקובץ? לזה יש את <a class="inl" href="https://www.kol-toda.co.il/fastfind/">FastFind</a></div>
+    <img class="shot" src="img/fulltext-main.webp" alt="חלון התוכנה: חיפוש 'שליטה בכעס' בספרי מוסר. מימין רשימת הקבצים עם קטע מודגש מכל אחד, משמאל הטקסט המלא של הקובץ שנבחר">
+  </div>
+</header>
+
+<main>
+  <nav class="toc">
+    <b>במדריך:</b>
+    <ol>
+      <li><a href="#what">מה התוכנה עושה</a></li>
+      <li><a href="#start">הורדה והפעלה ראשונה</a></li>
+      <li><a href="#search">איך מחפשים</a></li>
+      <li><a href="#hebrew">עברית: תחיליות, ניקוד וכתיב</a></li>
+      <li><a href="#meaning">חיפוש לפי משמעות (Claude)</a></li>
+      <li><a href="#results">עבודה עם התוצאות</a></li>
+      <li><a href="#settings">הגדרות ועדכון יומי</a></li>
+      <li><a href="#update">עדכונים</a></li>
+      <li><a href="#faq">שאלות ותקלות</a></li>
+    </ol>
+  </nav>
+
+  <section id="what">
+    <h2>מה התוכנה עושה</h2>
+    <div class="grid">
+      <div class="feat"><b>🔎 כמו גוגל</b>מקלידים מילים, ומקבלים את המסמכים המתאימים ביותר, כל אחד עם הקטע שבו המילים מופיעות.</div>
+      <div class="feat"><b>📄 בתוך כל סוגי המסמכים</b>Word, PowerPoint, Excel, PDF, ‏RTF, ‏EPUB, HTML וטקסט, גם קובצי Word ו-PowerPoint ישנים.</div>
+      <div class="feat"><b>א עברית אמיתית</b>"בית" מוצא גם "והבית" ו"לבית", "בטחון" מוצא גם "ביטחון", ו"רמב״ם" = "רמבם". ניקוד לא מפריע.</div>
+      <div class="feat"><b>🧠 לפי משמעות</b>"איך מתמודדים עם כעס" מוצא גם מסמכים על סבלנות ורוגע, בעזרת Claude.</div>
+      <div class="feat"><b>📖 חלונית קריאה</b>בצד רואים את כל הטקסט של הקובץ, וקופצים בין המופעים המודגשים.</div>
+      <div class="feat"><b>🔒 פרטי</b>האינדקס נשמר רק במחשב שלכם. התוכן של הקבצים לא נשלח לשום מקום.</div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>הורדה והפעלה ראשונה</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/yudataub/kol-apps/releases/download/fulltext/FullText.zip">מורידים את קובץ ה-ZIP</a>, לוחצים עליו בלחצן הימני ← <b>"חלץ הכול"</b>. נוצרת תיקייה <b>FullText</b>.</li>
+      <li>מעבירים את <b>כל התיקייה</b> למקום קבוע (למשל "המסמכים"). צריך את כל מה שבתוכה, לא רק את <code>FullText.exe</code>: בתיקייה <code>pdftotext</code> נמצא הקורא של קובצי ה-PDF.</li>
+      <li>לוחצים פעמיים על <b>FullText.exe</b>. אם מופיע "Windows הגן על המחשב שלך": <b>"מידע נוסף"</b> ← <b>"הפעל בכל זאת"</b>.</li>
+      <li>לוחצים <b>🔄 עדכן אינדקס</b>. התוכנה קוראת את הקבצים שבשולחן העבודה, ב"מסמכים" וב"הורדות" (את הרשימה משנים ב-⚙ הגדרות). בפעם הראשונה זה לוקח זמן, לפי כמות הקבצים: מכמה דקות ועד שעה ויותר. אפשר לחפש כבר בזמן הקריאה.</li>
+      <li>מעכשיו התוכנה מעדכנת את האינדקס לבד פעם ביום, ברקע, וקוראת רק קבצים חדשים או שהשתנו.</li>
+    </ol>
+    <div class="ok">טיפ: לחצן ימני על הסמל שלה בשורת המשימות ← <b>"הצמד לשורת המשימות"</b>.</div>
+  </section>
+
+  <section id="search">
+    <h2>איך מחפשים</h2>
+    <p>מקלידים בשורת החיפוש. התוצאות מתעדכנות תוך כדי הקלדה, מהמתאים ביותר.</p>
+    <table>
+      <tr><th>מה מקלידים</th><th>מה מקבלים</th></tr>
+      <tr><td><code class="he">אמונה בטחון</code></td><td>קבצים שמופיעות בהם <b>כל</b> המילים.</td></tr>
+      <tr><td><code class="he">"בית המקדש"</code></td><td>ביטוי מדויק: המילים צמודות, באותו סדר.</td></tr>
+      <tr><td><code class="he">שבת -חול</code></td><td>בלי קבצים שמופיעה בהם המילה "חול".</td></tr>
+      <tr><td><code class="he">תפיל*</code></td><td>מילים שמתחילות ב-: תפילה, תפילין…</td></tr>
+      <tr><td><code class="he">שחמט OR chess</code></td><td>אחת משתי המילים.</td></tr>
+      <tr><td><code class="he">רמבם סוג:pdf</code></td><td>רק קובצי PDF. אפשר כמה: <code class="he">סוג:docx,pdf</code>.</td></tr>
+      <tr><td><code class="he">ברכה תיקייה:מבחנים</code></td><td>רק קבצים שבנתיב שלהם מופיעה המילה "מבחנים".</td></tr>
+    </table>
+    <h3>שתי תיבות ליד שורת החיפוש</h3>
+    <ul>
+      <li><b>☑ ברצף</b>: כל המילים יחד, באותו סדר וצמודות זו לזו, כאילו כתבתם אותן במירכאות.</li>
+      <li><b>☑ מדויק</b>: המילה רק כמו שנכתבה. "בית" לא ימצא "והבית" או "בבית", ולא כתיב מלא או חסר.</li>
+    </ul>
+  </section>
+
+  <section id="hebrew">
+    <h2>עברית: תחיליות, ניקוד וכתיב</h2>
+    <ul>
+      <li><b>אותיות השימוש:</b> "בית" מוצא גם "והבית", "בבית", "לבית", "מהבית" (עד שלוש אותיות ו/ה/ב/ל/מ/ש/כ בתחילת המילה).</li>
+      <li><b>ניקוד וטעמים:</b> לא משנים. "בית" מוצא גם "בַּיִת".</li>
+      <li><b>כתיב מלא וחסר:</b> "בטחון" מוצא "ביטחון", ו"מצוה" מוצא "מצווה".</li>
+      <li><b>ראשי תיבות ואותיות סופיות:</b> "רמב״ם" = "רמבם", ואות סופית או רגילה לא משנה.</li>
+    </ul>
+  </section>
+
+  <section id="meaning">
+    <h2>חיפוש לפי משמעות (Claude)</h2>
+    <p>לפעמים המסמך שמחפשים לא כולל את המילים שהקלדתם. מסמנים <b>☑ 🧠 לפי משמעות</b>, ואז Claude מציע מילים וביטויים שקשורים לשאלה (למשל ל"שליטה בכעס": רוגז, סבלנות, ארך אפים, מידות). התוכנה מוסיפה לתוצאות את הקבצים שהם מופיעים בהם, ומסמנת אותם ב-🧠. בשורה התחתונה רואים מה Claude הציע. זה לוקח כמה שניות.</p>
+    <h3>מה צריך</h3>
+    <ul>
+      <li><b>Claude Code מותקן במחשב</b> (התוכנה של Anthropic לשורת הפקודה), ומחובר לחשבון. אם הוא מותקן, התוכנה מוצאת אותו לבד, ולא צריך שום הגדרה. או:</li>
+      <li><b>מפתח Claude API</b>: ב-⚙ הגדרות מדביקים אותו בשדה "מפתח API". המפתח נשמר מוצפן, ורק המשתמש שלכם במחשב הזה יכול לקרוא אותו. כל חיפוש כזה עולה סכום זעיר בחשבון ה-API שלכם.</li>
+    </ul>
+    <p>אם אין אף אחד מהשניים, התיבה פשוט לא מופיעה, וכל שאר התוכנה עובדת כרגיל.</p>
+    <div class="ok">ל-Claude נשלחת <b>רק השאלה שהקלדתם</b>. לא שמות של קבצים ולא שום דבר מהתוכן שלהם: החיפוש עצמו נעשה במחשב.</div>
+  </section>
+
+  <section id="results">
+    <h2>עבודה עם התוצאות</h2>
+    <table>
+      <tr><th>מקש / פעולה</th><th>מה קורה</th></tr>
+      <tr><td>לחיצה על תוצאה</td><td>מציגה בחלונית הקריאה את כל הטקסט של הקובץ, עם כל המופעים מודגשים.</td></tr>
+      <tr><td><kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> (או ▲▼)</td><td>המופע הבא או הקודם בחלונית הקריאה.</td></tr>
+      <tr><td><kbd>Enter</kbd> או לחיצה כפולה</td><td>פותח את הקובץ.</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd> או "פתח תיקייה"</td><td>פותח את התיקייה, עם הקובץ מסומן.</td></tr>
+      <tr><td>"העתק נתיב"</td><td>מעתיק את הנתיב המלא של הקובץ.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>מנקה את שורת החיפוש.</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>מעדכן את האינדקס עכשיו.</td></tr>
+    </table>
+  </section>
+
+  <section id="settings">
+    <h2>הגדרות ועדכון יומי</h2>
+    <p>לוחצים <b>⚙ הגדרות</b>:</p>
+    <ul>
+      <li><b>תיקיות שנכנסות</b> לאינדקס, כולל כל מה שבתוכן, ו<b>תיקיות שלא נכנסות</b>, גם אם הן בתוך תיקייה שנכנסת.</li>
+      <li><b>OneDrive:</b> כבוי כברירת מחדל. כשמדליקים, נקראים רק קבצים שכבר נמצאים במחשב. קובץ שנמצא רק בענן לא יורד.</li>
+      <li><b>סוגי קבצים</b> שנקראים, ו<b>גודל מקסימלי</b> לקובץ (100MB כברירת מחדל).</li>
+      <li><b>עדכון אוטומטי פעם ביום</b> בשעה שבוחרים. העדכון רץ ברקע, בעדיפות נמוכה, בלי חלון ובלי הרשאת מנהל. אם המחשב היה כבוי בשעה הזו, הוא ירוץ כשהמחשב יידלק.</li>
+      <li><b>חיפוש לפי משמעות בעזרת Claude</b>: הדלקה וכיבוי, ושדה למפתח API.</li>
+    </ul>
+  </section>
+
+  <section id="update">
+    <h2>עדכונים</h2>
+    <p>התוכנה מתעדכנת לבד: כשיוצאת גרסה חדשה, היא יורדת ברקע, ולמעלה מופיע הכפתור <b>"⬆ גרסה … הותקנה"</b>. לחיצה עליו פותחת את התוכנה מחדש בגרסה החדשה, ואם לא לוחצים, היא תיפתח בפעם הבאה. הכפתור <b>ⓘ</b> מראה את מספר הגרסה ואת מספר המחשב, ויש בו "בדוק עדכון".</p>
+    <p>כדי שהעדכון יעבוד, התיקייה של התוכנה צריכה להיות במקום שמותר לכתוב בו, כמו "המסמכים" (לא "Program Files").</p>
+    <div class="note">ייתכן שבעתיד השימוש בתוכנה יחייב קוד אישי. במקרה כזה יופיע חלון עם מספר המחשב שלכם ושדה לקוד, ואת הקוד מקבלים מיהודה טאוב.</div>
+  </section>
+
+  <section id="faq">
+    <h2>שאלות ותקלות</h2>
+    <details><summary>קובץ PDF לא נמצא, למרות שהמילה כתובה בו</summary>
+      <p>כנראה זה PDF סרוק: תמונה של דף, בלי שכבת טקסט. התוכנה לא מזהה טקסט מתוך תמונות. בקובץ <code>%LOCALAPPDATA%\FullText\tracking.md</code> יש רשימה של הקבצים שנקראו בלי טקסט.</p></details>
+    <details><summary>PDF עם עברית מנוקדת יוצא משובש בחלונית הקריאה</summary>
+      <p>בחלק מקובצי ה-PDF הניקוד יושב בשכבת הטקסט במקום הלא נכון. אם מותקן במחשב Python עם החבילה pdfplumber, התוכנה מתקנת את זה לבד (בעזרת <code>pdfheb.py</code> שבתיקייה). בלי זה, מילים בלי ניקוד עדיין נמצאות.</p></details>
+    <details><summary>שמרתי קובץ חדש והוא לא מופיע</summary>
+      <p>האינדקס מתעדכן פעם ביום. לוחצים <kbd>F5</kbd> או <b>🔄 עדכן אינדקס</b>, והקובץ ייכנס תוך שניות.</p></details>
+    <details><summary>תיבת "🧠 לפי משמעות" לא מופיעה</summary>
+      <p>היא מופיעה רק כשיש Claude Code במחשב או מפתח API בהגדרות. אם התקנתם עכשיו את Claude Code, סגרו ופתחו את התוכנה. אם מופיעה שגיאה שהוא לא מחובר, פתחו את Claude Code פעם אחת והתחברו לחשבון.</p></details>
+    <details><summary>Windows חוסם את הפתיחה</summary>
+      <p>לוחצים "מידע נוסף" ← "הפעל בכל זאת". האזהרה מופיעה בתוכנות חדשות שעדיין לא מוכרות ל-Windows.</p></details>
+    <details><summary>איפה נשמרים הנתונים? איך מסירים?</summary>
+      <p>האינדקס וההגדרות נשמרים ב-<code>%LOCALAPPDATA%\FullText</code>. להסרה: ב-⚙ הגדרות מורידים את הסימון מ"עדכון אוטומטי" ושומרים (כך נמחקת המשימה היומית), ואז מוחקים את תיקיית התוכנה ואת התיקייה הזו.</p></details>
+    <details><summary>האם התוכנה שולחת מידע לאנשהו?</summary>
+      <p>התוכן של הקבצים ושמותיהם לא יוצאים מהמחשב. יש רק שני חיבורים לאינטרנט. הראשון הוא בדיקה אם יצאה גרסה חדשה (קריאה של קובץ קטן מ-GitHub). השני, רק כשמסמנים "לפי משמעות", הוא שליחת השאלה שהקלדתם ל-Claude.</p></details>
+  </section>
+
+  <div class="sig">📚 עוד חומרי לימוד וכלים למורה – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/t/teachers.html">כלים למחנך</a><br>
+    המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div>
+</main>
+</body>
+</html>
