@@ -256,6 +256,7 @@ function useCfg(text,c,source){
   if(text===cfgRaw)return;        // לא השתנה: לא נוגעים במה שמוצג
   cfgRaw=text;cfg=c;keep={};
   if(audio)audio.volume=c.volume;
+  [].forEach.call(document.getElementsByTagName('video'),function(v){v.volume=c.volume;});   // עוצמת הקול חלה גם על הסרטונים (4.12.2026)
   document.getElementById('school').innerHTML='';
   var sc=document.getElementById('school');
   sc.appendChild(document.createTextNode(cfg.schoolName));
@@ -554,7 +555,7 @@ function playYouTube(root,s){
     root._p=new YT.Player(f,{
       events:{
         onReady:function(e){
-          try{if(snd){e.target.unMute();e.target.setVolume(100);}else e.target.mute();e.target.playVideo();}catch(x){}
+          try{if(snd){e.target.unMute();e.target.setVolume(Math.round((cfg?cfg.volume:1)*100));}else e.target.mute();e.target.playVideo();}catch(x){}
           try{e.target.unloadModule('captions');e.target.unloadModule('cc');}catch(x){}   // בלי כתוביות
           setTimeout(function(){if(!done&&!started&&!root._gone){try{e.target.mute();e.target.playVideo();}catch(x){}}},3000);
         },
@@ -577,7 +578,7 @@ function playVideo(v,s){
   v.addEventListener('ended',function(){fin('התנגן עד הסוף');});
   v.addEventListener('error',function(){var c=v.error&&v.error.code;setTimeout(function(){fin('דילג: הקובץ לא נטען'+(c?' (שגיאה '+c+(c===4?' – פורמט שהמכשיר לא מנגן':c===2?' – ניתוק רשת':'')+')':''));},1000);});
   if(audio&&!audio.paused){try{audio.pause();}catch(e){}musicHeld=true;}
-  v.muted=s.sound===false;v.volume=1;                // "sound":false = בלי קול
+  v.muted=s.sound===false;v.volume=cfg?cfg.volume:1;  // "sound":false = בלי קול; העוצמה מ"עוצמת הקול במסך" (4.12.2026)
   var p=v.play();
   if(p&&p['catch'])p['catch'](function(){v.muted=true;var q=v.play();if(q&&q['catch'])q['catch'](function(){setTimeout(function(){fin('דילג: המכשיר חסם הפעלת סרטון');},1000);});});
 }
