@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הבוט של ספר שמואל ב – כל החומרים באתר הקול החמישי</title>
+<meta name="description" content="שואלים בשפה חופשית ומקבלים בדיוק את החומרים שיש באתר על ספר שמואל ב – דפי עבודה, חידונים, מבחנים, מצגות וסיפורים לכל פרק, עם קישור לכל אחד · בחינם">
+<style>
+:root{--bg:#f7f4ee;--card:#fff;--ink:#2a2622;--soft:#6b635a;--line:#e5ddd0;--acc:#8a5a1f;--acc2:#f3e7d3;--me:#e9f1fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#6b4415,#a8732e);color:#fff;padding:22px 16px 18px;text-align:center}
+header img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff3;vertical-align:middle}
+header h1{margin:8px 0 4px;font-size:26px}
+header p{margin:0;opacity:.92;font-size:15px}
+main{max-width:820px;margin:0 auto;padding:16px}
+#chat{display:flex;flex-direction:column;gap:12px;margin-bottom:110px}
+.msg{padding:12px 16px;border-radius:14px;max-width:100%;overflow-wrap:anywhere}
+.me{background:var(--me);align-self:flex-start;max-width:85%}
+.bot{background:var(--card);border:1px solid var(--line)}
+.bot.err{border-color:#d9a3a3;background:#fff6f6}
+.bot a{color:var(--acc);font-weight:600}
+.bot h3,.bot h4{margin:.6em 0 .3em;font-size:1.05em}
+.bot ul{margin:.3em 0;padding-inline-start:1.3em}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.step{font-size:13px;color:var(--soft);background:var(--acc2);border-radius:999px;padding:1px 10px}
+.dots::after{content:"…";animation:d 1s steps(3) infinite}
+@keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
+#intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#intro b{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--acc2);border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+form{position:fixed;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px 14px}
+form div{max-width:820px;margin:0 auto;display:flex;gap:8px}
+#q{flex:1;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+#send{font:inherit;padding:10px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
+#send:disabled{opacity:.5}
+.foot{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+.copy{font-size:13px;margin-top:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;cursor:pointer;color:var(--soft)}
+/* ?embed=1 – inside a catalog page (the engine's "bot" box): no header, compact */
+.embed body{font-size:16px}
+.embed header,.embed .foot{display:none}
+.embed main{padding:10px 12px}
+.embed #chat{margin-bottom:80px}
+.embed form{padding:8px 12px 10px}
+</style>
+<meta property="og:title" content="הבוט של ספר שמואל ב – כל החומרים באתר הקול החמישי">
+<meta property="og:description" content="שואלים בשפה חופשית ומקבלים בדיוק את החומרים שיש באתר על ספר שמואל ב – דפי עבודה, חידונים, מבחנים, מצגות וסיפורים לכל פרק, עם קישור לכל אחד · בחינם">
+<meta property="og:image" content="https://www.kol-toda.co.il/bot-shmuel-b/og/sr-bot-shmuel-b-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/bot-shmuel-b/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.kol-toda.co.il/bot-shmuel-b/">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<header>
+  <img src="img/shmuel-b.webp" alt="" onerror="this.remove()">
+  <h1>הבוט של ספר שמואל ב</h1>
+  <p>כל החומרים שבאתר על ספר שמואל ב – כל אחד נקרא ואופיין · שאלו מה שתרצו</p>
+</header>
+<main>
+  <div id="chat">
+    <div id="intro">
+      <p>אני מכיר את <b id="count">כל החומרים</b> שבאתר על ספר שמואל ב: דפי עבודה, חידונים ומשחקים, מבחנים, מצגות, סיפורים, מערכי שיעור ודברי תורה – לכל פרק. שאלו בשפה חופשית, למשל:</p>
+      <div class="chips">
+        <button>מבחן על פרק ו לכיתה ו</button>
+        <button>משחק לחזרה על מרד אבשלום</button>
+        <button>מה יש על הבאת הארון?</button>
+        <button>כמה חידונים יש על פרק יב?</button>
+        <button>מערך שיעור על נתן הנביא</button>
+      </div>
+    </div>
+  </div>
+  <p class="foot">הבוט עונה רק מתוך החומרים שבאתר. <a href="https://www.kol-toda.co.il/search/">לחיפוש בכל האתר</a> · <a href="https://www.kol-toda.co.il/neviim/shmuel-b/">לקטלוג ספר שמואל ב</a></p>
+</main>
+<form id="f"><div><input id="q" placeholder="מה אתם מחפשים על ספר שמואל ב?" autocomplete="off"><button id="send">שליחה</button></div></form>
+<script>
+const WORKER = "https://kol-bot.kol-bot.workers.dev";
+const API = WORKER + "/shmuel-b", DATA_URL = WORKER + "/topics/shmuel-b.json";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const ERR = {daily_limit: "הגענו למכסת השאלות היומית של האתר. נסו שוב מחר.", busy: "השרת עמוס כרגע. נסו שוב בעוד רגע.",
+             no_key: "הבוט עוד לא מוכן.", bad_request: "השאלה ארוכה מדי – נסו לקצר."};
+let DATA = null, history = [], busy = false;
+
+const dataReady = fetch(DATA_URL).then(r => r.json()).then(d => {
+  DATA = d; prepare(d);
+  const c = $("count");   // gone once the first question removed the intro (a question from ?q= comes before the data)
+  if (c) c.textContent = d.items.length.toLocaleString("he-IL") + " החומרים";
+});
+async function searchMaterials(u) { await dataReady; return search(DATA, u); }
+
+// SEARCH-START
+// the same code runs in the tests: C:/kol-topics/bot_eval.mjs reads it from here
+// Hebrew search form: no niqqud, no gershayim/quotes, final letters as regular ones
+function norm(s) {
+  return String(s || "").replace(/[֑-ׇ]/g, "").replace(/[״"׳'`]/g, "")
+    .replace(/ך/g, "כ").replace(/ם/g, "מ").replace(/ן/g, "נ").replace(/ף/g, "פ").replace(/ץ/g, "צ").toLowerCase();
+}
+// spelling (5.12.2026): Hebrew is written with or without י/ו ("עקידה" / "עקדה"), and a word has endings and one-letter
+// prefixes ("עקדת", "בעקדה", "והמבול"). A word matches as written; if not, by its letters without י/ו, by that stem
+// without its last letter, or without a prefix letter – each looser form scores less.
+const skel = s => s.replace(/[יו]/g, "");
+function forms(w) {
+  const f = [[w, 1, false]], k = skel(w);
+  if (k.length >= 3 && k !== w) f.push([k, .8, true]);
+  if (k.length >= 4) f.push([k.slice(0, -1), .6, true]);
+  if (w.length >= 4 && /^[בהולמשכ]/.test(w)) {
+    const p = skel(w.slice(1));
+    if (p.length >= 3) f.push([p, .6, true]);
+    if (p.length >= 4) f.push([p.slice(0, -1), .5, true]);
+  }
+  return f;
+}
+// grades (5.12.2026): the audience is free text ("כיתות א-ב", "כיתה ג׳", "יסודי", "גיל הרך"…) – read it as grades 0 (kindergarten)..12
+const GL = {"א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9, "י": 10, "יא": 11, "יב": 12};
+function grades(s) {
+  s = norm(s); const g = new Set();
+  const add = (a, b) => { for (let i = Math.min(a, b); i <= Math.max(a, b); i++) g.add(i); };
+  for (const m of s.matchAll(/כית(?:ה|ות)\s+([א-ת\s,\-–]{1,30})/g)) {
+    let prev = null, range = false;
+    for (let t of m[1].split(/([\-–])|[\s,]+/)) {
+      if (!t) continue;
+      if (t === "-" || t === "–") { range = true; continue; }
+      if (!(t in GL) && t[0] === "ו" && t.slice(1) in GL) t = t.slice(1);
+      if (!(t in GL)) break;
+      if (range && prev !== null) add(prev, GL[t]); else g.add(GL[t]);
+      prev = GL[t]; range = false;
+    }
+  }
+  if (/(^|\s)גנ($|\s|י)|גיל הרכ|טרומ|פעוט/.test(s)) add(0, 0);
+  if (/צעירימ|נמוכות/.test(s)) add(0, 2);
+  if (/יסודי/.test(s) && !g.size) add(1, 6);
+  if (/חטיב|חטב/.test(s)) add(7, 9);
+  if (/תיכונ|ישיבה|גבוהות|בוגרימ/.test(s)) add(9, 12);
+  if (/משפח/.test(s)) add(0, 12);
+  return g.size ? g : null;
+}
+function prepare(d) {   // the searchable forms of every material: title, topics + parts, summary, audience; and its grades
+  d.norm = d.items.map(x => {
+    const t = norm(x[2]), tp = norm(x[6] + " " + (x[9] || "")), sm = norm(x[5]);
+    return [t, tp, sm, norm(x[3]), skel(t), skel(tp), skel(sm)];
+  });
+  d.gr = d.items.map(x => grades(x[3]));
+}
+const BAD = new Set(["קישור חסום (דורש הרשאה)", "קישור שבור"]);
+function search(D, u) {
+  const words = norm(u.query || "").split(/[\s,.;:־–-]+/).filter(w => w.length > 1).map(forms);
+  const sub = u.parasha ? D.subs.indexOf(u.parasha) : -1;
+  const kind = u.kind ? D.kinds.indexOf(u.kind) : -1;
+  const qg = u.audience ? grades(u.audience) : null, aud = u.audience && !qg ? norm(u.audience) : "";
+  const hits = [];
+  D.items.forEach((x, i) => {
+    if (sub >= 0 && x[0] !== sub) return;
+    if (kind >= 0 && x[1] !== kind) return;
+    if (BAD.has(D.kinds[x[1]])) return;
+    const [t, tp, sm, au, kt, ktp, ksm] = D.norm[i];
+    let score = 0;
+    if (qg) {   // a grade was asked: a material for other grades is out; one whose audience is unknown stays, lower
+      const g = D.gr[i];
+      if (g) { if (![...qg].some(n => g.has(n))) return; score += 1; }
+    } else if (aud && !au.includes(aud) && !t.includes(aud)) return;
+    for (const f of words) {
+      let s = 0;
+      for (const [w, wt, loose] of f) {
+        const v = wt * ((loose ? kt : t).includes(w) ? 3 : 0) + wt * ((loose ? ktp : tp).includes(w) ? 2 : 0) + wt * ((loose ? ksm : sm).includes(w) ? 1 : 0);
+        if (v > s) s = v;
+      }
+      if (!s) return;   // every word must appear somewhere (in some form)
+      score += s;
+    }
+    score += x[8] === "טוב" ? 0.5 : x[8] === "חלקי" ? 0.2 : 0;
+    hits.push([score, i]);
+  });
+  hits.sort((a, b) => b[0] - a[0]);
+  return {
+    found: hits.length,
+    items: hits.slice(0, 25).map(([, i]) => {
+      const x = D.items[i], r = {id: "m" + i, title: x[2], parasha: D.subs[x[0]], kind: D.kinds[x[1]], audience: x[3], format: x[4],
+        summary: (x[5] || "").slice(0, 320), quality: x[8] || "לא אופיין"};
+      if (x[9]) r.part = x[9];
+      return r;
+    }),
+  };
+}
+// SEARCH-END
+
+// answers: a little markdown, links only to material ids (m123) that the search returned
+function md(t) {
+  const link = (txt, id) => {
+    const m = /^m(\d+)$/.exec(id); const x = m && DATA && DATA.items[+m[1]];
+    return x ? `<a href="${esc(x[7])}" target="_blank" rel="noopener">${txt}</a>` :
+           /^https:\/\/(www\.)?kol-toda\.co\.il\//.test(id) ? `<a href="${esc(id)}" target="_blank">${txt}</a>` : txt;
+  };
+  const lines = esc(t).split("\n"); let out = "", list = false;
+  for (let l of lines) {
+    l = l.replace(/(^|[\s,:])m(\d+)(?![\w)])/g, (s, pre, n) => DATA && DATA.items[+n] ? `${pre}[${esc(DATA.items[+n][2]).replace(/[\[\]*]/g, "")}](m${n})` : s);   // a bare id the model wrote: its title, linked
+    l = l.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, a, b) => link(a, b));
+    const li = /^\s*[-*•]\s+(.*)/.exec(l), h = /^#{1,4}\s+(.*)/.exec(l);
+    if (li) { if (!list) { out += "<ul>"; list = true; } out += `<li>${li[1]}</li>`; continue; }
+    if (list) { out += "</ul>"; list = false; }
+    out += h ? `<h4>${h[1]}</h4>` : l.trim() ? `<p>${l}</p>` : "";
+  }
+  return out + (list ? "</ul>" : "");
+}
+
+function add(cls, html) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  $("chat").appendChild(d); d.scrollIntoView({block: "end", behavior: "smooth"}); return d;
+}
+function trimmed() {   // keep the conversation small: drop old tool results beyond the last 3 questions
+  const starts = history.map((m, i) => m.role === "user" && typeof m.content === "string" ? i : -1).filter(i => i >= 0);
+  return starts.length > 3 ? history.slice(starts[starts.length - 3]) : history;
+}
+
+async function callServer(onText) {
+  let r;
+  try { r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({messages: trimmed()})}); }
+  catch (e) { return {error: "server"}; }
+  if (!r.ok || !(r.headers.get("Content-Type") || "").includes("event-stream")) {
+    let e = {}; try { e = await r.json(); } catch (_) {}
+    return {error: e.error || "server"};
+  }
+  const blocks = [], json = {}; let stop = null, buf = "";
+  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    buf += value;
+    let cut;
+    while ((cut = buf.indexOf("\n\n")) >= 0) {
+      const line = buf.slice(0, cut); buf = buf.slice(cut + 2);
+      if (!line.startsWith("data: ")) continue;
+      const ev = JSON.parse(line.slice(6));
+      if (ev.type === "kt_error") return {error: ev.error};
+      if (ev.type === "content_block_start") {
+        blocks[ev.index] = structuredClone(ev.content_block);
+        if (blocks[ev.index].type === "tool_use") json[ev.index] = "";
+      } else if (ev.type === "content_block_delta") {
+        const b = blocks[ev.index], d = ev.delta;
+        if (d.type === "text_delta") { b.text += d.text; onText(blocks.filter(x => x && x.type === "text").map(x => x.text).join("\n")); }
+        else if (d.type === "input_json_delta") json[ev.index] += d.partial_json;
+        else if (d.type === "thinking_delta") b.thinking += d.thinking;
+        else if (d.type === "signature_delta") b.signature = d.signature;
+      } else if (ev.type === "content_block_stop" && ev.index in json) {
+        try { const v = JSON.parse(json[ev.index] || "{}"); blocks[ev.index].input = v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+        catch (_) { blocks[ev.index].input = {}; }
+      } else if (ev.type === "message_delta") stop = ev.delta.stop_reason;
+    }
+  }
+  return {content: blocks.filter(Boolean), stop_reason: stop};
+}
+
+async function ask(text) {
+  if (busy || !text.trim()) return;
+  busy = true; $("send").disabled = true; $("intro")?.remove();
+  add("me", esc(text));
+  history.push({role: "user", content: text});
+  const box = add("bot", `<div class="steps"><span class="step dots">חושב</span></div>`);
+  const steps = [];
+  const stepsHtml = wait => `<div class="steps">${steps.map(s => `<span class="step">${s}</span>`).join("")}${wait ? `<span class="step dots">${wait}</span>` : ""}</div>`;
+  try {
+    let done = false;
+    for (let round = 0; round < 6 && !done; round++) {
+      const r = await callServer(t => { box.innerHTML = stepsHtml("") + md(t); });
+      if (r.error) throw new Error(r.error);
+      if (r.stop_reason === "max_tokens") r.content = r.content.filter(b => b.type !== "tool_use");
+      history.push({role: "assistant", content: r.content});
+      const uses = r.content.filter(b => b.type === "tool_use");
+      if (r.stop_reason !== "tool_use" || !uses.length) {
+        const t = r.content.filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+        box.innerHTML = stepsHtml("") + md(t || "לא התקבלה תשובה. נסו לנסח אחרת.");
+        const c = document.createElement("button"); c.className = "copy"; c.textContent = "📋 העתקה";
+        c.onclick = () => navigator.clipboard.writeText(box.innerText.replace("📋 העתקה", "").trim());
+        box.appendChild(c);
+        done = true; break;
+      }
+      const results = await Promise.all(uses.map(async u => {
+        const i = u.input || {};
+        steps.push("🔎 " + esc([i.parasha, i.kind, i.query, i.audience].filter(Boolean).join(" · ") || "כל הספר"));
+        box.innerHTML = stepsHtml("מחפש");
+        if (u.name !== "search_materials") return {type: "tool_result", tool_use_id: u.id, is_error: true, content: "unknown tool"};
+        let res; try { res = await searchMaterials(i); } catch (e) { res = {error: "החיפוש נכשל – אולי הנתונים עוד נטענים"}; }
+        return {type: "tool_result", tool_use_id: u.id, content: JSON.stringify(res)};
+      }));
+      history.push({role: "user", content: results});
+      box.innerHTML = stepsHtml("כותב תשובה");
+    }
+    if (!done) box.innerHTML = stepsHtml("") + md("לא הצלחתי להגיע לתשובה. נסו לנסח את השאלה אחרת, או לחפש ישירות בקטלוג.");
+  } catch (e) {
+    box.classList.add("err");
+    box.innerHTML = esc(ERR[e.message] || "משהו השתבש. נסו שוב בעוד רגע.");
+    const last = history.map(m => m.role === "user" && typeof m.content === "string").lastIndexOf(true);
+    history = history.slice(0, last);
+  }
+  busy = false; $("send").disabled = false; $("q").focus();
+}
+
+const P = new URLSearchParams(location.search);
+if (P.get("embed")) document.documentElement.classList.add("embed");   // shown inside a catalog page
+if (P.get("q")) ask(P.get("q"));   // the question typed in the catalog's box
+$("f").onsubmit = e => { e.preventDefault(); const t = $("q").value; $("q").value = ""; ask(t); };
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => ask(b.textContent));
+</script>
+</body>
+</html>
