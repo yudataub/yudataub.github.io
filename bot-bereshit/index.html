@@ -85,39 +85,92 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const ERR = {daily_limit: "הגענו למכסת השאלות היומית של האתר. נסו שוב מחר.", busy: "השרת עמוס כרגע. נסו שוב בעוד רגע.",
              no_key: "הבוט עוד לא מוכן.", bad_request: "השאלה ארוכה מדי – נסו לקצר."};
-const BAD_KINDS = new Set(["קישור חסום (דורש הרשאה)", "קישור שבור"]);
 let DATA = null, history = [], busy = false;
 
 const dataReady = fetch(DATA_URL).then(r => r.json()).then(d => {
-  DATA = d;
-  d.norm = d.items.map(x => [norm(x[2]), norm(x[6]), norm(x[5]), norm(x[3])]);
+  DATA = d; prepare(d);
   const c = $("count");   // gone once the first question removed the intro (a question from ?q= comes before the data)
   if (c) c.textContent = d.items.length.toLocaleString("he-IL") + " החומרים";
 });
+async function searchMaterials(u) { await dataReady; return search(DATA, u); }
 
+// SEARCH-START
+// the same code runs in the tests: C:/kol-topics/bot_eval.mjs reads it from here
 // Hebrew search form: no niqqud, no gershayim/quotes, final letters as regular ones
 function norm(s) {
   return String(s || "").replace(/[֑-ׇ]/g, "").replace(/[״"׳'`]/g, "")
     .replace(/ך/g, "כ").replace(/ם/g, "מ").replace(/ן/g, "נ").replace(/ף/g, "פ").replace(/ץ/g, "צ").toLowerCase();
 }
-
-async function searchMaterials(u) {
-  await dataReady;
-  const words = norm(u.query || "").split(/[\s,.;:־–-]+/).filter(w => w.length > 1);
-  const sub = u.parasha ? DATA.subs.indexOf(u.parasha) : -1;
-  const kind = u.kind ? DATA.kinds.indexOf(u.kind) : -1;
-  const aud = u.audience ? norm(u.audience) : "";
+// spelling (5.12.2026): Hebrew is written with or without י/ו ("עקידה" / "עקדה"), and a word has endings and one-letter
+// prefixes ("עקדת", "בעקדה", "והמבול"). A word matches as written; if not, by its letters without י/ו, by that stem
+// without its last letter, or without a prefix letter – each looser form scores less.
+const skel = s => s.replace(/[יו]/g, "");
+function forms(w) {
+  const f = [[w, 1, false]], k = skel(w);
+  if (k.length >= 3 && k !== w) f.push([k, .8, true]);
+  if (k.length >= 4) f.push([k.slice(0, -1), .6, true]);
+  if (w.length >= 4 && /^[בהולמשכ]/.test(w)) {
+    const p = skel(w.slice(1));
+    if (p.length >= 3) f.push([p, .6, true]);
+    if (p.length >= 4) f.push([p.slice(0, -1), .5, true]);
+  }
+  return f;
+}
+// grades (5.12.2026): the audience is free text ("כיתות א-ב", "כיתה ג׳", "יסודי", "גיל הרך"…) – read it as grades 0 (kindergarten)..12
+const GL = {"א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9, "י": 10, "יא": 11, "יב": 12};
+function grades(s) {
+  s = norm(s); const g = new Set();
+  const add = (a, b) => { for (let i = Math.min(a, b); i <= Math.max(a, b); i++) g.add(i); };
+  for (const m of s.matchAll(/כית(?:ה|ות)\s+([א-ת\s,\-–]{1,30})/g)) {
+    let prev = null, range = false;
+    for (let t of m[1].split(/([\-–])|[\s,]+/)) {
+      if (!t) continue;
+      if (t === "-" || t === "–") { range = true; continue; }
+      if (!(t in GL) && t[0] === "ו" && t.slice(1) in GL) t = t.slice(1);
+      if (!(t in GL)) break;
+      if (range && prev !== null) add(prev, GL[t]); else g.add(GL[t]);
+      prev = GL[t]; range = false;
+    }
+  }
+  if (/(^|\s)גנ($|\s|י)|גיל הרכ|טרומ|פעוט/.test(s)) add(0, 0);
+  if (/צעירימ|נמוכות/.test(s)) add(0, 2);
+  if (/יסודי/.test(s) && !g.size) add(1, 6);
+  if (/חטיב|חטב/.test(s)) add(7, 9);
+  if (/תיכונ|ישיבה|גבוהות|בוגרימ/.test(s)) add(9, 12);
+  if (/משפח/.test(s)) add(0, 12);
+  return g.size ? g : null;
+}
+function prepare(d) {   // the searchable forms of every material: title, topics + parts, summary, audience; and its grades
+  d.norm = d.items.map(x => {
+    const t = norm(x[2]), tp = norm(x[6] + " " + (x[9] || "")), sm = norm(x[5]);
+    return [t, tp, sm, norm(x[3]), skel(t), skel(tp), skel(sm)];
+  });
+  d.gr = d.items.map(x => grades(x[3]));
+}
+const BAD = new Set(["קישור חסום (דורש הרשאה)", "קישור שבור"]);
+function search(D, u) {
+  const words = norm(u.query || "").split(/[\s,.;:־–-]+/).filter(w => w.length > 1).map(forms);
+  const sub = u.parasha ? D.subs.indexOf(u.parasha) : -1;
+  const kind = u.kind ? D.kinds.indexOf(u.kind) : -1;
+  const qg = u.audience ? grades(u.audience) : null, aud = u.audience && !qg ? norm(u.audience) : "";
   const hits = [];
-  DATA.items.forEach((x, i) => {
+  D.items.forEach((x, i) => {
     if (sub >= 0 && x[0] !== sub) return;
     if (kind >= 0 && x[1] !== kind) return;
-    if (BAD_KINDS.has(DATA.kinds[x[1]])) return;
-    const [t, tp, sm, au] = DATA.norm[i];
-    if (aud && !au.includes(aud) && !t.includes(aud)) return;
+    if (BAD.has(D.kinds[x[1]])) return;
+    const [t, tp, sm, au, kt, ktp, ksm] = D.norm[i];
     let score = 0;
-    for (const w of words) {
-      const s = (t.includes(w) ? 3 : 0) + (tp.includes(w) ? 2 : 0) + (sm.includes(w) ? 1 : 0);
-      if (!s) return;   // every word must appear somewhere
+    if (qg) {   // a grade was asked: a material for other grades is out; one whose audience is unknown stays, lower
+      const g = D.gr[i];
+      if (g) { if (![...qg].some(n => g.has(n))) return; score += 1; }
+    } else if (aud && !au.includes(aud) && !t.includes(aud)) return;
+    for (const f of words) {
+      let s = 0;
+      for (const [w, wt, loose] of f) {
+        const v = wt * ((loose ? kt : t).includes(w) ? 3 : 0) + wt * ((loose ? ktp : tp).includes(w) ? 2 : 0) + wt * ((loose ? ksm : sm).includes(w) ? 1 : 0);
+        if (v > s) s = v;
+      }
+      if (!s) return;   // every word must appear somewhere (in some form)
       score += s;
     }
     score += x[8] === "טוב" ? 0.5 : x[8] === "חלקי" ? 0.2 : 0;
@@ -127,12 +180,14 @@ async function searchMaterials(u) {
   return {
     found: hits.length,
     items: hits.slice(0, 25).map(([, i]) => {
-      const x = DATA.items[i];
-      return {id: "m" + i, title: x[2], parasha: DATA.subs[x[0]], kind: DATA.kinds[x[1]], audience: x[3], format: x[4],
-              summary: (x[5] || "").slice(0, 320), quality: x[8] || "לא אופיין"};
+      const x = D.items[i], r = {id: "m" + i, title: x[2], parasha: D.subs[x[0]], kind: D.kinds[x[1]], audience: x[3], format: x[4],
+        summary: (x[5] || "").slice(0, 320), quality: x[8] || "לא אופיין"};
+      if (x[9]) r.part = x[9];
+      return r;
     }),
   };
 }
+// SEARCH-END
 
 // answers: a little markdown, links only to material ids (m123) that the search returned
 function md(t) {
