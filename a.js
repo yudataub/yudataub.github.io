@@ -121,3 +121,143 @@
     return wo.call(window, v || url, name, feat);
   };
 })();
+
+/* The top bar (10.12.2026, the user's request: "at the top of every page a button back to the site on the right, and
+   on the left back to the category the visitor is in – wherever it does not hide anything").
+   Right: 🏠 הקול החמישי (the home page). Left: the nearest folder above the page that has a page of its own, or – on
+   a folder's own page – the topic page (t/<key>.html) whose card leads to it; /nav-map.json says which (kol/nav_map.py,
+   written by every build). A button the page already shows near its top (the catalogs' "🏠 הקול החמישי – לדף הראשי")
+   is not added again; nothing at all when both are there. Not on the home page, inside a frame, on the full screen
+   tools (viewer, kiosk, screen, recorder), on a page that scrolls nothing itself (overflow hidden: an app filling the
+   screen, where the bar would push its bottom away), or where something fixed covers the top (the bar would hide
+   under it). The bar sits before <body> (not inside it), so a body laid out as flex/grid is not disturbed.
+   A page opts out with <meta name="kt-nav" content="off">. Test away from the site: ?ktnav=1 */
+(function () {
+  if (window.__ktN) return;
+  window.__ktN = 1;
+  var h = location.hostname || "", test = /[?&]ktnav=1\b/.test(location.search);
+  if (!test && !/^(www\.)?kol-toda\.co\.il$/.test(h)) return;
+  try { if (window.top !== window.self) return; } catch (e) { return; }
+  var path = location.pathname;
+  try { path = decodeURIComponent(path); } catch (e) {}
+  if (/^\/(index\.html)?$/.test(path)) return;
+  if (/^\/(view|class-kiosk|screen|record|mypc|z|og)\//.test(path)) return;
+  var HOME = "https://www.kol-toda.co.il/", BASE = test ? "/" : HOME;
+
+  function ready(f) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f);
+    else f();
+  }
+  function getMap(cb) {
+    if (window.__ktNavMap) return cb(window.__ktNavMap);   // a test page hands the map in
+    var k = "ktNavMap1", s = null;
+    try { s = sessionStorage.getItem(k); } catch (e) {}
+    if (s) { try { cb(JSON.parse(s)); return; } catch (e) {} }
+    if (!window.fetch) return cb(null);
+    fetch(BASE + "nav-map.json").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var m = null;
+      try { m = JSON.parse(t); sessionStorage.setItem(k, t); } catch (e) {}
+      cb(m);
+    }, function () { cb(null); });
+  }
+  function target(m) {
+    if (!m || !m.d) return null;
+    var p = path.replace(/^\/+/, ""), pre = "/";
+    if (/^old\//.test(p)) { p = p.slice(4); pre = "/old/"; }   // the old site's Hebrew folders live under /old/ (404.js)
+    var isIndex = /(^|\/)(index\.html?)?$/.test(p);
+    var parts = p.split("/");
+    parts.pop();                                  // the file name ("" for a folder address)
+    var own = isIndex ? m.d[parts.join("/")] : null;
+    if (isIndex) parts.pop();                     // a folder's own page goes one folder up
+    for (; parts.length; parts.pop()) {
+      var d = parts.join("/");
+      if (m.d[d]) return { href: pre + d + "/", name: m.d[d][0] };
+    }
+    if (own && own[1] && m.t && m.t[own[1]]) return { href: "/t/" + own[1] + ".html", name: m.t[own[1]] };
+    return null;
+  }
+  function norm(u) {
+    try { u = new URL(u, location.href); } catch (e) { return ""; }
+    if (u.hostname && !/kol-toda\.co\.il$/.test(u.hostname) && u.hostname !== location.hostname) return "";
+    var p = u.pathname;
+    try { p = decodeURIComponent(p); } catch (e) {}
+    return p.replace(/index\.html?$/, "");
+  }
+  function shownAtTop(want) {                     // a visible link to this address in the top of the page
+    var as = document.querySelectorAll("a[href]");
+    for (var i = 0; i < as.length && i < 400; i++) {
+      var a = as[i];
+      if (a.closest("#kt-topnav")) continue;
+      var r = a.getBoundingClientRect();
+      if (!r.width || !r.height || r.top + window.pageYOffset > 260) continue;
+      if (norm(a.getAttribute("href")) === want) return true;
+    }
+    return false;
+  }
+  function blocked() {
+    var off = document.querySelector('meta[name="kt-nav"]');
+    if (off && /off|no/i.test(off.content)) return true;
+    var b = document.body, de = document.documentElement;
+    if (!b) return true;
+    var cb = getComputedStyle(b), ch = getComputedStyle(de);
+    return /hidden|clip/.test(cb.overflowY + " " + ch.overflowY + " " + cb.overflow + " " + ch.overflow);
+  }
+  function css() {
+    if (document.getElementById("kt-topnav-css")) return;
+    var st = document.createElement("style");
+    st.id = "kt-topnav-css";
+    st.textContent =
+      "#kt-topnav{all:initial;display:flex;justify-content:space-between;align-items:center;gap:8px;box-sizing:border-box;" +
+      "width:100%;padding:5px 12px;background:#faf7f0;border-bottom:1px solid #e8dfca;direction:rtl;position:relative;" +
+      "z-index:2147483000;font:600 14px/1.35 Heebo,Rubik,'Segoe UI',Arial,sans-serif}" +
+      "#kt-topnav a{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:4px 13px;border-radius:999px;" +
+      "color:#5b3d10;background:#fff;border:1px solid #e2d3b0;font:inherit;white-space:nowrap;overflow:hidden;" +
+      "text-overflow:ellipsis;max-width:48vw}" +
+      "#kt-topnav a:hover{background:#f4ead3}#kt-topnav a:focus-visible{outline:2px solid #b8862b;outline-offset:1px}" +
+      "#kt-topnav .kt-up{margin-right:auto}" +
+      "@media print{#kt-topnav{display:none!important}}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function covered(bar) {          // something (a fixed header) drawn over one of the buttons: the bar would hide there
+    if (!document.elementsFromPoint) return false;
+    var bs = bar.querySelectorAll("a");
+    for (var i = 0; i < bs.length; i++) {
+      var r = bs[i].getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (y < 0 || y > window.innerHeight) continue;
+      var els = document.elementsFromPoint(x, y);
+      for (var j = 0; j < els.length; j++) {
+        var e = els[j];
+        if (e === bar || bar.contains(e)) break;
+        var q = e.getBoundingClientRect();   // empty wrappers come up too (a 0x0 div on the catalogs): not a cover
+        if (q.width > 2 && q.height > 2 && q.left <= x && x <= q.right && q.top <= y && y <= q.bottom) return true;
+      }
+    }
+    return false;
+  }
+  function link(href, text, cls, title) {
+    var a = document.createElement("a");
+    a.href = href; a.textContent = text; a.title = title || text;
+    if (cls) a.className = cls;
+    return a;
+  }
+
+  ready(function () {
+    if (blocked()) return;
+    getMap(function (m) {
+      if (document.getElementById("kt-topnav") || !document.body) return;
+      var up = target(m);
+      var home = !shownAtTop("/");
+      if (up && (norm(up.href) === norm(location.href) || shownAtTop(norm(up.href)))) up = null;
+      if (!home && !up) return;
+      css();
+      var bar = document.createElement("nav");
+      bar.id = "kt-topnav";
+      bar.setAttribute("dir", "rtl");
+      bar.setAttribute("aria-label", "ניווט באתר");
+      if (home) bar.appendChild(link(HOME, "🏠 הקול החמישי", "kt-home", "לדף הראשי של אתר הקול החמישי"));
+      if (up) bar.appendChild(link(up.href, "📂 חזרה ל" + up.name, "kt-up", "חזרה ל" + up.name));
+      document.documentElement.insertBefore(bar, document.body);
+      if (!bar.getBoundingClientRect().height || covered(bar)) bar.remove();
+    });
+  });
+})();
