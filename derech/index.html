@@ -169,6 +169,7 @@ function clean(steps){ var out=[];
 map=L.map("nmap",{scrollWheelZoom:false}).setView([31.78,35.0],8);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.on("click",function(e){ if(live) return; var p=[e.latlng.lat,e.latlng.lng], box=el("div","pp");
+  if(PICKFROM && TO){ PICKFROM=false; setFrom({ll:p,name:"הנקודה שבחרתם"}); plan(); return; }
   box.appendChild(el("b",null,"מה לעשות עם הנקודה הזאת?"));
   var a=el("button",null,"🏁 להגיע לכאן"), b=el("button",null,"📍 לצאת מכאן"); box.appendChild(a); box.appendChild(b);
   var pop=L.popup().setLatLng(p).setContent(box).openOn(map);
@@ -207,7 +208,7 @@ function auto(inp,list,pickFn){ var t=null, items=[], k=-1, chosen=false;
   return { set:function(){ chosen=true; }, flush:function(cb){ if(chosen||!inp.value.trim()) return cb(); if(items.length&&list.offsetParent){ choose(0); cb(); } else if(inp.value.trim()) search(inp.value.trim(),function(a){ if(a&&a.length){ items=a; choose(0); } cb(); }); else cb(); } }; }
 function setTo(t){ TO=t; if($("to").value.indexOf(t.name)!==0) $("to").value=t.name; if(toA) toA.set(); pinTo(); map.setView(t.ll,Math.max(map.getZoom(),15)); var r=store("derech-recent")||[];
   r=[t].concat(r.filter(function(x){ return x.name!==t.name; })).slice(0,6); store("derech-recent",r); recent(); }
-function setFrom(f){ FROM=f; if(!f||$("from").value.indexOf(f.name)!==0) $("from").value=f?f.name:""; if(f&&fromA) fromA.set(); $("useGps").classList.toggle("on",!f); }
+function setFrom(f){ FROM=f; if(f) PICKFROM=false; if(!f||$("from").value.indexOf(f.name)!==0) $("from").value=f?f.name:""; if(f&&fromA) fromA.set(); $("useGps").classList.toggle("on",!f); }
 function recent(){ var box=$("recent"), r=store("derech-recent")||[]; box.innerHTML=""; if(!r.length) return;
   box.appendChild(el("small",null,"🕘 אחרונים:"));
   r.forEach(function(x){ var b=el("button",null,x.name); b.onclick=function(){ $("to").value=x.name; setTo(x); plan(); }; box.appendChild(b); }); }
@@ -217,12 +218,34 @@ $("useGps").onclick=function(){ setFrom(null); $("from").value=""; if(TO) plan()
 
 // ---------- routing ----------
 function status(t,cls){ var b=$("nStat"); b.className="nstat"+(cls?" "+cls:""); b.textContent=t; b.classList.toggle("hidden",!t); return b; }
-function gps(cb,fail){ if(!navigator.geolocation){ fail&&fail(); return; }
-  navigator.geolocation.getCurrentPosition(function(p){ ME=[p.coords.latitude,p.coords.longitude]; cb(ME); }, function(){ fail&&fail(); }, {enableHighAccuracy:true,timeout:15000,maximumAge:30000}); }
+// location: precise GPS first, then the phone's approximate (network) location – indoors GPS often never answers (Android report 11.12.2026)
+function gps(cb,fail){ if(!navigator.geolocation){ fail&&fail(0); return; }
+  function ok(p){ ME=[p.coords.latitude,p.coords.longitude]; cb(ME); }
+  navigator.geolocation.getCurrentPosition(ok, function(e){ if(e&&e.code===1) return fail&&fail(1);
+    status("עוד רגע… מחפשים מיקום מקורב");
+    navigator.geolocation.getCurrentPosition(ok, function(e2){ fail&&fail(e2?e2.code:3); }, {enableHighAccuracy:false,timeout:25000,maximumAge:600000}); },
+    {enableHighAccuracy:true,timeout:10000,maximumAge:60000}); }
+function geoHelp(code){ var ua=navigator.userAgent||"";
+  if(/FBAN|FBAV|FB_IAB|Instagram|; wv\)/.test(ua)) return "📱 הדף נפתח בתוך אפליקציה שלא נותנת מיקום. לחצו על ⋮ (שלוש הנקודות) למעלה ובחרו \"פתח בכרום\" / \"פתח בדפדפן\", ונסו שוב.";
+  if(code===0) return "📱 הדפדפן הזה לא נותן מיקום. פתחו את הדף בכרום, או כתבו מאיפה יוצאים.";
+  if(code===1) return "🔒 הדפדפן חסום מלתת מיקום לאתר. באנדרואיד: לחצו על הסמל שליד הכתובת למעלה (🔒 או ⓘ) ← \"הרשאות\" ← \"מיקום\" ← \"אפשר\", ואז לחצו \"נסו שוב\". באייפון: הגדרות ← פרטיות ← שירותי מיקום ← ספארי/כרום ← \"בזמן השימוש\".";
+  if(code===2) return "📍 המיקום בטלפון כבוי. החליקו מלמעלה למטה במסך, הדליקו \"מיקום\", ולחצו \"נסו שוב\".";
+  return "📡 הטלפון לא מצא מיקום (קורה בתוך בניין). צאו ליד חלון ולחצו \"נסו שוב\", או כתבו מאיפה יוצאים.";
+}
+var PICKFROM=false;
+function geoFail(code, retry){ var b=status(geoHelp(code)+" ","err");
+  var r=el("button","nbtn","🔄 נסו שוב"); r.onclick=retry; b.appendChild(r);
+  // fallback: rough area from the internet connection (city level), then one tap on the map = exact start
+  PICKFROM=true;
+  fetch("https://get.geojs.io/v1/ip/geo.json").then(function(x){ return x.json(); }).then(function(g){ var la=+g.latitude, ln=+g.longitude; if(!la||!ln) return;
+    if(!TO || m2([la,ln],TO.ll)<20000) map.setView([la,ln],14); else map.fitBounds(L.latLngBounds([[la,ln],TO.ll]).pad(.2));
+    var p=el("p",null,"👇 לחצו על המפה בדיוק במקום שבו אתם נמצאים, ונחשב את הדרך משם. (לפי חיבור האינטרנט ייתכן שאתם באזור "+(g.city||"שמוצג")+" – זה רק ניחוש, ולפעמים רחוק. אם זה לא נכון, הזיזו את המפה או כתבו כתובת למעלה.)");
+    p.style.margin="8px 0 0"; b.appendChild(p); $("nmap").scrollIntoView({behavior:"smooth",block:"center"}); }).catch(function(){
+    var p=el("p",null,"👇 לחצו על המפה במקום שבו אתם נמצאים, או כתבו כתובת ב\"מאיפה יוצאים\"."); p.style.margin="8px 0 0"; b.appendChild(p); }); }
 function plan(){ if(!TO){ status("כתבו קודם לאן רוצים להגיע.","err"); $("to").focus(); return; }
   if(FROM) return route(FROM.ll, FROM.name);
   status("מאתרים את המיקום שלכם… (אשרו לדפדפן להשתמש במיקום)");
-  gps(function(p){ route(p,"המיקום שלכם"); }, function(){ status("לא קיבלנו את המיקום שלכם. כתבו מאיפה יוצאים, או לחצו על המפה ובחרו \"לצאת מכאן\".","err"); $("from").focus(); }); }
+  gps(function(p){ route(p,"המיקום שלכם"); }, function(code){ geoFail(code, plan); }); }
 function route(a, aName, quiet){ var far=m2(a,TO.ll);
   if(!quiet && MODE==="foot" && far>25000){ var b=status("זה "+fmt(far)+" – רחוק מאוד להליכה. ","warn"), x=el("button","nbtn","🚗 חשבו ברכב"); x.onclick=function(){ setMode("car"); plan(); }; b.appendChild(x); return; }
   if(!quiet){ status("מחשבים את הדרך…"); $("res").scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -269,7 +292,7 @@ function startLive(){ if(!navigator.geolocation) return status("הדפדפן ל�
   $("res").scrollIntoView({behavior:"smooth",block:"start"}); map.setZoom(CFG[MODE].zoom); say("מתחילים. "+instr(R.steps[0]));
   try{ navigator.wakeLock.request("screen").then(function(l){ lock=l; }).catch(function(){}); }catch(e){}
   watch=navigator.geolocation.watchPosition(function(pos){ if(!live) return; ME=[pos.coords.latitude,pos.coords.longitude]; follow(ME); },
-    function(){ $("nNow").textContent="אין גישה למיקום. אשרו לדפדפן להשתמש במיקום ונסו שוב."; }, {enableHighAccuracy:true,maximumAge:3000,timeout:20000}); }
+    function(e){ if(e&&e.code===3) return; $("nNow").textContent=geoHelp(e?e.code:0); }, {enableHighAccuracy:true,maximumAge:5000,timeout:30000}); }
 function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.clearWatch(watch); watch=null; try{ lock&&lock.release(); }catch(e){} lock=null;
   $("nLive").textContent="▶️ הדרכה חיה תוך כדי תנועה"; $("nLive").classList.remove("stop"); if(!arrived) $("nNow").classList.add("hidden"); }
 
