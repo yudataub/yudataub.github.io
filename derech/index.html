@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איך מגיעים לשם? ניווט צעד אחר צעד עם מפה צבעונית והדרכה קולית</title>
+<meta name="description" content="כתבו לאן אתם רוצים להגיע ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית – ברגל, באופניים או ברכב. בחינם, בלי הרשמה ובלי להתקין כלום.">
+<link rel="canonical" href="https://www.kol-toda.co.il/derech/">
+<meta property="og:title" content="🧭 איך מגיעים לשם? ניווט צעד אחר צעד">
+<meta property="og:description" content="כתבו לאן אתם רוצים להגיע ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית. בחינם.">
+<meta property="og:url" content="https://www.kol-toda.co.il/derech/"><meta property="og:type" content="website"><meta property="og:site_name" content="הקול החמישי">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--pink:#E8337A;--gold:#F5C842;--ink:#152536;--ink2:#46586b;--bg:#F5F3EE;--line:#e6e2d8;--c:#6D4BC4;--c2:#1A6FA8;--deep:#2E1F66}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--c2)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#2E1F66 0%,#6D4BC4 55%,#E8337A 100%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:luminosity}
+.hero .in{position:relative;max-width:1000px;margin:0 auto;padding:34px 16px 30px}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(36px,7vw,64px);line-height:1.08;margin:0 0 10px;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(17px,2.6vw,21px);margin:0;max-width:720px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.badges span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 10px}
+.card{background:#fff;border-radius:20px;border-top:5px solid var(--c);box-shadow:0 8px 26px rgba(30,30,60,.09);padding:18px 20px;margin:0 0 18px}
+.card h2{margin:0 0 12px;font-family:"Frank Ruhl Libre",serif;font-size:26px;color:var(--c)}
+.fld{position:relative;margin:0 0 10px}
+.fld label{display:block;font-weight:800;color:var(--deep);margin:0 0 4px;font-size:16px}
+.row{display:flex;gap:6px}
+.fld input{flex:1;min-width:0;font:inherit;font-size:17px;padding:11px 16px;border:2px solid #E7E0F7;border-radius:14px;outline:none;background:#fff}
+.fld input:focus{border-color:var(--c)}
+.gps{flex:none;font:inherit;font-weight:800;border:2px solid #E7E0F7;background:#F8F6FD;color:var(--c);border-radius:14px;padding:0 14px;cursor:pointer;font-size:15px}
+.gps.on{background:#E3F0FF;border-color:#1A73E8;color:#1A73E8}
+.sug{position:absolute;z-index:1100;right:0;left:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:320px;overflow:auto}
+.sug li{padding:8px 12px;border-radius:10px;cursor:pointer}.sug li:hover,.sug li.k{background:#F3EFFC}
+.sug b{display:block;font-size:16px}.sug small{color:var(--ink2);font-size:13.5px}
+.recent{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.recent button{font:inherit;font-size:13.5px;border:1px solid #E7E0F7;background:#FAF8FF;border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--deep)}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.modes button,.modes a{font:inherit;font-weight:800;font-size:15.5px;border:2px solid #E7E0F7;background:#fff;color:var(--deep);border-radius:999px;padding:7px 15px;cursor:pointer;text-decoration:none}
+.modes button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.modes a{border-style:dashed}
+.go{width:100%;font:inherit;font-weight:900;font-size:19px;border:0;border-radius:16px;padding:13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#E8337A,#6D4BC4);box-shadow:0 8px 20px rgba(109,75,196,.3)}
+.nbtn{font:inherit;font-weight:800;font-size:15.5px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,#E8337A,#6D4BC4);color:#fff}
+.nbtn.wa{background:#25D366}.nbtn.lk{background:var(--c2)}.nbtn.stop{background:#c92a2a}
+.nstat{border-radius:14px;padding:9px 14px;margin:0 0 10px;background:#EEF4FB;color:var(--c2);font-weight:700}
+.nstat.err{background:#FFF0F0;color:#b02a37}.nstat.warn{background:#FFF8E1;color:#8a5a00}.nstat a,.nstat button{margin-right:6px}
+.sum{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#E7F6EE,#fff);border:2px solid #9be0bf;border-radius:18px;padding:12px 16px;margin:0 0 10px}
+.sum .big{font-size:30px;font-weight:900;color:#14866A;line-height:1;white-space:nowrap}.sum small{display:block;color:var(--ink2);font-size:14px}
+#nmap{width:100%;height:min(62vh,500px);border-radius:16px;border:3px solid #fff;box-shadow:0 0 0 2px #E7E0F7;z-index:1}
+.ntip{font-size:13.5px;color:#7b8794;margin:6px 0 8px}
+.nctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.nspk{font-weight:700;color:var(--ink2);font-size:15px;display:inline-flex;gap:5px;align-items:center}
+.nnow{--k:#E8337A;position:sticky;top:8px;z-index:1200;display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--k);border-radius:18px;padding:10px 14px;margin:0 0 10px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-size:17px}
+.nnow .ar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--k);color:#fff;font-size:32px;display:grid;place-items:center}
+.nnow b{display:block;font-size:20px;line-height:1.3}.nnow small{display:block;color:var(--ink2);font-weight:800;font-size:16px}
+.nnow .rem{margin-right:auto;font-size:13px;color:#7b8794;white-space:nowrap}
+.nsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nst{--k:#6D4BC4;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #ECE8F6;border-right:6px solid var(--k);border-radius:14px;padding:8px 12px;cursor:pointer}
+.nst:hover{background:#FAF8FF}.nst.on{background:color-mix(in srgb,var(--k) 12%,#fff);box-shadow:0 0 0 2px var(--k)}
+.nst .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.nst .ar{flex:none;font-size:26px;width:30px;text-align:center;color:var(--k);font-weight:900}
+.nst b{display:block;font-size:16.5px;line-height:1.35}.nst small{color:var(--ink2);font-size:14px}
+.nst.end{background:linear-gradient(135deg,#E7F6EE,#fff);border-right-color:#14866A}
+.nk-pin{font-size:36px;line-height:44px;text-align:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.nk-tt{font-family:Heebo,Arial,sans-serif;font-weight:800;font-size:14px;color:var(--deep);border:2px solid var(--gold);border-radius:10px;direction:rtl}
+.nk-num b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:900 13px Heebo,Arial;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.nk-me i{display:block;width:22px;height:22px;border-radius:50%;background:#1A73E8;border:4px solid #fff;animation:nkp 1.8s infinite}
+@keyframes nkp{0%{box-shadow:0 0 0 0 rgba(26,115,232,.55)}100%{box-shadow:0 0 0 18px rgba(26,115,232,0)}}
+.pp{direction:rtl;font-family:Heebo,Arial;text-align:center}.pp b{display:block;margin-bottom:6px}
+.pp button{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:999px;padding:6px 12px;margin:2px;cursor:pointer;color:#fff;background:var(--c)}.pp button+button{background:#14866A}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+.how div{background:#F8F6FD;border-radius:16px;padding:12px 14px;border-right:4px solid var(--gold)}.how b{display:block;font-size:17px;color:var(--c)}
+.sig{background:linear-gradient(135deg,#FFF6D6,#E6F2FB);border:1.5px solid var(--gold);border-radius:16px;padding:16px 18px;margin:26px 0 30px;text-align:center}.sig a{font-weight:700}
+.hidden{display:none!important}
+.leaflet-container{font-family:Heebo,Arial,sans-serif}
+@media (max-width:640px){.card{padding:14px 14px}.nnow b{font-size:18px}}
+</style>
+<script src="/ata-shiurim/promo.js?v=15" defer></script>
+<meta property="og:image" content="https://www.kol-toda.co.il/derech/og/sr-derech-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/derech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head><body>
+<header class="hero"><img src="img/hero.webp" alt="מפה צבעונית עם מסלול ממוספר מנקודת היציאה אל היעד"><div class="in">
+<h1>🧭 איך מגיעים לשם?</h1>
+<p>כתבו לאן אתם רוצים להגיע, ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית.</p>
+<div class="badges"><span>🚶 ברגל</span><span>🚲 באופניים</span><span>🚗 ברכב</span><span>🔊 הדרכה קולית</span><span>בחינם · בלי הרשמה</span></div>
+</div></header>
+<main class="wrap">
+<section class="card" id="plan">
+ <div class="fld"><label for="to">🏁 לאן?</label><div class="row"><input id="to" placeholder="כתובת, מקום או שם של עסק – למשל: הכותל המערבי, ירושלים" autocomplete="off"></div><ul class="sug hidden" id="toS"></ul></div>
+ <div class="recent" id="recent"></div>
+ <div class="fld"><label for="from">📍 מאיפה יוצאים?</label><div class="row"><input id="from" placeholder="המיקום שלי (GPS)" autocomplete="off"><button type="button" class="gps on" id="useGps" title="להשתמש במיקום שלי">📍 המיקום שלי</button></div><ul class="sug hidden" id="fromS"></ul></div>
+ <div class="modes" id="modes"><button type="button" data-m="foot" class="on">🚶 ברגל</button><button type="button" data-m="bike">🚲 באופניים</button><button type="button" data-m="car">🚗 ברכב</button><a href="/kavim/">🚌 בתחבורה ציבורית ←</a></div>
+ <button type="button" class="go" id="go">🧭 הראו לי את הדרך</button>
+</section>
+<section class="card" id="res">
+ <div id="nStat" class="nstat hidden"></div>
+ <div id="nSum" class="sum hidden"></div>
+ <div id="nNow" class="nnow hidden"></div>
+ <div id="nmap" dir="ltr"></div>
+ <p class="ntip">💡 אפשר ללחוץ על כל מקום במפה ולבחור "להגיע לכאן" או "לצאת מכאן".</p>
+ <div class="nctl"><button type="button" id="nLive" class="nbtn hidden">▶️ הדרכה חיה תוך כדי תנועה</button>
+  <label class="nspk"><input type="checkbox" id="nSpk" checked> 🔊 הקראה בקול</label>
+  <button type="button" id="nShare" class="nbtn wa hidden">💬 שלחו את ההוראות בוואטסאפ</button>
+  <button type="button" id="nLink" class="nbtn lk hidden">🔗 קישור הגעה לאורחים</button></div>
+ <ol id="nSteps" class="nsteps"></ol>
+</section>
+<section class="card"><h2>איך זה עובד</h2><div class="how">
+ <div><b>1. כתבו לאן</b>כתובת, שם של מקום (בית כנסת, בית חולים, אולם) או עיר. אפשר גם ללחוץ על המפה.</div>
+ <div><b>2. בחרו איך נוסעים</b>ברגל, באופניים או ברכב. נקודת היציאה היא המיקום שלכם, או כל כתובת אחרת.</div>
+ <div><b>3. לכו לפי ההוראות</b>כל צבע במפה הוא שלב אחד ברשימה. ב"הדרכה חיה" ההוראה הבאה מוקראת בקול, ומי שסוטה מהדרך מקבל מסלול חדש.</div>
+ <div><b>🎉 עושים שמחה או אירוע?</b>בחרו את המקום ולחצו "קישור הגעה לאורחים". כל אורח שיפתח את הקישור יקבל הדרכה מהמקום שבו הוא נמצא.</div>
+</div><p class="ntip">המפות והמסלולים: OpenStreetMap. ההוראות הן עזרה בלבד. שימו לב לשלטים, לרמזורים ולתנועה.</p></section>
+<div class="sig">📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/">חיפוש במאגר</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div>
+</main>
+<script>
+(function(){
+var COL=["#E8337A","#6D4BC4","#1A6FA8","#14866A","#F08C00","#C2255C","#0CA678","#7048E8","#D9480F","#1098AD"];
+var PROF={foot:"routed-foot/route/v1/foot", bike:"routed-bike/route/v1/bike", car:"routed-car/route/v1/driving"};
+var CFG={foot:{verb:"לכו",off:40,now:22,arr:25,ahead:0,zoom:18}, bike:{verb:"רכבו",off:50,now:35,arr:30,ahead:250,zoom:17}, car:{verb:"סעו",off:70,now:60,arr:45,ahead:400,zoom:17}};
+var MODE="foot", TO=null, FROM=null, ME=null, map, layer, toMk, meMk, R=null, watch=null, live=false, said={}, lastRe=0, lock=null;
+function $(i){ return document.getElementById(i); }
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+function m2(a,b){ var r=Math.PI/180, x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r), y=(b[0]-a[0])*r; return 6371000*Math.sqrt(x*x+y*y); }
+function fmt(d){ return d<1000 ? Math.max(10,Math.round(d/10)*10)+" מטר" : (d<20000?(d/1000).toFixed(1):Math.round(d/1000))+' ק"מ'; }
+function dur(s){ var m=Math.max(1,Math.round(s/60)); return m<60? m+" דק'" : Math.floor(m/60)+":"+("0"+m%60).slice(-2)+" שע'"; }
+function say(t){ if(!$("nSpk").checked || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t.replace(/[^֐-׿\w\s,.'"-]/g," ")); u.lang="he-IL"; speechSynthesis.speak(u); }catch(e){} }
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+
+// ---------- Hebrew instructions ----------
+var MOD={"right":"פנו ימינה","left":"פנו שמאלה","slight right":"פנו קלות ימינה","slight left":"פנו קלות שמאלה","sharp right":"פנו בחדות ימינה","sharp left":"פנו בחדות שמאלה","straight":"המשיכו ישר","uturn":"הסתובבו לאחור"};
+var KEEP={"right":"הישארו בצד ימין","slight right":"הישארו בצד ימין","left":"הישארו בצד שמאל","slight left":"הישארו בצד שמאל","straight":"המשיכו ישר"};
+var ARW={"right":"↱","left":"↰","slight right":"↗","slight left":"↖","sharp right":"↘","sharp left":"↙","straight":"⬆","uturn":"↶"};
+var DIR=["צפונה","לצפון-מזרח","מזרחה","לדרום-מזרח","דרומה","לדרום-מערב","מערבה","לצפון-מערב"];
+function road(s){ var n=s.name||"", r=(s.ref||"").split(";")[0].trim();
+  if(MODE==="car" && /^\d+$/.test(r)) return "כביש "+r+(n?" – "+n:"");
+  if(n) return /^(רח'|רחוב|שד'|שדרות|שדרת|כיכר|ככר|סמטת|סמ'|דרך|מעלה|שביל|גשר|כביש|מחלף|צומת|נתיב|טיילת)/.test(n)||!/[֐-׿]/.test(n) ? n : "רחוב "+n;
+  return r ? (/^\d+$/.test(r)?"כביש "+r:r) : ""; }
+function instr(s){ var m=s.maneuver, md=m.modifier||"straight", st=road(s);
+  if(m.type==="depart"){ var nx=R&&R.steps.slice(1,4).filter(function(x){ var q=road(x); return q && q!==st; })[0];
+    return "צאו לדרך"+(st?" ב"+st:"")+(nx?" לכיוון "+road(nx):"")+" ("+DIR[Math.round((m.bearing_after||0)/45)%8]+")"; }
+  if(m.type==="arrive") return "הגעתם! "+(TO?TO.name:"היעד")+(md==="right"?" מימינכם":md==="left"?" משמאלכם":" לפניכם");
+  if(/roundabout|rotary/.test(m.type)) return "בכיכר צאו ביציאה ה-"+(m.exit||1)+(st?" ל"+st:"");
+  if(m.type==="on ramp") return (MOD[md]&&md!=="straight"?MOD[md]+" ו":"")+"עלו "+(st?"על "+st:"על הכביש")+(s.destinations?" לכיוון "+s.destinations.split(":").pop():"");
+  if(m.type==="off ramp") return "צאו מהכביש"+(md.indexOf("left")>-1?" שמאלה":" ימינה")+(s.destinations?" לכיוון "+s.destinations.split(":").pop():st?" ל"+st:"");
+  if(md==="uturn") return (MODE==="car"?"עשו פרסה":"הסתובבו לאחור")+(st?" ב"+st:"");
+  if(m.type==="merge") return "השתלבו"+(st?" ב"+st:" בכביש");
+  if(m.type==="fork") return "בפיצול "+(KEEP[md]||MOD[md]||"המשיכו")+(st?" ל"+st:"");
+  if(m.type==="new name"||(m.type==="continue"&&md==="straight")) return "המשיכו ישר"+(st?" – עכשיו זה "+st:"");
+  return (m.type==="end of road"?"בסוף הרחוב ":"")+(MOD[md]||"המשיכו")+(st?" ל"+st:""); }
+function arrow(s){ var m=s.maneuver; return m.type==="depart"?(MODE==="car"?"🚗":MODE==="bike"?"🚲":"🚶"):m.type==="arrive"?"🏁":/round|rotary/.test(m.type)?"⟳":(ARW[m.modifier]||"⬆"); }
+function clean(steps){ var out=[];
+  steps.forEach(function(s,i){ if(i>0&&i<steps.length-1&&s.distance<6){ var nx=steps[i+1]; nx.geometry.coordinates=s.geometry.coordinates.concat(nx.geometry.coordinates); nx.distance+=s.distance; nx.duration+=s.duration; return; } out.push(s); });
+  var res=[]; out.forEach(function(s,i){ var p=res[res.length-1], m=s.maneuver, md=m.modifier||"straight";
+    if(p&&i<out.length-1&&!/round|rotary|ramp|merge/.test(m.type)&&/^(straight|slight left|slight right)$/.test(md)&&
+      (road(s)===road(p)||(!s.name&&!s.ref&&s.distance<60)||(!s.name&&s.distance<160&&out[i+1]&&road(out[i+1])===road(p)))){
+      p.geometry.coordinates=p.geometry.coordinates.concat(s.geometry.coordinates); p.distance+=s.distance; p.duration+=s.duration; return; }
+    res.push(s); }); return res; }
+
+// ---------- map ----------
+map=L.map("nmap",{scrollWheelZoom:false}).setView([31.78,35.0],8);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+map.on("click",function(e){ if(live) return; var p=[e.latlng.lat,e.latlng.lng], box=el("div","pp");
+  box.appendChild(el("b",null,"מה לעשות עם הנקודה הזאת?"));
+  var a=el("button",null,"🏁 להגיע לכאן"), b=el("button",null,"📍 לצאת מכאן"); box.appendChild(a); box.appendChild(b);
+  var pop=L.popup().setLatLng(p).setContent(box).openOn(map);
+  a.onclick=function(){ map.closePopup(pop); setTo({ll:p,name:"הנקודה שבחרתם"}); plan(); };
+  b.onclick=function(){ map.closePopup(pop); setFrom({ll:p,name:"הנקודה שבחרתם"}); if(TO) plan(); }; });
+function pinTo(){ if(toMk) map.removeLayer(toMk); if(!TO) return;
+  toMk=L.marker(TO.ll,{icon:L.divIcon({className:"nk-pin",html:"📍",iconSize:[44,44],iconAnchor:[22,40]}),zIndexOffset:900}).addTo(map)
+   .bindTooltip(TO.name,{permanent:true,direction:"top",offset:[0,-38],className:"nk-tt"}); }
+function meMark(p){ if(!meMk) meMk=L.marker(p,{icon:L.divIcon({className:"nk-me",html:"<i></i>",iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).addTo(map); else meMk.setLatLng(p); }
+function draw(){ if(layer) map.removeLayer(layer); layer=L.layerGroup().addTo(map); var all=[];
+  R.steps.forEach(function(s){ all=all.concat(s.pts); });
+  L.polyline(all,{color:"#fff",weight:13,opacity:.95}).addTo(layer);
+  R.steps.forEach(function(s,i){ if(s.pts.length>1) L.polyline(s.pts,{color:COL[i%COL.length],weight:7,lineCap:"round"}).addTo(layer); });
+  if(R.steps.length<150) R.steps.forEach(function(s,i){ if(i===0||s.maneuver.type==="arrive") return; var c=s.maneuver.location;
+    L.marker([c[1],c[0]],{icon:L.divIcon({className:"nk-num",html:'<b style="background:'+COL[i%COL.length]+'">'+i+'</b>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer).on("click",function(){ pick(i); }); });
+  meMark(R.from); map.fitBounds(L.latLngBounds(all).pad(.1)); }
+
+// ---------- search (Photon, OpenStreetMap) ----------
+function label(f){ var p=f.properties, a=[p.street?(p.street+(p.housenumber?" "+p.housenumber:"")):"", p.city||p.town||p.village||p.county||"", p.country&&p.countrycode!=="IL"?p.country:""].filter(Boolean);
+  var n=p.name||(p.street?(p.street+(p.housenumber?" "+p.housenumber:"")):"")||p.city||""; return {n:n, sub:a.filter(function(x){ return x!==n; }).join(", ")}; }
+function search(q,cb){ var c=ME||(map?[map.getCenter().lat,map.getCenter().lng]:[31.8,35]);
+  fetch("https://photon.komoot.io/api/?limit=10&lang=default&q="+encodeURIComponent(q)+"&lat="+c[0]+"&lon="+c[1]).then(function(r){ return r.json(); })
+   .then(function(d){ var seen={}; cb((d.features||[]).map(function(f){ var l=label(f); return {ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]], name:l.n, sub:l.sub}; })
+     .filter(function(x){ var k=x.name+"|"+x.sub; if(!x.name||seen[k]) return false; seen[k]=1; return true; }).slice(0,7)); })
+   .catch(function(){ cb(null); }); }
+function auto(inp,list,pickFn){ var t=null, items=[], k=-1, chosen=false;
+  function show(arr){ items=arr||[]; k=-1; list.innerHTML=""; if(!items.length){ list.classList.add("hidden"); return; }
+    items.forEach(function(it,i){ var li=el("li"); li.appendChild(el("b",null,it.name)); if(it.sub) li.appendChild(el("small",null,it.sub));
+      li.onmousedown=function(e){ e.preventDefault(); choose(i); }; list.appendChild(li); }); list.classList.remove("hidden"); }
+  function choose(i){ var it=items[i]; if(!it) return; chosen=true; inp.value=it.name+(it.sub?", "+it.sub:""); list.classList.add("hidden"); pickFn({ll:it.ll,name:it.name}); }
+  inp.addEventListener("input",function(){ chosen=false; clearTimeout(t); var q=inp.value.trim(); if(q.length<2){ show([]); return; } t=setTimeout(function(){ search(q,show); },350); });
+  inp.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); k=(k+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;
+      [].forEach.call(list.children,function(li,i){ li.classList.toggle("k",i===k); }); }
+    else if(e.key==="Enter"){ e.preventDefault(); if(items.length) choose(k<0?0:k); else if(inp.value.trim()) search(inp.value.trim(),function(a){ if(a&&a.length){ items=a; choose(0); } else status("לא מצאנו את המקום. נסו לכתוב גם את העיר, או לחצו על המפה.","err"); }); } });
+  inp.addEventListener("blur",function(){ setTimeout(function(){ list.classList.add("hidden"); },150); });
+  return { set:function(){ chosen=true; }, flush:function(cb){ if(chosen||!inp.value.trim()) return cb(); if(items.length&&list.offsetParent){ choose(0); cb(); } else if(inp.value.trim()) search(inp.value.trim(),function(a){ if(a&&a.length){ items=a; choose(0); } cb(); }); else cb(); } }; }
+function setTo(t){ TO=t; if($("to").value.indexOf(t.name)!==0) $("to").value=t.name; if(toA) toA.set(); pinTo(); map.setView(t.ll,Math.max(map.getZoom(),15)); var r=store("derech-recent")||[];
+  r=[t].concat(r.filter(function(x){ return x.name!==t.name; })).slice(0,6); store("derech-recent",r); recent(); }
+function setFrom(f){ FROM=f; if(!f||$("from").value.indexOf(f.name)!==0) $("from").value=f?f.name:""; if(f&&fromA) fromA.set(); $("useGps").classList.toggle("on",!f); }
+function recent(){ var box=$("recent"), r=store("derech-recent")||[]; box.innerHTML=""; if(!r.length) return;
+  box.appendChild(el("small",null,"🕘 אחרונים:"));
+  r.forEach(function(x){ var b=el("button",null,x.name); b.onclick=function(){ $("to").value=x.name; setTo(x); plan(); }; box.appendChild(b); }); }
+var toA=auto($("to"),$("toS"),function(t){ setTo(t); }), fromA=auto($("from"),$("fromS"),function(f){ setFrom(f); });
+$("from").addEventListener("input",function(){ if(!$("from").value.trim()) setFrom(null); else $("useGps").classList.remove("on"); });
+$("useGps").onclick=function(){ setFrom(null); $("from").value=""; if(TO) plan(); };
+
+// ---------- routing ----------
+function status(t,cls){ var b=$("nStat"); b.className="nstat"+(cls?" "+cls:""); b.textContent=t; b.classList.toggle("hidden",!t); return b; }
+function gps(cb,fail){ if(!navigator.geolocation){ fail&&fail(); return; }
+  navigator.geolocation.getCurrentPosition(function(p){ ME=[p.coords.latitude,p.coords.longitude]; cb(ME); }, function(){ fail&&fail(); }, {enableHighAccuracy:true,timeout:15000,maximumAge:30000}); }
+function plan(){ if(!TO){ status("כתבו קודם לאן רוצים להגיע.","err"); $("to").focus(); return; }
+  if(FROM) return route(FROM.ll, FROM.name);
+  status("מאתרים את המיקום שלכם… (אשרו לדפדפן להשתמש במיקום)");
+  gps(function(p){ route(p,"המיקום שלכם"); }, function(){ status("לא קיבלנו את המיקום שלכם. כתבו מאיפה יוצאים, או לחצו על המפה ובחרו \"לצאת מכאן\".","err"); $("from").focus(); }); }
+function route(a, aName, quiet){ var far=m2(a,TO.ll);
+  if(!quiet && MODE==="foot" && far>25000){ var b=status("זה "+fmt(far)+" – רחוק מאוד להליכה. ","warn"), x=el("button","nbtn","🚗 חשבו ברכב"); x.onclick=function(){ setMode("car"); plan(); }; b.appendChild(x); return; }
+  if(!quiet){ status("מחשבים את הדרך…"); $("res").scrollIntoView({behavior:"smooth",block:"start"}); }
+  fetch("https://routing.openstreetmap.de/"+PROF[MODE]+"/"+a[1]+","+a[0]+";"+TO.ll[1]+","+TO.ll[0]+"?overview=false&geometries=geojson&steps=true")
+  .then(function(r){ return r.json(); }).then(function(d){ if(d.code!=="Ok"||!d.routes||!d.routes[0]) throw 0;
+    var rt=d.routes[0], st=clean(rt.legs[0].steps), cum=0;
+    st.forEach(function(s){ s.c0=cum; s.pts=s.geometry.coordinates.map(function(c){ return [c[1],c[0]]; }); cum+=s.distance; });
+    R={steps:st, dist:rt.distance, dur:rt.duration, from:a, fromName:aName}; said={}; status(""); draw(); list(); if(live) follow(a); })
+  .catch(function(){ var b=status("לא הצלחנו לחשב דרך כרגע. אפשר לנסות שוב, או לפתוח בגוגל מפות: ","err"), x=el("a",null,"פתחו ←");
+    x.href="https://www.google.com/maps/dir/?api=1&destination="+TO.ll[0]+","+TO.ll[1]+"&travelmode="+({foot:"walking",bike:"bicycling",car:"driving"})[MODE]; x.target="_blank"; b.appendChild(x); }); }
+function list(){ var box=$("nSteps"), sm=$("nSum"); box.innerHTML=""; sm.innerHTML="";
+  sm.appendChild(el("div","big",({foot:"🚶 ",bike:"🚲 ",car:"🚗 "})[MODE]+dur(R.dur)));
+  var b=el("div"); b.appendChild(el("b",null,fmt(R.dist)+" עד "+TO.name)); b.appendChild(el("small",null,"מ"+R.fromName+" · "+Math.max(0,R.steps.length-2)+" פניות · כל צבע במפה = שלב אחד ברשימה")); sm.appendChild(b); sm.classList.remove("hidden");
+  R.steps.forEach(function(s,i){ var li=el("li","nst"+(s.maneuver.type==="arrive"?" end":"")); li.id="nst"+i; li.style.setProperty("--k",COL[i%COL.length]);
+    li.appendChild(el("span","n",i===0?"▶":s.maneuver.type==="arrive"?"✓":String(i))); li.appendChild(el("span","ar",arrow(s)));
+    var tx=el("span","tx"); tx.appendChild(el("b",null,instr(s)));
+    if(s.distance>0&&s.maneuver.type!=="arrive") tx.appendChild(el("small",null,"ו"+CFG[MODE].verb+" "+fmt(s.distance)+(road(s)?" ב"+road(s):"")));
+    li.appendChild(tx); li.onclick=function(){ pick(i); }; box.appendChild(li); });
+  ["nLive","nShare","nLink"].forEach(function(i){ $(i).classList.remove("hidden"); }); }
+function pick(i){ var c=R.steps[i].maneuver.location; map.flyTo([c[1],c[0]],18,{duration:.6});
+  [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); $("nst"+i).classList.add("on");
+  if(!live) $("nmap").scrollIntoView({behavior:"smooth",block:"center"}); }
+
+// ---------- live guidance ----------
+function project(p){ var best={d:1e9}; R.steps.forEach(function(s,k){ var along=s.c0;
+  for(var j=0;j<s.pts.length-1;j++){ var a=s.pts[j], b=s.pts[j+1], ab=m2(a,b), t=0, cs=Math.cos(a[0]*Math.PI/180);
+    if(ab>0){ var ax=(p[1]-a[1])*cs, ay=p[0]-a[0], bx=(b[1]-a[1])*cs, by=b[0]-a[0]; t=Math.max(0,Math.min(1,(ax*bx+ay*by)/(bx*bx+by*by))); }
+    var q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], d=m2(p,q); if(d<best.d) best={d:d,k:k,along:along+ab*t}; along+=ab; } }); return best; }
+function follow(p){ if(!R) return; meMark(p); var C=CFG[MODE], bn=$("nNow");
+  if(m2(p,TO.ll)<C.arr){ bn.innerHTML=""; bn.appendChild(el("b",null,"🎉 הגעתם אל "+TO.name+"!")); if(!said.end){ said.end=1; say("הגעתם אל "+TO.name); } stopLive(true); return; }
+  var pr=project(p);
+  if(pr.d>C.off && Date.now()-lastRe>15000){ lastRe=Date.now(); bn.textContent="סטיתם מהדרך – מחשבים מחדש…"; say("סטיתם מהדרך, מחשבים מחדש"); route(p,"המיקום שלכם",true); return; }
+  var k=pr.k, nx=R.steps[k+1]; if(!nx) return; var left=nx.c0-pr.along;
+  bn.innerHTML=""; bn.style.setProperty("--k",COL[(k+1)%COL.length]); bn.appendChild(el("span","ar",arrow(nx)));
+  var t=el("div"); t.appendChild(el("small",null,left<C.now?"עכשיו":"בעוד "+fmt(left))); t.appendChild(el("b",null,instr(nx))); bn.appendChild(t);
+  bn.appendChild(el("span","rem",fmt(Math.max(0,R.dist-pr.along))+" עד היעד"));
+  [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); var li=$("nst"+(k+1)); if(li) li.classList.add("on");
+  if(!said["a"+k]){ said["a"+k]=1; say((left>C.now+10?"בעוד "+fmt(left)+", ":"")+instr(nx)); }
+  else if(C.ahead && left<C.ahead && left>C.now*2 && !said["c"+k] && nx.c0-R.steps[k].c0>C.ahead*1.5){ said["c"+k]=1; say("בעוד "+fmt(left)+", "+instr(nx)); }
+  else if(left<C.now && !said["b"+k]){ said["b"+k]=1; say("עכשיו "+instr(nx)); }
+  map.panTo(p,{animate:true}); }
+function startLive(){ if(!navigator.geolocation) return status("הדפדפן לא נותן מיקום, ולכן אין הדרכה חיה. אפשר ללכת לפי הרשימה.","err");
+  live=true; $("nLive").textContent="⏹ עצרו את ההדרכה"; $("nLive").classList.add("stop"); $("nNow").classList.remove("hidden"); $("nNow").textContent="מחפשים את המיקום שלכם…";
+  $("res").scrollIntoView({behavior:"smooth",block:"start"}); map.setZoom(CFG[MODE].zoom); say("מתחילים. "+instr(R.steps[0]));
+  try{ navigator.wakeLock.request("screen").then(function(l){ lock=l; }).catch(function(){}); }catch(e){}
+  watch=navigator.geolocation.watchPosition(function(pos){ if(!live) return; ME=[pos.coords.latitude,pos.coords.longitude]; follow(ME); },
+    function(){ $("nNow").textContent="אין גישה למיקום. אשרו לדפדפן להשתמש במיקום ונסו שוב."; }, {enableHighAccuracy:true,maximumAge:3000,timeout:20000}); }
+function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.clearWatch(watch); watch=null; try{ lock&&lock.release(); }catch(e){} lock=null;
+  $("nLive").textContent="▶️ הדרכה חיה תוך כדי תנועה"; $("nLive").classList.remove("stop"); if(!arrived) $("nNow").classList.add("hidden"); }
+
+// ---------- modes, sharing, link ----------
+function setMode(m){ MODE=m; [].forEach.call($("modes").querySelectorAll("button"),function(b){ b.classList.toggle("on",b.dataset.m===m); }); }
+[].forEach.call($("modes").querySelectorAll("button"),function(b){ b.onclick=function(){ setMode(b.dataset.m); if(R&&TO) plan(); }; });
+function linkFor(){ return location.origin+location.pathname+"?to="+TO.ll[0].toFixed(6)+","+TO.ll[1].toFixed(6)+"&n="+encodeURIComponent(TO.name)+"&m="+MODE; }
+$("go").onclick=function(){ toA.flush(function(){ fromA.flush(function(){ plan(); }); }); };
+$("nLive").onclick=function(){ live?stopLive():startLive(); };
+$("nShare").onclick=function(){ var t=({foot:"🚶",bike:"🚲",car:"🚗"})[MODE]+" איך מגיעים אל "+TO.name+" – "+fmt(R.dist)+", כ-"+dur(R.dur)+":\n";
+  R.steps.forEach(function(s,i){ t+=(i+1)+". "+instr(s)+(s.distance>0&&s.maneuver.type!=="arrive"?" ו"+CFG[MODE].verb+" "+fmt(s.distance):"")+"\n"; });
+  window.open("https://wa.me/?text="+encodeURIComponent(t+"\nמפה והדרכה חיה מכל מקום: "+linkFor()),"_blank"); };
+$("nLink").onclick=function(){ var u=linkFor(), t="📍 "+TO.name+"\nלחצו על הקישור ותקבלו הדרכה צעד אחר צעד מהמקום שבו אתם נמצאים:\n"+u;
+  if(navigator.share) navigator.share({title:"איך מגיעים אל "+TO.name, text:t}).catch(function(){});
+  else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank"); };
+
+recent();
+var Q=new URLSearchParams(location.search), qt=(Q.get("to")||"").split(",").map(Number);
+if(qt.length===2 && !isNaN(qt[0]) && !isNaN(qt[1])){ if(CFG[Q.get("m")]) setMode(Q.get("m"));
+  TO={ll:qt, name:Q.get("n")||"היעד"}; $("to").value=TO.name; toA.set(); pinTo(); map.setView(TO.ll,16); plan(); }
+})();
+</script>
+</body></html>
