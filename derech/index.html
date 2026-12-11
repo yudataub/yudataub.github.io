@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>איך מגיעים לשם? ניווט צעד אחר צעד עם מפה צבעונית והדרכה קולית</title>
-<meta name="description" content="כתבו לאן אתם רוצים להגיע ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית – ברגל, באופניים או ברכב. בחינם, בלי הרשמה ובלי להתקין כלום.">
+<meta name="description" content="כתבו לאן אתם רוצים להגיע ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית – ברגל, באופניים, ברכב או באוטובוס (עם התחנה לעלות והתחנה לרדת). בחינם, בלי הרשמה ובלי להתקין כלום.">
 <link rel="canonical" href="https://www.kol-toda.co.il/derech/">
 <meta property="og:title" content="🧭 איך מגיעים לשם? ניווט צעד אחר צעד">
 <meta property="og:description" content="כתבו לאן אתם רוצים להגיע ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית. בחינם.">
@@ -73,6 +73,16 @@ a{color:var(--c2)}
 .how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
 .how div{background:#F8F6FD;border-radius:16px;padding:12px 14px;border-right:4px solid var(--gold)}.how b{display:block;font-size:17px;color:var(--c)}
 .sig{background:linear-gradient(135deg,#FFF6D6,#E6F2FB);border:1.5px solid var(--gold);border-radius:16px;padding:16px 18px;margin:26px 0 30px;text-align:center}.sig a{font-weight:700}
+.bopts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.bopts button{font:inherit;text-align:right;border:2px solid #E7E0F7;background:#fff;border-radius:14px;padding:7px 12px;cursor:pointer;line-height:1.35}
+.bopts button.on{border-color:#0B7285;background:#E3FAFC}.bopts b{display:block;font-size:16px}.bopts small{color:var(--ink2);font-size:13px}
+.ln{display:inline-block;min-width:34px;text-align:center;background:var(--k,#0B7285);color:#fff;font-weight:900;border-radius:8px;padding:0 7px;margin-left:4px}
+.nst small{display:block}.bst{margin:6px 0 0;padding:0 16px 0 0;font-size:14px;color:var(--ink2)}.bst li{margin:1px 0}.bst li.on{font-weight:800;color:#c92a2a}
+details.bdt summary{cursor:pointer;color:var(--c2);font-size:14px;font-weight:700}
+.wh{display:grid;gap:8px;margin:0 0 12px}.wh button{font:inherit;text-align:right;border:2px solid #C5F6FA;background:#F3FDFE;border-radius:14px;padding:9px 12px;cursor:pointer;line-height:1.4}
+.wh button b{font-size:17px}.wh button.pl{border-color:#14866A;background:#E7F6EE}
+.nk-stop b{display:block;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--k,#0B7285)}
+.nk-bs{font-size:26px;line-height:30px;text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .hidden{display:none!important}
 .leaflet-container{font-family:Heebo,Arial,sans-serif}
 @media (max-width:640px){.card{padding:14px 14px}.nnow b{font-size:18px}}
@@ -90,14 +100,14 @@ a{color:var(--c2)}
 <header class="hero"><img src="img/hero.webp" alt="מפה צבעונית עם מסלול ממוספר מנקודת היציאה אל היעד"><div class="in">
 <h1>🧭 איך מגיעים לשם?</h1>
 <p>כתבו לאן אתם רוצים להגיע, ונדריך אתכם ימינה ושמאלה, רחוב אחר רחוב, עם מפה צבעונית והדרכה קולית.</p>
-<div class="badges"><span>🚶 ברגל</span><span>🚲 באופניים</span><span>🚗 ברכב</span><span>🔊 הדרכה קולית</span><span>בחינם · בלי הרשמה</span></div>
+<div class="badges"><span>🚶 ברגל</span><span>🚲 באופניים</span><span>🚗 ברכב</span><span>🚌 באוטובוס – עם התחנות</span><span>🔊 הדרכה קולית</span><span>בחינם · בלי הרשמה</span></div>
 </div></header>
 <main class="wrap">
 <section class="card" id="plan">
  <div class="fld"><label for="to">🏁 לאן?</label><div class="row"><input id="to" placeholder="כתובת, מקום או שם של עסק – למשל: הכותל המערבי, ירושלים" autocomplete="off"></div><ul class="sug hidden" id="toS"></ul></div>
  <div class="recent" id="recent"></div>
  <div class="fld"><label for="from">📍 מאיפה יוצאים?</label><div class="row"><input id="from" placeholder="המיקום שלי (GPS)" autocomplete="off"><button type="button" class="gps on" id="useGps" title="להשתמש במיקום שלי">📍 המיקום שלי</button></div><ul class="sug hidden" id="fromS"></ul></div>
- <div class="modes" id="modes"><button type="button" data-m="foot" class="on">🚶 ברגל</button><button type="button" data-m="bike">🚲 באופניים</button><button type="button" data-m="car">🚗 ברכב</button><a href="/kavim/">🚌 בתחבורה ציבורית ←</a></div>
+ <div class="modes" id="modes"><button type="button" data-m="foot" class="on">🚶 ברגל</button><button type="button" data-m="bike">🚲 באופניים</button><button type="button" data-m="car">🚗 ברכב</button><button type="button" data-m="bus">🚌 באוטובוס</button></div>
  <button type="button" class="go" id="go">🧭 הראו לי את הדרך</button>
 </section>
 <section class="card" id="res">
@@ -109,13 +119,16 @@ a{color:var(--c2)}
  <div class="nctl"><button type="button" id="nLive" class="nbtn hidden">▶️ הדרכה חיה תוך כדי תנועה</button>
   <label class="nspk"><input type="checkbox" id="nSpk" checked> 🔊 הקראה בקול</label>
   <button type="button" id="nShare" class="nbtn wa hidden">💬 שלחו את ההוראות בוואטסאפ</button>
-  <button type="button" id="nLink" class="nbtn lk hidden">🔗 קישור הגעה לאורחים</button></div>
+  <button type="button" id="nLink" class="nbtn lk hidden">🔗 קישור הגעה לאורחים</button>
+  <button type="button" id="nWhich" class="nbtn hidden" style="background:#0B7285">🔍 באיזה קו אני? מתי לרדת?</button></div>
+ <div id="bOpts" class="bopts hidden"></div><div id="bWhich" class="hidden"></div>
  <ol id="nSteps" class="nsteps"></ol>
 </section>
 <section class="card"><h2>איך זה עובד</h2><div class="how">
  <div><b>1. כתבו לאן</b>כתובת, שם של מקום (בית כנסת, בית חולים, אולם) או עיר. אפשר גם ללחוץ על המפה.</div>
  <div><b>2. בחרו איך נוסעים</b>ברגל, באופניים או ברכב. נקודת היציאה היא המיקום שלכם, או כל כתובת אחרת.</div>
  <div><b>3. לכו לפי ההוראות</b>כל צבע במפה הוא שלב אחד ברשימה. ב"הדרכה חיה" ההוראה הבאה מוקראת בקול, ומי שסוטה מהדרך מקבל מסלול חדש.</div>
+ <div><b>🚌 באוטובוס</b>רואים באיזו תחנה עולים ובאיזו יורדים, את כל התחנות בדרך ואת שעות היציאה. בזמן הנסיעה מופיע כמה תחנות נשארו, ולפני התחנה שלכם מקבלים התראה בקול "בתחנה הבאה יורדים". עליתם בלי תכנון? לחצו "🔍 באיזה קו אני?" ונגיד לכם איפה לרדת. לפי לוח הזמנים הרשמי, בלי עיכובים בדרך.</div>
  <div><b>🎉 עושים שמחה או אירוע?</b>בחרו את המקום ולחצו "קישור הגעה לאורחים". כל אורח שיפתח את הקישור יקבל הדרכה מהמקום שבו הוא נמצא.</div>
 </div><p class="ntip">המפות והמסלולים: OpenStreetMap. ההוראות הן עזרה בלבד. שימו לב לשלטים, לרמזורים ולתנועה.</p></section>
 <div class="sig">📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/">חיפוש במאגר</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div>
@@ -124,7 +137,7 @@ a{color:var(--c2)}
 (function(){
 var COL=["#E8337A","#6D4BC4","#1A6FA8","#14866A","#F08C00","#C2255C","#0CA678","#7048E8","#D9480F","#1098AD"];
 var PROF={foot:"routed-foot/route/v1/foot", bike:"routed-bike/route/v1/bike", car:"routed-car/route/v1/driving"};
-var CFG={foot:{verb:"לכו",off:40,now:22,arr:25,ahead:0,zoom:18}, bike:{verb:"רכבו",off:50,now:35,arr:30,ahead:250,zoom:17}, car:{verb:"סעו",off:70,now:60,arr:45,ahead:400,zoom:17}};
+var CFG={foot:{verb:"לכו",off:40,now:22,arr:25,ahead:0,zoom:18}, bike:{verb:"רכבו",off:50,now:35,arr:30,ahead:250,zoom:17}, car:{verb:"סעו",off:70,now:60,arr:45,ahead:400,zoom:17}, bus:{verb:"לכו",off:600,now:22,arr:40,ahead:0,zoom:16}};
 var MODE="foot", TO=null, FROM=null, ME=null, map, layer, toMk, meMk, R=null, watch=null, live=false, said={}, lastRe=0, lock=null;
 function $(i){ return document.getElementById(i); }
 function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
@@ -206,7 +219,7 @@ function auto(inp,list,pickFn){ var t=null, items=[], k=-1, chosen=false;
     else if(e.key==="Enter"){ e.preventDefault(); if(items.length) choose(k<0?0:k); else if(inp.value.trim()) search(inp.value.trim(),function(a){ if(a&&a.length){ items=a; choose(0); } else status("לא מצאנו את המקום. נסו לכתוב גם את העיר, או לחצו על המפה.","err"); }); } });
   inp.addEventListener("blur",function(){ setTimeout(function(){ list.classList.add("hidden"); },150); });
   return { set:function(){ chosen=true; }, flush:function(cb){ if(chosen||!inp.value.trim()) return cb(); if(items.length&&list.offsetParent){ choose(0); cb(); } else if(inp.value.trim()) search(inp.value.trim(),function(a){ if(a&&a.length){ items=a; choose(0); } cb(); }); else cb(); } }; }
-function setTo(t){ TO=t; if($("to").value.indexOf(t.name)!==0) $("to").value=t.name; if(toA) toA.set(); pinTo(); map.setView(t.ll,Math.max(map.getZoom(),15)); var r=store("derech-recent")||[];
+function setTo(t){ TO=t; $("nWhich").classList.toggle("hidden",MODE!=="bus"); if($("to").value.indexOf(t.name)!==0) $("to").value=t.name; if(toA) toA.set(); pinTo(); map.setView(t.ll,Math.max(map.getZoom(),15)); var r=store("derech-recent")||[];
   r=[t].concat(r.filter(function(x){ return x.name!==t.name; })).slice(0,6); store("derech-recent",r); recent(); }
 function setFrom(f){ FROM=f; if(f) PICKFROM=false; if(!f||$("from").value.indexOf(f.name)!==0) $("from").value=f?f.name:""; if(f&&fromA) fromA.set(); $("useGps").classList.toggle("on",!f); }
 function recent(){ var box=$("recent"), r=store("derech-recent")||[]; box.innerHTML=""; if(!r.length) return;
@@ -243,9 +256,10 @@ function geoFail(code, retry){ var b=status(geoHelp(code)+" ","err");
     p.style.margin="8px 0 0"; b.appendChild(p); $("nmap").scrollIntoView({behavior:"smooth",block:"center"}); }).catch(function(){
     var p=el("p",null,"👇 לחצו על המפה במקום שבו אתם נמצאים, או כתבו כתובת ב\"מאיפה יוצאים\"."); p.style.margin="8px 0 0"; b.appendChild(p); }); }
 function plan(){ if(!TO){ status("כתבו קודם לאן רוצים להגיע.","err"); $("to").focus(); return; }
-  if(FROM) return route(FROM.ll, FROM.name);
+  if(FROM) return go2(FROM.ll, FROM.name);
   status("מאתרים את המיקום שלכם… (אשרו לדפדפן להשתמש במיקום)");
-  gps(function(p){ route(p,"המיקום שלכם"); }, function(code){ geoFail(code, plan); }); }
+  gps(function(p){ go2(p,"המיקום שלכם"); }, function(code){ geoFail(code, plan); }); }
+function go2(a,n){ if(MODE==='bus') return busPlan(a,n); B=null; $('bOpts').classList.add('hidden'); route(a,n); }
 function route(a, aName, quiet){ var far=m2(a,TO.ll);
   if(!quiet && MODE==="foot" && far>25000){ var b=status("זה "+fmt(far)+" – רחוק מאוד להליכה. ","warn"), x=el("button","nbtn","🚗 חשבו ברכב"); x.onclick=function(){ setMode("car"); plan(); }; b.appendChild(x); return; }
   if(!quiet){ status("מחשבים את הדרך…"); $("res").scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -274,7 +288,7 @@ function project(p){ var best={d:1e9}; R.steps.forEach(function(s,k){ var along=
   for(var j=0;j<s.pts.length-1;j++){ var a=s.pts[j], b=s.pts[j+1], ab=m2(a,b), t=0, cs=Math.cos(a[0]*Math.PI/180);
     if(ab>0){ var ax=(p[1]-a[1])*cs, ay=p[0]-a[0], bx=(b[1]-a[1])*cs, by=b[0]-a[0]; t=Math.max(0,Math.min(1,(ax*bx+ay*by)/(bx*bx+by*by))); }
     var q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], d=m2(p,q); if(d<best.d) best={d:d,k:k,along:along+ab*t}; along+=ab; } }); return best; }
-function follow(p){ if(!R) return; meMark(p); var C=CFG[MODE], bn=$("nNow");
+function follow(p){ if(MODE==='bus') return busFollow(p); if(!R) return; meMark(p); var C=CFG[MODE], bn=$("nNow");
   if(m2(p,TO.ll)<C.arr){ bn.innerHTML=""; bn.appendChild(el("b",null,"🎉 הגעתם אל "+TO.name+"!")); if(!said.end){ said.end=1; say("הגעתם אל "+TO.name); } stopLive(true); return; }
   var pr=project(p);
   if(pr.d>C.off && Date.now()-lastRe>15000){ lastRe=Date.now(); bn.textContent="סטיתם מהדרך – מחשבים מחדש…"; say("סטיתם מהדרך, מחשבים מחדש"); route(p,"המיקום שלכם",true); return; }
@@ -289,7 +303,7 @@ function follow(p){ if(!R) return; meMark(p); var C=CFG[MODE], bn=$("nNow");
   map.panTo(p,{animate:true}); }
 function startLive(){ if(!navigator.geolocation) return status("הדפדפן לא נותן מיקום, ולכן אין הדרכה חיה. אפשר ללכת לפי הרשימה.","err");
   live=true; $("nLive").textContent="⏹ עצרו את ההדרכה"; $("nLive").classList.add("stop"); $("nNow").classList.remove("hidden"); $("nNow").textContent="מחפשים את המיקום שלכם…";
-  $("res").scrollIntoView({behavior:"smooth",block:"start"}); map.setZoom(CFG[MODE].zoom); say("מתחילים. "+instr(R.steps[0]));
+  $("res").scrollIntoView({behavior:"smooth",block:"start"}); map.setZoom(CFG[MODE].zoom); if(MODE==="bus") busStart(); else say("מתחילים. "+instr(R.steps[0]));
   try{ navigator.wakeLock.request("screen").then(function(l){ lock=l; }).catch(function(){}); }catch(e){}
   watch=navigator.geolocation.watchPosition(function(pos){ if(!live) return; ME=[pos.coords.latitude,pos.coords.longitude]; follow(ME); },
     function(e){ if(e&&e.code===3) return; $("nNow").textContent=geoHelp(e?e.code:0); }, {enableHighAccuracy:true,maximumAge:5000,timeout:30000}); }
@@ -298,16 +312,147 @@ function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.cl
 
 // ---------- modes, sharing, link ----------
 function setMode(m){ MODE=m; [].forEach.call($("modes").querySelectorAll("button"),function(b){ b.classList.toggle("on",b.dataset.m===m); }); }
-[].forEach.call($("modes").querySelectorAll("button"),function(b){ b.onclick=function(){ setMode(b.dataset.m); if(R&&TO) plan(); }; });
+[].forEach.call($("modes").querySelectorAll("button"),function(b){ b.onclick=function(){ setMode(b.dataset.m); $("nWhich").classList.toggle("hidden",b.dataset.m!=="bus"||!TO); if(TO&&(R||B)) plan(); }; });
 function linkFor(){ return location.origin+location.pathname+"?to="+TO.ll[0].toFixed(6)+","+TO.ll[1].toFixed(6)+"&n="+encodeURIComponent(TO.name)+"&m="+MODE; }
 $("go").onclick=function(){ toA.flush(function(){ fromA.flush(function(){ plan(); }); }); };
 $("nLive").onclick=function(){ live?stopLive():startLive(); };
-$("nShare").onclick=function(){ var t=({foot:"🚶",bike:"🚲",car:"🚗"})[MODE]+" איך מגיעים אל "+TO.name+" – "+fmt(R.dist)+", כ-"+dur(R.dur)+":\n";
+$("nShare").onclick=function(){ if(MODE==="bus"&&B) return busShare(); var t=({foot:"🚶",bike:"🚲",car:"🚗"})[MODE]+" איך מגיעים אל "+TO.name+" – "+fmt(R.dist)+", כ-"+dur(R.dur)+":\n";
   R.steps.forEach(function(s,i){ t+=(i+1)+". "+instr(s)+(s.distance>0&&s.maneuver.type!=="arrive"?" ו"+CFG[MODE].verb+" "+fmt(s.distance):"")+"\n"; });
   window.open("https://wa.me/?text="+encodeURIComponent(t+"\nמפה והדרכה חיה מכל מקום: "+linkFor()),"_blank"); };
 $("nLink").onclick=function(){ var u=linkFor(), t="📍 "+TO.name+"\nלחצו על הקישור ותקבלו הדרכה צעד אחר צעד מהמקום שבו אתם נמצאים:\n"+u;
   if(navigator.share) navigator.share({title:"איך מגיעים אל "+TO.name, text:t}).catch(function(){});
   else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank"); };
+
+// ---------- 🚌 by bus (user 11.12.2026: "יראה תחנות, תחנה לעלות, תחנה לרדת… ינסה לזהות באיזה קו אני… בכמה דקות לרדת") ----------
+// timetable + engine of kol-toda.co.il/kavim/ (MOT data, refreshed weekly): /kavim/planner.js, /kavim/data/index.json + plan.json
+var B=null, BT=null, BL=null, TRACK=[], KLOAD=null, WH=null;
+function clk(m){ m=((Math.round(m)%1440)+1440)%1440; return Math.floor(m/60)+":"+("0"+m%60).slice(-2); }
+function nowMin(){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
+function inMin(m){ var d=Math.round(m-nowMin()); return d<=0?"עכשיו":d<60?"בעוד "+d+" דק'":"בעוד "+Math.floor(d/60)+":"+("0"+d%60).slice(-2)+" שע'"; }
+function loadKav(){ if(KLOAD) return KLOAD;
+  KLOAD=new Promise(function(ok,bad){ if(window.KavPlan) return ok(); var sc=document.createElement("script"); sc.src="/kavim/planner.js?v=2"; sc.onload=ok; sc.onerror=bad; document.head.appendChild(sc); })
+  .then(function(){ return Promise.all([fetch("/kavim/data/index.json").then(function(r){ return r.json(); }), fetch("/kavim/data/plan.json").then(function(r){ return r.json(); })]); })
+  .then(function(a){ var M={}; a[0].routes.forEach(function(r){ M[r[0]]={num:r[1],ag:a[0].agencies[r[2]],type:r[10]}; }); KavPlan.init(a[1],function(id){ return M[id]||{}; }); });
+  KLOAD.catch(function(){ KLOAD=null; }); return KLOAD; }
+function veh(l){ return l.type===2?"רכבת":l.type===0?"רכבת קלה":"קו"; }
+function chT(c){ return !c?"בלי החלפה":c===1?"החלפה אחת":c+" החלפות"; }
+function lnum(l){ return l.num||(l.type===2?"🚆":"?"); }
+function busPlan(a,aName){ if(layer) map.removeLayer(layer); R=null;
+  if(m2(a,TO.ll)<700){ var b0=status("היעד קרוב – "+fmt(m2(a,TO.ll))+". ברגל זה מהיר יותר מאוטובוס. ","warn"), x=el("button","nbtn","🚶 הדריכו אותי ברגל"); x.onclick=function(){ setMode("foot"); plan(); }; b0.appendChild(x); return; }
+  status("טוענים את לוח הזמנים של כל הקווים בארץ… (פעם ראשונה – כמה שניות)"); $("res").scrollIntoView({behavior:"smooth",block:"start"});
+  loadKav().then(function(){ var d=new Date(), day=d.getDay(), q={loc:{lat:a[0],lon:a[1]}, dstLoc:{lat:TO.ll[0],lon:TO.ll[1]}, day:day, t:nowMin(), date:d};
+      if(day>=5) q.shab=KavPlan.shabbat(d);
+      var res=KavPlan.plan(q);
+      if(res.err||!res.list.length){ var b=status(res.err==="nosrc"?"אין תחנות אוטובוס ליד נקודת היציאה. ":res.err==="nodst"?"אין תחנות אוטובוס ליד היעד. ":"לא מצאנו נסיעה באוטובוס בשעות הקרובות. ","err"), g=el("a",null,"נסו בגוגל מפות ←");
+        g.href="https://www.google.com/maps/dir/?api=1&origin="+a[0]+","+a[1]+"&destination="+TO.ll[0]+","+TO.ll[1]+"&travelmode=transit"; g.target="_blank"; b.appendChild(g); return; }
+      B={list:res.list, from:a, fromName:aName, moved:res.moved}; status(res.moved?"אין יותר נסיעות היום. אלה הנסיעות הראשונות "+(res.moved===1?"מחר":"בעוד יומיים")+":":"" , res.moved?"warn":"");
+      var ri=0; res.list.forEach(function(o,i){ if(o.rec) ri=i; }); busOpts(ri); busShow(ri); })
+  .catch(function(){ status("לא הצלחנו לטעון את לוח הזמנים. בדקו את החיבור ונסו שוב.","err"); }); }
+function busOpts(sel){ var box=$("bOpts"); box.innerHTML=""; box.classList.remove("hidden");
+  B.list.forEach(function(o,i){ var bt=el("button",i===sel?"on":""), nums=o.legs.filter(function(l){ return !l.walk; }).map(lnum).join(" ← ");
+    bt.appendChild(el("b",null,clk(o.leave)+" ← "+clk(o.arr)+(o.rec?" ⭐":"")));
+    bt.appendChild(el("small",null,"🚌 "+nums+" · "+chT(o.ch)+(o.tight?" · מרווח קטן":"")));
+    bt.onclick=function(){ busOpts(i); busShow(i); }; box.appendChild(bt); }); }
+function busTrip(o){ var legs=o.legs, prevLL=B?B.from:null;    // fill the coordinates of every walk (from the stop before / to the stop after)
+  legs.forEach(function(l,i){ if(!l.walk) return; if(!l.fll) l.fll=i>0&&!legs[i-1].walk?[legs[i-1].sl[legs[i-1].sl.length-1][1],legs[i-1].sl[legs[i-1].sl.length-1][2]]:prevLL;
+    if(!l.tll&&!l.end){ var nx=legs[i+1]; l.tll=nx&&!nx.walk?[nx.sl[0][1],nx.sl[0][2]]:null; } if(l.end) l.tll=TO.ll; });
+  return o; }
+function busShow(i){ BT=busTrip(B.list[i]); BL=null; if(layer) map.removeLayer(layer); layer=L.layerGroup().addTo(map); var all=[B.from], box=$("nSteps"), sm=$("nSum"), n=0;
+  box.innerHTML=""; sm.innerHTML="";
+  sm.appendChild(el("div","big","🚌 "+dur((BT.arr-BT.leave)*60))); var sb=el("div");
+  sb.appendChild(el("b",null,"יוצאים ב-"+clk(BT.leave)+" ("+inMin(BT.leave)+") · מגיעים ב-"+clk(BT.arr)));
+  sb.appendChild(el("small",null,"מ"+B.fromName+" אל "+TO.name+" · "+chT(BT.ch)+" · לפי לוח הזמנים הרשמי"));
+  sm.appendChild(sb); sm.classList.remove("hidden");
+  BT.legs.forEach(function(l,j){ var c=COL[(n++)%COL.length], li=el("li","nst"+(l.end?" end":"")); li.style.setProperty("--k",c); li.id="nst"+j;
+    var tx=el("span","tx");
+    if(l.walk){ if(l.fll&&l.tll){ L.polyline([l.fll,l.tll],{color:"#495057",weight:5,dashArray:"2 9",lineCap:"round"}).addTo(layer); all.push(l.tll); }
+      li.appendChild(el("span","n","🚶"));
+      tx.appendChild(el("b",null,l.end?"רדו ולכו "+l.min+" דק' אל "+TO.name:j===0?"לכו "+l.min+" דק' לתחנה \""+l.to+"\"":"החלפה: לכו "+l.min+" דק' לתחנה \""+l.to+"\""));
+      if(!l.end && j===0) tx.appendChild(el("small",null,"אפשר ללחוץ על התחנה במפה ולבחור \"להגיע לכאן\" בהליכה, להדרכה ימינה-שמאלה")); }
+    else { var pts=l.sl.map(function(s){ return [s[1],s[2]]; }); all=all.concat(pts);
+      L.polyline(pts,{color:"#fff",weight:12}).addTo(layer); L.polyline(pts,{color:c,weight:7}).addTo(layer);
+      l.sl.forEach(function(s,k){ if(k&&k<l.sl.length-1) L.marker([s[1],s[2]],{icon:L.divIcon({className:"nk-stop",html:'<b style="--k:'+c+'"></b>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(layer).bindTooltip(s[0]+" · "+clk(s[3]),{direction:"top"}); });
+      L.marker(pts[0],{icon:L.divIcon({className:"nk-bs",html:"🚏",iconSize:[30,30],iconAnchor:[15,28]}),zIndexOffset:800}).addTo(layer).bindTooltip("עולים: "+veh(l)+" "+l.num+" · "+clk(l.dep),{permanent:true,direction:"top",offset:[0,-24],className:"nk-tt"});
+      L.marker(pts[pts.length-1],{icon:L.divIcon({className:"nk-bs",html:"🔴",iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:800}).addTo(layer).bindTooltip("יורדים: "+l.to,{permanent:true,direction:"bottom",offset:[0,12],className:"nk-tt"});
+      li.appendChild(el("span","n","🚌")); var h=el("b"); h.appendChild(document.createTextNode("עלו על "+veh(l)+" ")); var ln=el("span","ln",lnum(l)); ln.style.setProperty("--k",c); h.appendChild(ln);
+      h.appendChild(document.createTextNode(" ("+l.ag+") לכיוון "+l.head)); tx.appendChild(h);
+      if(l.onb) tx.appendChild(el("small",null,"אתם בתוך האוטובוס · התחנה הבאה: \""+l.from+"\" · עוד "+l.sl.length+" תחנות (כ-"+(l.arr-l.dep)+" דק') ורדים ב-🔴 \""+l.to+"\""));
+      else { tx.appendChild(el("small",null,"🚏 בתחנה \""+l.from+"\" · יוצא ב-"+clk(l.dep)+" ("+inMin(l.dep)+")"+(l.next?" · אם מפספסים: הבא ב-"+clk(l.next):"")));
+      tx.appendChild(el("small",null,"נוסעים "+(l.sl.length-1)+" תחנות ("+(l.arr-l.dep)+" דק') ורדים ב-🔴 \""+l.to+"\" בשעה "+clk(l.arr))); }
+      var dt=el("details","bdt"); dt.appendChild(el("summary",null,"כל התחנות בדרך")); var ol=el("ol","bst"); ol.id="bst"+j;
+      l.sl.forEach(function(s,k){ ol.appendChild(el("li",k===l.sl.length-1?"on":null,clk(s[3])+" · "+s[0]+(k===0?" (עולים)":k===l.sl.length-1?" (יורדים)":""))); }); dt.appendChild(ol); tx.appendChild(dt); }
+    li.appendChild(tx); box.appendChild(li); });
+  meMark(B.from); map.fitBounds(L.latLngBounds(all.concat([TO.ll])).pad(.1));
+  ["nLive","nShare","nLink","nWhich"].forEach(function(id){ $(id).classList.remove("hidden"); }); }
+function busShare(){ var t="🚌 איך מגיעים אל "+TO.name+" באוטובוס – יוצאים ב-"+clk(BT.leave)+", מגיעים ב-"+clk(BT.arr)+":\n";
+  BT.legs.forEach(function(l,i){ t+=(i+1)+". "+(l.walk?(l.end?"לכו "+l.min+" דק' אל היעד":"לכו "+l.min+" דק' לתחנה "+l.to):"קו "+l.num+" ("+l.ag+") מ"+l.from+" ב-"+clk(l.dep)+", רדו ב"+l.to+" ("+(l.sl.length-1)+" תחנות)")+"\n"; });
+  window.open("https://wa.me/?text="+encodeURIComponent(t+"\nמפה והדרכה חיה: "+linkFor()),"_blank"); }
+
+// ---- live: walk to the stop → wait → on the bus (stops left, "next stop – get off") → walk to the destination ----
+function busStart(){ if(!BT){ $("nNow").textContent="קודם בחרו נסיעה."; return; } BL={leg:0, idx:0, on:false}; said={}; TRACK=[]; say("מתחילים. "+busLegText(BT.legs[0])); }
+function busLegText(l){ return l.walk?(l.end?"לכו אל "+TO.name:"לכו לתחנה "+l.to):"חכו ל"+veh(l)+" "+l.num+" לכיוון "+l.head+" בתחנה "+l.from; }
+function banner(icon,top,main,rem,col){ var bn=$("nNow"); bn.innerHTML=""; bn.style.setProperty("--k",col||"#0B7285"); bn.appendChild(el("span","ar",icon));
+  var t=el("div"); if(top) t.appendChild(el("small",null,top)); t.appendChild(el("b",null,main)); bn.appendChild(t); if(rem) bn.appendChild(el("span","rem",rem)); }
+function track(p){ var t=Date.now(); TRACK.push([p[0],p[1],t]); TRACK=TRACK.filter(function(x){ return t-x[2]<240000; }); }
+function busFollow(p){ meMark(p); track(p); if(!BT||!BL) return; map.panTo(p,{animate:true});
+  var l=BT.legs[BL.leg]; if(!l){ return; }
+  [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); var li=$("nst"+BL.leg); if(li) li.classList.add("on");
+  if(l.walk){ var tg=l.end?TO.ll:l.tll, d=tg?m2(p,tg):0;
+    if(l.end && d<CFG.bus.arr){ banner("🎉","","הגעתם אל "+TO.name+"!"); if(!said.end){ said.end=1; say("הגעתם אל "+TO.name); } stopLive(true); return; }
+    if(!l.end && d<45){ BL.leg++; BL.idx=0; BL.on=false; return busFollow(p); }
+    banner("🚶",d>30?"עוד "+fmt(d):"כמעט שם",l.end?"לכו אל "+TO.name:"לכו לתחנה \""+l.to+"\"",l.end?"":"הקו יוצא "+inMin(BT.legs[BL.leg+1].dep),"#495057");
+    if(!said["w"+BL.leg]){ said["w"+BL.leg]=1; say(busLegText(l)); } return; }
+  // on / waiting for a ride: nearest stop on this ride, moving forward only
+  var sl=l.sl, last=sl.length-1, bj=BL.idx, bd=1e9;
+  for(var k=Math.max(0,BL.idx-1);k<=last;k++){ var dk=m2(p,[sl[k][1],sl[k][2]]); if(dk<bd){ bd=dk; bj=k; } }
+  if(!BL.on){ var d0=m2(p,[sl[0][1],sl[0][2]]);
+    if(bj>=1 && d0>220){ BL.on=true; say("אתם ב"+veh(l)+" "+l.num+". יורדים ב"+l.to+", בעוד "+(last-bj+1)+" תחנות"); }
+    else { banner("🚏","בתחנה \""+l.from+"\"","חכו ל"+veh(l)+" "+l.num+" לכיוון "+l.head,"יוצא ב-"+clk(l.dep)+" · "+inMin(l.dep)); if(!said["s"+BL.leg]){ said["s"+BL.leg]=1; say("חכו ל"+veh(l)+" "+l.num+" לכיוון "+l.head+". הוא יוצא "+inMin(l.dep)); } return; } }
+  // the stop ahead: if we are past the nearest one (closer to the next), the next one
+  var nx=bj; if(bj<last){ var a=[sl[bj][1],sl[bj][2]], b=[sl[bj+1][1],sl[bj+1][2]]; if(m2(p,b)<m2(a,b)) nx=bj+1; }
+  BL.idx=Math.max(BL.idx,bj);
+  var segD=1e9; for(var z=Math.max(0,bj-2);z<Math.min(last,bj+2);z++){ var A=[sl[z][1],sl[z][2]], Bq=[sl[z+1][1],sl[z+1][2]], cs=Math.cos(A[0]*Math.PI/180),
+      ax=(p[1]-A[1])*cs, ay=p[0]-A[0], bx=(Bq[1]-A[1])*cs, by=Bq[0]-A[0], tt=(bx*bx+by*by)?Math.max(0,Math.min(1,(ax*bx+ay*by)/(bx*bx+by*by))):0;
+    segD=Math.min(segD,m2(p,[A[0]+(Bq[0]-A[0])*tt,A[1]+(Bq[1]-A[1])*tt])); }
+  if(Math.min(bd,segD)>600 && TRACK.length>2){ banner("❓","נראה שאתם לא על הקו "+l.num,"לחצו \"🔍 באיזה קו אני?\" ונבדוק"); if(!said["x"+BL.leg]){ said["x"+BL.leg]=1; say("נראה שאתם לא על הקו המתוכנן"); } return; }
+  var offD=m2(p,[sl[last][1],sl[last][2]]), left=last-nx, mins=Math.max(1,sl[last][3]-sl[Math.max(0,nx-1)][3]);
+  if(offD<130 || (nx===last && offD<250)){ banner("⬇️","עכשיו!","רדו כאן: \""+l.to+"\"","", "#c92a2a"); if(!said["o"+BL.leg]){ said["o"+BL.leg]=1; say("רדו עכשיו. "+l.to); } }
+  else if(left<=0){ banner("🔔","התחנה הבאה – יורדים!","\""+l.to+"\" · לחצו על כפתור העצירה","", "#E8337A"); if(!said["n"+BL.leg]){ said["n"+BL.leg]=1; say("בתחנה הבאה יורדים. "+l.to+". לחצו על כפתור העצירה"); } }
+  else { banner("🚌",veh(l)+" "+l.num+" · התחנה הבאה: "+sl[nx][0],"עוד "+(left+1)+" תחנות (כ-"+mins+" דק') – רדו ב\""+l.to+"\"","",COL[BL.leg%COL.length]);
+    if(left===1 && !said["p"+BL.leg]){ said["p"+BL.leg]=1; say("עוד שתי תחנות יורדים. "+l.to); } }
+  var ol=$("bst"+BL.leg); if(ol) [].forEach.call(ol.children,function(x,k){ x.style.opacity=k<nx?.45:1; });
+  // got off: walking away from the drop-off stop (or reached the next ride's stop)
+  if(BL.on && said["o"+BL.leg] && offD>60 && (nx===last||offD<400) && TRACK.length>1 && m2(TRACK[TRACK.length-2],[sl[last][1],sl[last][2]])<offD){ BL.leg++; BL.idx=0; BL.on=false; }
+}
+
+// ---- "which line am I on? when do I get off?" (from the movement of the last minutes) ----
+$("nWhich").onclick=function(){ if(!TO){ status("כתבו קודם לאן רוצים להגיע.","err"); return; }
+  var box=$("bWhich"); box.classList.remove("hidden"); box.innerHTML=""; box.appendChild(el("p","nstat","🔍 בודקים באיזה קו אתם… (צריך שהאוטובוס ייסע כמה מאות מטרים – עד דקה)"));
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+  loadKav().then(function(){ if(WH!=null) navigator.geolocation.clearWatch(WH); var t0=Date.now(), done=false;
+    function tryNow(final){ var moved=TRACK.length>1 && m2(TRACK[0],TRACK[TRACK.length-1])>200;
+      if(!moved && !final) return; done=true; if(WH!=null&&!live) navigator.geolocation.clearWatch(WH); WH=null; whichShow(KavPlan.onBoard(TRACK.map(function(x){ return [x[0],x[1]]; }),{lat:TO.ll[0],lon:TO.ll[1]}), moved); }
+    if(TRACK.length>1 && Date.now()-TRACK[TRACK.length-1][2]<20000) tryNow(false);
+    if(done) return;
+    WH=navigator.geolocation.watchPosition(function(pos){ var p=[pos.coords.latitude,pos.coords.longitude]; ME=p; meMark(p); track(p); if(!done) tryNow(Date.now()-t0>70000); },
+      function(e){ box.innerHTML=""; box.appendChild(el("p","nstat err",geoHelp(e?e.code:0))); }, {enableHighAccuracy:true,maximumAge:3000,timeout:30000});
+  }).catch(function(){ box.innerHTML=""; box.appendChild(el("p","nstat err","לא הצלחנו לטעון את לוח הזמנים.")); }); };
+function whichShow(c, moved){ var box=$("bWhich"); box.innerHTML="";
+  if(!c.length){ box.appendChild(el("p","nstat err","לא מצאנו קו שעובר כאן ומגיע ליד "+TO.name+". אולי האוטובוס עוד לא זז, או שהקו לא מגיע לשם. נסו שוב בעוד דקה.")); return; }
+  var plannedIds=BT?BT.legs.filter(function(l){ return !l.walk; }).map(function(l){ return l.rid; }):[], mine=c.filter(function(x){ return plannedIds.indexOf(x.rid)>=0; })[0];
+  box.appendChild(el("p","nstat",(mine?"✓ אתם בקו שתכננו: "+mine.num+". ":c.length===1?"נראה שאתם בקו "+c[0].num+". ":"כמה קווים עוברים כאן באותו כיוון. ")+(c.length>1&&!mine?"לחצו על המספר שכתוב על האוטובוס שלכם:":"לחצו כדי להתחיל הדרכה עד התחנה לרדת:")+(moved?"":" (האוטובוס כמעט לא זז, אז הכיוון לא בטוח)")));
+  var g=el("div","wh"); (mine?[mine].concat(c.filter(function(x){ return x!==mine; })):c).forEach(function(x){ var bt=el("button",x===mine?"pl":null), h=el("b");
+    var ln=el("span","ln",x.num); h.appendChild(ln); h.appendChild(document.createTextNode(" "+x.ag+" ← "+x.head)); bt.appendChild(h);
+    bt.appendChild(el("div",null,"⬇️ רדו ב\""+x.off+"\" – בעוד "+x.stopsLeft+" תחנות, כ-"+x.minLeft+" דק'"+(x.offWalk>1?", ומשם "+x.offWalk+" דק' ברגל":"")));
+    bt.onclick=function(){ busRide(x); }; g.appendChild(bt); });
+  box.appendChild(g); }
+function busRide(x){ var t=nowMin(), sl=x.sl.map(function(s){ return [s[0],s[1],s[2],t+s[3]]; });
+  var ride={walk:false, onb:true, rid:x.rid, num:x.num, ag:x.ag, type:x.type, head:x.head, from:sl[0][0], to:x.off, dep:t, arr:t+x.minLeft, sl:sl};
+  B=B||{list:[], from:ME||[sl[0][1],sl[0][2]], fromName:"המקום שלכם"};
+  B.list=[{leave:t, arr:t+x.minLeft+x.offWalk, ch:0, legs:[ride,{walk:true, min:x.offWalk, fll:x.offLL, tll:TO.ll, end:true}]}]; B.from=ME||B.from;
+  setMode("bus"); $("bOpts").classList.add("hidden"); $("bWhich").classList.add("hidden"); busShow(0);
+  if(!live) startLive(); BL={leg:0, idx:0, on:true}; said={}; say("אתם בקו "+x.num+". יורדים ב"+x.off+", בעוד "+x.stopsLeft+" תחנות, כ-"+x.minLeft+" דקות");
+  if(ME) busFollow(ME); }
 
 recent();
 var Q=new URLSearchParams(location.search), qt=(Q.get("to")||"").split(",").map(Number);
