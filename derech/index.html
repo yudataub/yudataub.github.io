@@ -83,6 +83,7 @@ details.bdt summary{cursor:pointer;color:var(--c2);font-size:14px;font-weight:70
 .wh button b{font-size:17px}.wh button.pl{border-color:#14866A;background:#E7F6EE}
 .nk-stop b{display:block;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--k,#0B7285)}
 .nk-bs{font-size:26px;line-height:30px;text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.onbus{width:100%;font:inherit;font-weight:800;font-size:16px;border:2px dashed #0B7285;background:#F3FDFE;color:#0B7285;border-radius:14px;padding:9px;cursor:pointer;margin:0 0 10px}
 .hidden{display:none!important}
 .leaflet-container{font-family:Heebo,Arial,sans-serif}
 @media (max-width:640px){.card{padding:14px 14px}.nnow b{font-size:18px}}
@@ -105,6 +106,7 @@ details.bdt summary{cursor:pointer;color:var(--c2);font-size:14px;font-weight:70
 <main class="wrap">
 <section class="card" id="plan">
  <div class="fld"><label for="to">🏁 לאן?</label><div class="row"><input id="to" placeholder="כתובת, מקום או שם של עסק – למשל: הכותל המערבי, ירושלים" autocomplete="off"></div><ul class="sug hidden" id="toS"></ul></div>
+ <button type="button" class="onbus" id="onBus">🚌 אני כבר באוטובוס – תגידו לי באיזה קו אני ומתי לרדת</button>
  <div class="recent" id="recent"></div>
  <div class="fld"><label for="from">📍 מאיפה יוצאים?</label><div class="row"><input id="from" placeholder="המיקום שלי (GPS)" autocomplete="off"><button type="button" class="gps on" id="useGps" title="להשתמש במיקום שלי">📍 המיקום שלי</button></div><ul class="sug hidden" id="fromS"></ul></div>
  <div class="modes" id="modes"><button type="button" data-m="foot" class="on">🚶 ברגל</button><button type="button" data-m="bike">🚲 באופניים</button><button type="button" data-m="car">🚗 ברכב</button><button type="button" data-m="bus">🚌 באוטובוס</button></div>
@@ -393,7 +395,7 @@ function busStart(){ if(!BT){ $("nNow").textContent="קודם בחרו נסיע�
 function busLegText(l){ return l.walk?(l.end?"לכו אל "+TO.name:"לכו לתחנה "+l.to):"חכו ל"+veh(l)+" "+l.num+" לכיוון "+l.head+" בתחנה "+l.from; }
 function banner(icon,top,main,rem,col){ var bn=$("nNow"); bn.innerHTML=""; bn.style.setProperty("--k",col||"#0B7285"); bn.appendChild(el("span","ar",icon));
   var t=el("div"); if(top) t.appendChild(el("small",null,top)); t.appendChild(el("b",null,main)); bn.appendChild(t); if(rem) bn.appendChild(el("span","rem",rem)); }
-function track(p){ var t=Date.now(); TRACK.push([p[0],p[1],t]); TRACK=TRACK.filter(function(x){ return t-x[2]<240000; }); }
+function track(p){ var t=Date.now(); TRACK.push([p[0],p[1],t]); TRACK=TRACK.filter(function(x){ return t-x[2]<240000; }); if(WHICH) setTimeout(whichTick,0); }
 function busFollow(p){ meMark(p); track(p); if(!BT||!BL) return; map.panTo(p,{animate:true});
   var l=BT.legs[BL.leg]; if(!l){ return; }
   [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); var li=$("nst"+BL.leg); if(li) li.classList.add("on");
@@ -414,7 +416,7 @@ function busFollow(p){ meMark(p); track(p); if(!BT||!BL) return; map.panTo(p,{an
   var segD=1e9; for(var z=Math.max(0,bj-2);z<Math.min(last,bj+2);z++){ var A=[sl[z][1],sl[z][2]], Bq=[sl[z+1][1],sl[z+1][2]], cs=Math.cos(A[0]*Math.PI/180),
       ax=(p[1]-A[1])*cs, ay=p[0]-A[0], bx=(Bq[1]-A[1])*cs, by=Bq[0]-A[0], tt=(bx*bx+by*by)?Math.max(0,Math.min(1,(ax*bx+ay*by)/(bx*bx+by*by))):0;
     segD=Math.min(segD,m2(p,[A[0]+(Bq[0]-A[0])*tt,A[1]+(Bq[1]-A[1])*tt])); }
-  if(Math.min(bd,segD)>600 && TRACK.length>2){ banner("❓","נראה שאתם לא על הקו "+l.num,"לחצו \"🔍 באיזה קו אני?\" ונבדוק"); if(!said["x"+BL.leg]){ said["x"+BL.leg]=1; say("נראה שאתם לא על הקו המתוכנן"); } return; }
+  if(Math.min(bd,segD)>600 && TRACK.length>2){ banner("🔍","נראה שאתם בקו אחר","מזהים באיזה קו אתם…"); if(!said["x"+BL.leg]){ said["x"+BL.leg]=1; say("נראה שאתם בקו אחר. מזהים"); BT=null; startWhich(); } return; }
   var offD=m2(p,[sl[last][1],sl[last][2]]), left=last-nx, mins=Math.max(1,sl[last][3]-sl[Math.max(0,nx-1)][3]);
   if(offD<130 || (nx===last && offD<250)){ banner("⬇️","עכשיו!","רדו כאן: \""+l.to+"\"","", "#c92a2a"); if(!said["o"+BL.leg]){ said["o"+BL.leg]=1; say("רדו עכשיו. "+l.to); } }
   else if(left<=0){ banner("🔔","התחנה הבאה – יורדים!","\""+l.to+"\" · לחצו על כפתור העצירה","", "#E8337A"); if(!said["n"+BL.leg]){ said["n"+BL.leg]=1; say("בתחנה הבאה יורדים. "+l.to+". לחצו על כפתור העצירה"); } }
@@ -425,33 +427,58 @@ function busFollow(p){ meMark(p); track(p); if(!BT||!BL) return; map.panTo(p,{an
   if(BL.on && said["o"+BL.leg] && offD>60 && (nx===last||offD<400) && TRACK.length>1 && m2(TRACK[TRACK.length-2],[sl[last][1],sl[last][2]])<offD){ BL.leg++; BL.idx=0; BL.on=false; }
 }
 
-// ---- "which line am I on? when do I get off?" (from the movement of the last minutes) ----
-$("nWhich").onclick=function(){ if(!TO){ status("כתבו קודם לאן רוצים להגיע.","err"); return; }
-  var box=$("bWhich"); box.classList.remove("hidden"); box.innerHTML=""; box.appendChild(el("p","nstat","🔍 בודקים באיזה קו אתם… (צריך שהאוטובוס ייסע כמה מאות מטרים – עד דקה)"));
-  box.scrollIntoView({behavior:"smooth",block:"center"});
-  loadKav().then(function(){ if(WH!=null) navigator.geolocation.clearWatch(WH); var t0=Date.now(), done=false;
-    function tryNow(final){ var moved=TRACK.length>1 && m2(TRACK[0],TRACK[TRACK.length-1])>200;
-      if(!moved && !final) return; done=true; if(WH!=null&&!live) navigator.geolocation.clearWatch(WH); WH=null; whichShow(KavPlan.onBoard(TRACK.map(function(x){ return [x[0],x[1]]; }),{lat:TO.ll[0],lon:TO.ll[1]}), moved); }
-    if(TRACK.length>1 && Date.now()-TRACK[TRACK.length-1][2]<20000) tryNow(false);
-    if(done) return;
-    WH=navigator.geolocation.watchPosition(function(pos){ var p=[pos.coords.latitude,pos.coords.longitude]; ME=p; meMark(p); track(p); if(!done) tryNow(Date.now()-t0>70000); },
-      function(e){ box.innerHTML=""; box.appendChild(el("p","nstat err",geoHelp(e?e.code:0))); }, {enableHighAccuracy:true,maximumAge:3000,timeout:30000});
-  }).catch(function(){ box.innerHTML=""; box.appendChild(el("p","nstat err","לא הצלחנו לטעון את לוח הזמנים.")); }); };
-function whichShow(c, moved){ var box=$("bWhich"); box.innerHTML="";
-  if(!c.length){ box.appendChild(el("p","nstat err","לא מצאנו קו שעובר כאן ומגיע ליד "+TO.name+". אולי האוטובוס עוד לא זז, או שהקו לא מגיע לשם. נסו שוב בעוד דקה.")); return; }
-  var plannedIds=BT?BT.legs.filter(function(l){ return !l.walk; }).map(function(l){ return l.rid; }):[], mine=c.filter(function(x){ return plannedIds.indexOf(x.rid)>=0; })[0];
-  box.appendChild(el("p","nstat",(mine?"✓ אתם בקו שתכננו: "+mine.num+". ":c.length===1?"נראה שאתם בקו "+c[0].num+". ":"כמה קווים עוברים כאן באותו כיוון. ")+(c.length>1&&!mine?"לחצו על המספר שכתוב על האוטובוס שלכם:":"לחצו כדי להתחיל הדרכה עד התחנה לרדת:")+(moved?"":" (האוטובוס כמעט לא זז, אז הכיוון לא בטוח)")));
-  var g=el("div","wh"); (mine?[mine].concat(c.filter(function(x){ return x!==mine; })):c).forEach(function(x){ var bt=el("button",x===mine?"pl":null), h=el("b");
-    var ln=el("span","ln",x.num); h.appendChild(ln); h.appendChild(document.createTextNode(" "+x.ag+" ← "+x.head)); bt.appendChild(h);
+// ---- "which line am I on? when do I get off?" – automatic (user 11.12.2026: "אם אני כבר בתוך האוטובוס הוא צריך לזהות באיזה קו אני… בעוד כמה תחנות אני יורד") ----
+// GPS of the last minutes + the line paths + the timetable (which trips are due here now). Keeps checking while riding; decides by itself when it can.
+var WHICH=false, AMB=null;   // AMB: when/where it became clear that several lines ride here together
+function startWhich(){ if(!TO){ status("כתבו קודם לאן אתם נוסעים (למעלה, ב\"לאן?\"), ואז לחצו שוב.","err"); $("to").focus(); return; }
+  WHICH=true; AMB=null; setMode("bus"); var box=$("bWhich"); box.classList.remove("hidden"); box.innerHTML="";
+  box.appendChild(el("p","nstat","🔍 מזהים באיזה קו אתם… צריך שהאוטובוס ייסע קצת – בדרך כלל פחות מדקה. אפשר להשאיר את הדף פתוח."));
+  $("res").scrollIntoView({behavior:"smooth",block:"start"});
+  loadKav().then(function(){
+    if(!live && WH==null) WH=navigator.geolocation.watchPosition(function(pos){ var p=[pos.coords.latitude,pos.coords.longitude]; ME=p; meMark(p); map.panTo(p); track(p); },
+      function(e){ box.innerHTML=""; box.appendChild(el("p","nstat err",geoHelp(e?e.code:0))); }, {enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+    whichTick(); })
+  .catch(function(){ box.innerHTML=""; box.appendChild(el("p","nstat err","לא הצלחנו לטעון את לוח הזמנים.")); }); }
+$("nWhich").onclick=startWhich;
+$("onBus").onclick=function(){ toA.flush(function(){ startWhich(); }); };
+function whichCands(){ var d=new Date();
+  return KavPlan.onBoard(TRACK.map(function(x){ return [x[0],x[1]]; }),{lat:TO.ll[0],lon:TO.ll[1]},{day:d.getDay(), t:d.getHours()*60+d.getMinutes()+d.getSeconds()/60}); }
+function decide(c){ if(!c.length) return null;
+  var pl=BT?BT.legs.filter(function(l){ return !l.walk; }).map(function(l){ return l.rid; }):[], mine=c.filter(function(x){ return pl.indexOf(x.rid)>=0; })[0];
+  if(mine) return {x:mine, why:"הקו שתכננתם"};
+  if(c.length===1) return {x:c[0]};
+  var mins=c.map(function(x){ return x.minLeft; });
+  if(c.every(function(x){ return x.off===c[0].off; }) && Math.max.apply(null,mins)-Math.min.apply(null,mins)<=4) return {x:c[0], alt:c.slice(1).map(function(x){ return x.num; })};
+  var s=c.filter(function(x){ return x.due!=null; }).sort(function(a,b){ return Math.abs(a.due)-Math.abs(b.due); });
+  if(s.length && Math.abs(s[0].due)<=3 && (s.length===1 || Math.abs(s[1].due)>=10)) return {x:s[0], why:"לפי לוח הזמנים"};
+  return null; }
+function whichTick(){ if(!WHICH || !window.KavPlan || !TO) return;
+  var moved=TRACK.length>1 && m2(TRACK[0],TRACK[TRACK.length-1])>150; if(!moved) return;
+  var c=whichCands(), d=decide(c);
+  if(d){ WHICH=false; busRide(d.x, d.alt, d.why); return; }
+  // several lines ride together (e.g. Metronit 1 and 2): after a minute or ~1 km, guide on the most likely one and keep a one-tap switch
+  if(c.length>1){ var last=TRACK[TRACK.length-1]; if(!AMB) AMB={t:Date.now(), p:[last[0],last[1]]};
+    if(Date.now()-AMB.t>60000 || m2(AMB.p,last)>1000){ WHICH=false; busRide(c[0], null, "הכי סביר", c.slice(1)); return; } }
+  whichShow(c); }
+function whichShow(c){ var box=$("bWhich"); box.innerHTML=""; box.classList.remove("hidden");
+  if(!c.length){ box.appendChild(el("p","nstat","🔍 עוד לא מצאנו קו שעובר כאן ומגיע ליד "+TO.name+". ממשיכים לבדוק תוך כדי הנסיעה…")); return; }
+  box.appendChild(el("p","nstat","🔍 "+c.length+" קווים עוברים כאן עכשיו. ממשיכים לבדוק תוך כדי נסיעה, וכשהקווים ייפרדו נזהה לבד. אפשר גם ללחוץ על המספר שכתוב על האוטובוס:"));
+  var g=el("div","wh"); c.forEach(function(x){ var bt=el("button"), h=el("b"), ln=el("span","ln",x.num); h.appendChild(ln); h.appendChild(document.createTextNode(" "+x.ag+" ← "+x.head)); bt.appendChild(h);
     bt.appendChild(el("div",null,"⬇️ רדו ב\""+x.off+"\" – בעוד "+x.stopsLeft+" תחנות, כ-"+x.minLeft+" דק'"+(x.offWalk>1?", ומשם "+x.offWalk+" דק' ברגל":"")));
-    bt.onclick=function(){ busRide(x); }; g.appendChild(bt); });
+    bt.onclick=function(){ WHICH=false; busRide(x); }; g.appendChild(bt); });
   box.appendChild(g); }
-function busRide(x){ var t=nowMin(), sl=x.sl.map(function(s){ return [s[0],s[1],s[2],t+s[3]]; });
-  var ride={walk:false, onb:true, rid:x.rid, num:x.num, ag:x.ag, type:x.type, head:x.head, from:sl[0][0], to:x.off, dep:t, arr:t+x.minLeft, sl:sl};
+function busRide(x, alt, why, others){ var t=nowMin(), sl=x.sl.map(function(s){ return [s[0],s[1],s[2],t+s[3]]; });
+  if(WH!=null){ navigator.geolocation.clearWatch(WH); WH=null; }
+  var nm=x.num+(alt&&alt.length?" (או "+alt.join(", ")+" – יורדים באותה תחנה)":"");
+  var ride={walk:false, onb:true, rid:x.rid, num:nm, ag:x.ag, type:x.type, head:x.head, from:sl[0][0], to:x.off, dep:t, arr:t+x.minLeft, sl:sl};
   B=B||{list:[], from:ME||[sl[0][1],sl[0][2]], fromName:"המקום שלכם"};
   B.list=[{leave:t, arr:t+x.minLeft+x.offWalk, ch:0, legs:[ride,{walk:true, min:x.offWalk, fll:x.offLL, tll:TO.ll, end:true}]}]; B.from=ME||B.from;
-  setMode("bus"); $("bOpts").classList.add("hidden"); $("bWhich").classList.add("hidden"); busShow(0);
-  if(!live) startLive(); BL={leg:0, idx:0, on:true}; said={}; say("אתם בקו "+x.num+". יורדים ב"+x.off+", בעוד "+x.stopsLeft+" תחנות, כ-"+x.minLeft+" דקות");
+  setMode("bus"); $("bOpts").classList.add("hidden"); var bw=$("bWhich"); bw.innerHTML=""; bw.appendChild(el("p","nstat",(others&&others.length?"🚌 כנראה אתם בקו ":"✓ זיהינו: אתם בקו ")+nm+(why?" ("+why+")":"")+". יורדים ב\""+x.off+"\" – בעוד "+x.stopsLeft+" תחנות, כ-"+x.minLeft+" דק'."));
+  if(others && others.length){ bw.appendChild(el("p",null,"כמה קווים נוסעים כאן יחד, ולכן לקחנו את הסביר ביותר. זה לא הקו שלכם? לחצו על המספר שכתוב על האוטובוס:"));
+    var g=el("div","wh"); others.forEach(function(o){ var bt=el("button"), h=el("b"), ln=el("span","ln",o.num); h.appendChild(document.createTextNode("אני בעצם בקו ")); h.appendChild(ln); h.appendChild(document.createTextNode(" ← "+o.head)); bt.appendChild(h);
+      bt.appendChild(el("div",null,"⬇️ ואז יורדים ב\""+o.off+"\" – בעוד "+o.stopsLeft+" תחנות")); bt.onclick=function(){ busRide(o); }; g.appendChild(bt); }); bw.appendChild(g); }
+  busShow(0); $("bWhich").classList.remove("hidden");
+  if(!live) startLive(); BL={leg:0, idx:0, on:true}; said={}; say((others&&others.length?"כנראה אתם בקו ":"זיהינו: אתם בקו ")+x.num+". יורדים ב"+x.off+", בעוד "+x.stopsLeft+" תחנות, בערך "+x.minLeft+" דקות"+(others&&others.length?". אם אתם בקו "+others[0].num+", לחצו עליו במסך":""));
   if(ME) busFollow(ME); }
 
 recent();
