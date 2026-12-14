@@ -92,6 +92,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); TAB=b.dataset.tab; setKinds(); render(); });
 ['#q','#topic','#kind'].forEach(s=>$(s).addEventListener('input',render));
 const P=new URLSearchParams(location.search); $('#q').value=P.get('q')||''; if(P.get('topic')) $('#topic').value=P.get('topic');
+if(location.search){const m=document.createElement('meta');m.name='robots';m.content='noindex,follow';document.head.appendChild(m);}  // a search result is not a page for Google: catalog.html?q=… was reported as Soft 404 (14.12.2026)
 setKinds();
 fetch('catalog.json').then(r=>r.json()).then(d=>{DATA=d;render();});
 </script>
