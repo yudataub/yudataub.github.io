@@ -48,6 +48,7 @@
 - [אבימלך בן גדעון](https://www.kol-toda.co.il/gedolim/r/avimelech.html): ב׳תשט״ז–ב׳תשי״ט
 - [הרב אברהם שפירא](https://www.kol-toda.co.il/gedolim/r/avraham-shapira.html): 1911–2007
 - [אברהם אבינו](https://www.kol-toda.co.il/gedolim/r/avraham.html): א׳תתקמ״ח–ב׳קכ״ג
+- [בעל הסולם – הרב יהודה אשלג](https://www.kol-toda.co.il/gedolim/r/baal-hasulam.html): 1884–1954
 - [בעל התניא – האדמו״ר הזקן](https://www.kol-toda.co.il/gedolim/r/baal-hatanya.html): 1745–1812
 - [הבבא סאלי](https://www.kol-toda.co.il/gedolim/r/baba-sali.html): 1889–1984
 - [הב״ח – רבי יואל סירקיש](https://www.kol-toda.co.il/gedolim/r/bach.html): 1561–1640
@@ -140,6 +141,7 @@
 - [הרב יעקב חיים סופר – בעל כף החיים](https://www.kol-toda.co.il/gedolim/r/kaf-hachaim.html): כ-1870–1939
 - [הרב יוסף שלמה כהנמן](https://www.kol-toda.co.il/gedolim/r/kahaneman.html): 1888–1969
 - [הרב צבי הירש קלישר](https://www.kol-toda.co.il/gedolim/r/kalisher.html): 1795–1874
+- [רבי יעקב קמנצקי](https://www.kol-toda.co.il/gedolim/r/kamenetsky.html): 1891–1986
 - [הגאון רבי חיים קמיל](https://www.kol-toda.co.il/gedolim/r/kamil.html): 1933–2005
 - [הרב חיים קנייבסקי](https://www.kol-toda.co.il/gedolim/r/kanievsky.html): 1928–2022
 - [הרב יוסף קאפח](https://www.kol-toda.co.il/gedolim/r/kapach.html): 1917–2000
@@ -313,6 +315,8 @@
 - [הרב איסר יהודה אונטרמן](https://www.kol-toda.co.il/gedolim/r/unterman.html): 1886–1976
 - [הרב עוזיאל](https://www.kol-toda.co.il/gedolim/r/uziel.html): 1880–1953
 - [הרב אלישע וישליצקי](https://www.kol-toda.co.il/gedolim/r/vishlitzky.html): 1954–2019
+- [הרב שלמה וולבה](https://www.kol-toda.co.il/gedolim/r/wolbe.html): 1914–2005
+- [הרב שמואל הלוי ואזנר – בעל שבט הלוי](https://www.kol-toda.co.il/gedolim/r/wosner.html): 1913–2015
 - [הרב יעקב מאיר](https://www.kol-toda.co.il/gedolim/r/yaakov-meir.html): 1856–1939
 - [יעקב אבינו](https://www.kol-toda.co.il/gedolim/r/yaakov.html): ב׳ק״ח–ב׳רנ״ה
 - [היעב״ץ – רבי יעקב עמדין](https://www.kol-toda.co.il/gedolim/r/yaavetz.html): 1698–1776
