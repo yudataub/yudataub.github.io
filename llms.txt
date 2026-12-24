@@ -125,6 +125,7 @@
 - [הרב שלמה גורן](https://www.kol-toda.co.il/gedolim/r/goren.html): 1918–1994
 - [הגאון מווילנה (הגר״א)](https://www.kol-toda.co.il/gedolim/r/gra.html): 1720–1797
 - [הרב חיים דוד הלוי](https://www.kol-toda.co.il/gedolim/r/haim-halevi.html): 1924–1998
+- [רבי חלפתא איש כפר חנניה](https://www.kol-toda.co.il/gedolim/r/halafta-kfar-hanania.html): המאה ה-2
 - [הרב חנן פורת](https://www.kol-toda.co.il/gedolim/r/hanan-porat.html): 1943–2011
 - [חנן הנחבא](https://www.kol-toda.co.il/gedolim/r/hanan.html): כ-40 לפנה״ס
 - [הרב הנזיר – הרב דוד כהן](https://www.kol-toda.co.il/gedolim/r/hanazir.html): 1887–1972
@@ -228,6 +229,7 @@
 - [רבי חייא](https://www.kol-toda.co.il/gedolim/r/rabi-hiya.html): כ-160–230 לספירה
 - [רבי צדוק](https://www.kol-toda.co.il/gedolim/r/rabi-tzadok.html): המאה ה-1
 - [רבי יונתן](https://www.kol-toda.co.il/gedolim/r/rabi-yonatan.html): המאה ה-2
+- [רבי זכאי](https://www.kol-toda.co.il/gedolim/r/rabi-zakai.html): המאה ה-2
 - [רחל אמנו](https://www.kol-toda.co.il/gedolim/r/rachel.html): נפטרה בי״א בחשוון
 - [הרמב״ם](https://www.kol-toda.co.il/gedolim/r/rambam.html): 1138–1204
 - [הרמב״ן](https://www.kol-toda.co.il/gedolim/r/ramban.html): 1194–1270
@@ -248,7 +250,7 @@
 - [רב האי גאון](https://www.kol-toda.co.il/gedolim/r/rav-hai.html): 939–1038
 - [רב הונא](https://www.kol-toda.co.il/gedolim/r/rav-huna.html): המאה ה-3
 - [הראי״ה קוק](https://www.kol-toda.co.il/gedolim/r/rav-kook.html): 1865–1935
-- [רב נחמן](https://www.kol-toda.co.il/gedolim/r/rav-nachman.html): המאה ה-4
+- [רב נחמן](https://www.kol-toda.co.il/gedolim/r/rav-nachman.html): המאה ה-3–4
 - [רב ניסים גאון](https://www.kol-toda.co.il/gedolim/r/rav-nissim-gaon.html): כ-990–1062
 - [רב פפא](https://www.kol-toda.co.il/gedolim/r/rav-papa.html): המאה ה-4
 - [רב שרירא גאון](https://www.kol-toda.co.il/gedolim/r/rav-sherira.html): 906–1006
@@ -356,11 +358,13 @@
 - [רבי יוחנן](https://www.kol-toda.co.il/gedolim/r/yochanan.html): 180–279
 - [יוכבד סגל](https://www.kol-toda.co.il/gedolim/r/yocheved-segal.html): 1910–2006
 - [יונה הנביא](https://www.kol-toda.co.il/gedolim/r/yona.html): בימי ירבעם בן יואש
+- [רבי יונתן (האמורא)](https://www.kol-toda.co.il/gedolim/r/yonatan-amora.html): המאה ה-3
 - [יונתן בן עוזיאל](https://www.kol-toda.co.il/gedolim/r/yonatan-ben-uziel.html): המאה ה-1
 - [יוסף משיתא](https://www.kol-toda.co.il/gedolim/r/yosef-mishita.html): ימי החורבן
 - [יוסף הצדיק](https://www.kol-toda.co.il/gedolim/r/yosef.html): ב׳קצ״ט–ב׳ש״ט
 - [יאשיהו המלך](https://www.kol-toda.co.il/gedolim/r/yoshiyahu.html): ג׳רע״ז–ג׳שט״ז
 - [רבי יוסי בן חלפתא](https://www.kol-toda.co.il/gedolim/r/yosi-ben-halafta.html): המאה ה-2
+- [רבי יוסי בן קיסמא](https://www.kol-toda.co.il/gedolim/r/yosi-ben-kisma.html): המאה ה-2
 - [יוסי בן יוחנן איש ירושלים](https://www.kol-toda.co.il/gedolim/r/yosi-ben-yochanan.html): המאה ה-2 לפנה״ס
 - [יוסי בן יועזר](https://www.kol-toda.co.il/gedolim/r/yosi-ben-yoezer.html): המאה ה-2 לפנה״ס
 - [רבי זכאי דכבול](https://www.kol-toda.co.il/gedolim/r/zakai-dkabul.html): המאה ה-3
